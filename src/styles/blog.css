@@ -1,0 +1,28 @@
+/* Blog aislado del encabezado de WEBS. Colores y tipografías del sitio. */
+.blog-pagina{overflow-x:visible;background:var(--papel)}
+.blog-cabecera{border-bottom:1px solid var(--linea);padding-block:20px;background:var(--hueso)}
+.blog-cabecera>.container{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.blog-volver{font-size:.9rem}
+.blog-migas{padding-block:24px;font-size:.85rem;color:var(--taupe)}
+.blog-migas ol{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;padding:0;margin:0}
+.blog-migas li{margin:0;overflow-wrap:anywhere}.blog-migas li+li::before{content:'/';margin-right:16px}
+.blog-intro{padding-block:28px 44px}.blog-intro h1{font-size:clamp(2.2rem,5.2vw,4.4rem);max-width:20ch;line-height:1.1}
+.blog-intro .intro{max-width:65ch;color:var(--espresso)}
+.blog-explorador{padding-bottom:80px}.blog-filtros{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:32px}.blog-filtros[hidden]{display:none}
+.blog-filtros select{max-width:100%;padding:10px 38px 10px 14px;border:1px solid var(--taupe);border-radius:var(--r-campo);background:var(--papel);color:var(--espresso)}
+.blog-filtros p{margin:0;color:var(--taupe)}
+.blog-tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.blog-tarjeta{border:1px solid var(--linea);border-radius:var(--r-tarjeta);overflow:hidden;background:var(--hueso)}.blog-tarjeta[hidden]{display:none}
+.blog-tarjeta>a{display:block;text-decoration:none;height:100%}.blog-tarjeta a:hover h2{text-decoration:underline;text-underline-offset:.2em}.blog-tarjeta a:focus-visible{outline-offset:-4px}
+.blog-tarjeta img,.blog-portada img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0}
+.blog-tarjeta-texto{padding:24px}.blog-tarjeta h2{font-size:1.55rem;line-height:1.2;font-weight:400}.blog-tarjeta .eyebrow{font-size:.8rem;margin-bottom:16px}.blog-tarjeta p{font-size:.95rem}
+.blog-meta{font-size:.85rem!important;color:var(--taupe);display:flex;flex-wrap:wrap;gap:6px}.blog-borrador{display:inline-block;font-size:.8rem;background:var(--arena);color:var(--espresso);padding:6px 10px;border-radius:4px}
+.blog-pie{background:var(--hueso);border-top:1px solid var(--linea);padding-block:48px}.blog-pie nav{display:flex;flex-wrap:wrap;gap:16px 28px;margin-block:32px}.blog-pie p{font-size:.85rem;color:var(--taupe);margin:0}
+.blog-progreso{position:fixed;inset:0 0 auto;height:4px;z-index:100;pointer-events:none}.blog-progreso span{display:block;width:100%;height:100%;background:var(--arcilla);transform:scaleX(0);transform-origin:left}
+.blog-portada{margin-bottom:48px}.blog-portada img{border-radius:var(--r-foto)}.blog-portada figcaption{color:var(--taupe)}
+.blog-lectura-grid{display:grid;grid-template-columns:minmax(180px,260px) minmax(0,72ch);gap:clamp(28px,5vw,76px);align-items:start;padding-bottom:80px;justify-content:center}
+.blog-indice{position:sticky;top:28px;font-size:.9rem}.blog-indice details{border-block:1px solid var(--linea);padding-block:18px}.blog-indice summary{font-weight:600;min-height:28px}.blog-indice li{margin-top:12px}.blog-indice a{display:inline-block;padding-block:3px}
+.blog-cta{margin-block:36px;padding:28px;border:1px solid var(--piedra);border-left:4px solid var(--arcilla);background:var(--hueso)}.blog-cta p{margin-bottom:18px}.blog-cta .button{color:var(--hueso);background:var(--espresso);white-space:normal;text-align:center}
+.blog-firma{display:flex;align-items:center;gap:20px;margin-block:40px;padding-block:24px;border-block:1px solid var(--linea)}.blog-firma p{margin:0;font-size:.9rem}.blog-firma a{font-family:var(--titulos);font-size:1.4rem}.blog-iniciales,.blog-firma img{width:80px;height:80px;border-radius:50%;flex:none;object-fit:cover}.blog-iniciales{display:grid;place-items:center;background:var(--espresso);color:var(--hueso);font-family:var(--titulos);font-size:1.5rem}
+@media(max-width:1000px){.blog-tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-lectura-grid{grid-template-columns:minmax(160px,220px) minmax(0,1fr);gap:28px}}
+@media(max-width:767px){.blog-tarjetas,.blog-lectura-grid{grid-template-columns:minmax(0,1fr)}.blog-indice{position:static}.blog-intro{padding-block:12px 28px}.blog-cabecera .brand-word{font-size:.6rem}.blog-volver{max-width:8em;text-align:right;font-size:.8rem}.blog-cta{padding:22px}.blog-firma{align-items:flex-start}.blog-iniciales{width:60px;height:60px}.blog-migas{font-size:.8rem}.blog-portada{margin-bottom:28px}}
