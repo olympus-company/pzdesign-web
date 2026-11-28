@@ -3,22 +3,22 @@
     {
       "source": "/tienda/carro/",
       "destination": "/cotizacion/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tienda/pagar/",
       "destination": "/cotizacion/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tienda/carro",
       "destination": "/cotizacion/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/tienda/pagar",
       "destination": "/cotizacion/",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }
