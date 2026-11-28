@@ -1,7 +1,7 @@
 ---
 {
   "titulo": "¿De qué depende el costo de habilitar una oficina?",
-  "descripcion": "Revisa los factores del costo de habilitar una oficina: estado inicial, instalaciones, diseño, mobiliario y alcance, sin presupuestos genéricos ni montos.",
+  "descripcion": "Revisa de qué depende el costo de habilitar una oficina y cuáles son los valores desde por m² de PZ Design, en UF más IVA, con cada proyecto cotizado a medida.",
   "respuesta": "El costo de habilitar una oficina depende del estado inicial del inmueble, la distribución, las instalaciones y el nivel de terminaciones y mobiliario. También influyen los requisitos del edificio y la coordinación de especialidades. Para comparar propuestas, necesitas un alcance común y una revisión técnica del espacio.",
   "publicado": "2026-11-28",
   "actualizado": "2026-11-28",
@@ -9,7 +9,7 @@
   "tema": "Planificación",
   "orden": 2,
   "imagen": "/blog/costo-habilitar-oficina-2026-11-28.webp",
-  "imagen_alt": "Vista de puestos y circulaciones de un proyecto real de PZ Design",
+  "imagen_alt": "Planta de oficina con hileras de puestos con divisiones bajas y muro de ladrillo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
@@ -19,6 +19,10 @@
     {
       "pregunta": "¿Por qué dos propuestas pueden ser muy distintas?",
       "respuesta": "Pueden considerar materiales, pruebas, instalaciones o exclusiones diferentes. Antes de compararlas, alinea los entregables y las responsabilidades."
+    },
+    {
+      "pregunta": "¿Los valores desde por m² de PZ Design son el precio final?",
+      "respuesta": "No. Son valores desde, en UF por metro cuadrado más IVA. Cada proyecto se cotiza a medida según el estado del espacio, la distribución, las instalaciones y el mobiliario."
     }
   ],
   "fuentes": [
@@ -77,6 +81,22 @@ Las terminaciones varían por desempeño, montaje, disponibilidad y mantenimient
 En el [mobiliario de oficina](/mobiliario-de-oficina/), revisa medidas, mecanismos de ajuste, accesorios y montaje. Identifica qué productos pueden reutilizarse y cuáles necesitan adaptación. Las modificaciones de muebles existentes deben revisarse antes de asumir que encajarán con la nueva red eléctrica o con las circulaciones. La compra se entiende mejor cuando está vinculada a un puesto dibujado y a una tarea concreta.
 
 La [Ley de inclusión contempla obligaciones de accesibilidad en edificios y recintos según sus supuestos de aplicación][ley]. Las soluciones de acceso y uso deben formar parte del estudio inicial. Incorporarlas después de fijar mobiliario o terminaciones puede obligar a replantear decisiones. El proyecto debe precisar qué corresponde intervenir dentro de la oficina y qué requiere acuerdo con el propietario o la administración.
+
+## Valores desde de PZ Design por metro cuadrado
+
+PZ Design informa tres valores de referencia, expresados en UF por metro cuadrado y más IVA. Son precios «desde»: indican el punto de partida de cada tipo de intervención y no reemplazan una cotización.
+
+<div class="blog-tabla" tabindex="0" role="region" aria-label="Valores desde por metro cuadrado de PZ Design">
+
+| Tipo de proyecto | Valor desde por m² (más IVA) |
+| --- | --- |
+| Adaptación | 5 UF |
+| Remodelación | 10 UF |
+| Habilitación completa | 15 UF |
+
+</div>
+
+Cada proyecto se cotiza a medida. El valor final depende de los factores que revisamos en este artículo: estado inicial, distribución, instalaciones, terminaciones y mobiliario. Para saber en cuál de los tres tipos cae tu espacio, y cuánto cuesta en concreto, conviene partir de un levantamiento del recinto y de una conversación sobre el alcance.
 
 ## Una matriz para comparar propuestas
 
