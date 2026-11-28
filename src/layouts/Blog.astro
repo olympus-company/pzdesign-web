@@ -11,7 +11,7 @@ const canonical = absoluto(Astro.url.pathname);
 const migas = [{nombre:'Inicio',ruta:'/'},{nombre:'Blog',ruta:'/blog/'}, ...(tituloArticulo ? [{nombre:tituloArticulo,ruta:Astro.url.pathname}] : [])];
 const graph = {'@context':'https://schema.org','@graph':[
   // La dirección se omite hasta su confirmación; los demás datos salen de negocio.ts.
-  {'@type':'Organization','@id':absoluto('/#organizacion'),name:negocio.nombre,url:negocio.web,telephone:telefonoE164,email:negocio.correo},
+  {'@type':['Organization','LocalBusiness'],'@id':absoluto('/#organizacion'),name:negocio.nombre,url:negocio.web,telephone:telefonoE164,email:negocio.correo},
   {'@type':'WebSite','@id':absoluto('/#website'),name:negocio.nombre,url:absoluto('/'),inLanguage:'es-CL',publisher:{'@id':absoluto('/#organizacion')}},
   {'@type':'BreadcrumbList',itemListElement:migas.map((m,i)=>({'@type':'ListItem',position:i+1,name:m.nombre,item:absoluto(m.ruta)}))}, ...schema
 ]};
