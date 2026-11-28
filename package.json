@@ -10,7 +10,8 @@
     "verificar": "node scripts/verificar.mjs",
     "verificar:dist": "node scripts/verificar-dist.mjs",
     "verificar:responsive": "node scripts/verificar-responsive.mjs",
-    "vercel": "node scripts/vercel-json.mjs"
+    "vercel": "node scripts/vercel-json.mjs",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
