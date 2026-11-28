@@ -202,16 +202,6 @@
       "statusCode": 301
     },
     {
-      "source": "/blog/",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
-      "source": "/blog",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
       "source": "/tendencias-en-materiales/descubre-las-tendencias-de-diseno-de-interiores-que-dominaran-en-2023/",
       "destination": "/",
       "statusCode": 301
@@ -499,6 +489,86 @@
     {
       "source": "/tienda/pagar",
       "destination": "/cotizacion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-de-privacidad/",
+      "destination": "/privacidad/",
+      "statusCode": 301
+    },
+    {
+      "source": "/politica-de-privacidad",
+      "destination": "/privacidad/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-page/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sample-page",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/robert/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/robert",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/consejos-de-expertos/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/consejos-de-expertos",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/diseno-personalizado/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/diseno-personalizado",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/gestion-de-proyectos/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/gestion-de-proyectos",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/tendencias-en-materiales/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/tendencias-en-materiales",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed",
+      "destination": "/blog/",
       "statusCode": 301
     }
   ]

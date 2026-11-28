@@ -47,5 +47,13 @@
   "/diseno-personalizado/formas-del-futuro-explorando-los-tipos-de-arquitectura-moderna/": "/",
   "/diseno-personalizado/construyendo-el-futuro-la-ascension-de-la-arquitectura-sostenible-en-chile/": "/",
   "/tienda/carro/": "/cotizacion/",
-  "/tienda/pagar/": "/cotizacion/"
+  "/tienda/pagar/": "/cotizacion/",
+  "/politica-de-privacidad/": "/privacidad/",
+  "/sample-page/": "/",
+  "/author/robert/": "/",
+  "/category/consejos-de-expertos/": "/blog/",
+  "/category/diseno-personalizado/": "/blog/",
+  "/category/gestion-de-proyectos/": "/blog/",
+  "/category/tendencias-en-materiales/": "/blog/",
+  "/feed/": "/blog/"
 }
