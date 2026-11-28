@@ -183,7 +183,7 @@ html:not(.js) .intro-mas{display:none}
 .cotizacion-boton{display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border:1px solid rgb(243 239 233 / .4);border-radius:var(--r-pildora);color:var(--hueso);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .4s,color .4s}
 .cotizacion-boton:hover,.cotizacion-boton[aria-current]{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
 .cb-corto{display:none}
-.product-card .plazo{font-size:.9rem;color:var(--suave);margin-top:-4px}
+.product-card .plazo{margin-top:-4px}
 .linea.sin-precio{grid-template-columns:96px minmax(0,1fr) auto auto}
 .carro-vacio{display:grid;gap:14px;justify-items:start;padding:24px 0}
 .carro-vacio[hidden]{display:none}
