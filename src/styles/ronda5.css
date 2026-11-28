@@ -43,16 +43,16 @@
 .r5-heroe-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--enfoque,50% 50%);transform-origin:50% 50%;animation:r5-zoom 2.6s var(--curva) both}
 @keyframes r5-zoom{from{transform:scale(1.06)}to{transform:none}}
 /* Velo suave a la izquierda y abajo: solo donde va el texto */
-.r5-heroe-marco::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(46 36 32 / .8) 0,rgb(46 36 32 / .62) 30%,rgb(46 36 32 / .08) 58%,transparent 70%)}
+.r5-heroe-marco::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(46 36 32 / .84) 0,rgb(46 36 32 / .8) 40%,rgb(46 36 32 / .5) 52%,rgb(46 36 32 / .1) 64%,transparent 72%)}
 .r5-heroe-in{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;margin-inline:auto;left:0;right:0}
-.r5-copia{width:min(56%,700px);padding-block:clamp(32px,4vw,64px);color:#fff}
+.r5-copia{width:min(50%,660px);padding-block:clamp(32px,4vw,64px);color:#fff}
 .r5-copia .v2-titular{color:#fff;font-weight:400}
 .v2-palabra>span{animation-name:r5-sube}
 @keyframes r5-sube{from{transform:translateY(105%)}to{transform:none}}
 .r5-copia .intro{color:#fff;max-width:34em}
-.r5-copia .actions>a:not(.button){color:#fff;border-color:rgb(255 255 255 / .7)}
-.r5-copia .intro-mas{color:#fff;border-bottom-color:rgb(255 255 255 / .6)}
-.r5-copia .intro-mas:hover{color:#fff;border-bottom-color:#fff}
+.r5-copia .actions>a:not(.button){color:#fff;border-bottom:0;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px;padding-bottom:0}
+.r5-copia .intro-mas{color:#fff;border-bottom:0;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.r5-copia .intro-mas:hover{color:#fff}
 .v2-heroe .intro-resto{display:none}
 .r5-copia .intro-resto{display:none}
 .r5-copia .intro-resto.abierto{display:inline}
@@ -60,7 +60,7 @@ html:not(.js) .r5-copia .intro-resto{display:inline}
 @media(max-width:860px){
   :root{--cab:68px}
   .r5-heroe-marco{height:clamp(560px,calc(100svh - var(--cab) - 64px),760px)}
-  .r5-heroe-marco::after{background:linear-gradient(0deg,rgb(46 36 32 / .88) 0,rgb(46 36 32 / .74) 44%,rgb(46 36 32 / .05) 72%,transparent 100%)}
+  .r5-heroe-marco::after{background:linear-gradient(0deg,rgb(46 36 32 / .9) 0,rgb(46 36 32 / .84) 60%,rgb(46 36 32 / .5) 70%,transparent 86%)}
   .r5-copia{width:100%;padding-block:24px 28px}
   .r5-copia .v2-titular{font-size:clamp(2.1rem,10.6vw,3.2rem)}
   .r5-copia .actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:22px}
@@ -87,7 +87,7 @@ html:not(.js) .r5-copia .intro-resto{display:inline}
 .dos-caras{align-items:stretch}
 .cara{padding:0;min-height:0;height:clamp(440px,48vw,620px);background:var(--arena);color:#fff;display:block}
 .cara .cara-foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
-.cara .velo{background:linear-gradient(0deg,rgb(46 36 32 / .84) 0,rgb(46 36 32 / .62) 34%,transparent 58%)}
+.cara .velo{background:linear-gradient(0deg,rgb(46 36 32 / .86) 0,rgb(46 36 32 / .72) 30%,rgb(46 36 32 / .2) 50%,transparent 62%)}
 .cara:not(.producto)>span:not(.velo):not(.ir-redondo){position:absolute;left:0;right:0;bottom:0;display:grid;gap:12px;max-width:none;padding:clamp(22px,3vw,40px) clamp(78px,7vw,96px) clamp(22px,3vw,40px) clamp(22px,3vw,40px)}
 .cara .cara-texto{opacity:1;color:#fff}
 .cara.producto{background:#fff;color:var(--espresso);display:grid;grid-template-rows:minmax(0,1fr) auto;box-shadow:none}
@@ -107,7 +107,8 @@ html:not(.js) .r5-copia .intro-resto{display:inline}
   .cara.producto>span.cara-pie{padding:18px 76px 22px 20px}
   .cara .cara-ir{display:none}
   .cara.producto .cara-ir{display:inline}
-  .cara .velo{background:linear-gradient(0deg,rgb(46 36 32 / .9) 0,rgb(46 36 32 / .72) 52%,transparent 90%)}
+  .cara .velo{background:linear-gradient(0deg,rgb(46 36 32 / .9) 0,rgb(46 36 32 / .78) 36%,rgb(46 36 32 / .2) 56%,transparent 68%)}
+  .cara.producto{padding:0}
 }
 
 /* ===== Manifiesto en tinta plena ===== */
