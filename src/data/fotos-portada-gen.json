@@ -1,0 +1,10 @@
+{
+  "heroe": {
+    "fuente": "/img/proyectos/sadia-brf/01.jpg",
+    "src": "/img/portada/heroe-1736-bc916bf5.webp",
+    "width": 1736,
+    "height": 976,
+    "srcset": "/img/portada/heroe-768-bc916bf5.webp 768w, /img/portada/heroe-1280-bc916bf5.webp 1280w, /img/portada/heroe-1736-bc916bf5.webp 1736w",
+    "anchoMax": 1736
+  }
+}

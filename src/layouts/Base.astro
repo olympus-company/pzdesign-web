@@ -3,6 +3,7 @@ import '../styles/global.css';
 import '../styles/movil.css';
 import '../styles/marca-v2.css';
 import '../styles/relieve.css';
+import '../styles/ronda5.css';
 import Marca from '../components/Marca.astro';
 import firma from '../../public/img/marca/firma-pz.svg?raw';
 import {negocio, telefonoE164, direccion, whatsapp, absoluto} from '../lib/negocio';
@@ -30,8 +31,8 @@ const nav = [{nombre:'Servicios',ruta:'/habilitacion-de-oficinas/'},{nombre:'Pro
 <!doctype html>
 <html lang="es-CL">
 <head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#2E2420"/><script is:inline>document.documentElement.classList.add('js')</script>
-<link rel="preload" href="/fonts/jost-variable.ttf" as="font" type="font/ttf" crossorigin/><link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin/>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#F3EFE9"/><script is:inline>document.documentElement.classList.add('js')</script>
+<slot name="head"/><link rel="preload" href="/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin/><link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin/>
 <title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
 {!lanzado && <meta name="robots" content="noindex"/>}
 {redireccion && <meta http-equiv="refresh" content={`${redireccion.delay};url=${redireccion.to}`}/>}

@@ -1,0 +1,193 @@
+/* Ronda 5 (28-nov) · paleta clara y fotos grandes (referentes: Contract Workplaces y Vicca; proyectos mejor mostrados que Staging).
+   Va al final de la cadena: hueso en todo el cuerpo, el espresso queda solo en el pie. La arcilla solo en botones y detalles.
+   Componentes 21st.dev de base: Responsive Hero Banner (9904) para el héroe, Filter Grid (23525) y Chip Filter (44978) para los chips,
+   Ecommerce Category Page (29395) para la ficha uniforme 4:5 de producto, Portfolio Showcase Grid (29523) para la grilla de proyectos. */
+
+:root{--boton-a:#9F4A2B;--boton-b:#85391F;--cab:86px}
+
+/* ===== Cabecera clara: hueso con tinta espresso (sin vidrio) ===== */
+.site-header,.site-header.baja{background:rgb(243 239 233 / .96);color:var(--espresso);box-shadow:none}
+.site-header.baja{box-shadow:0 1px 0 var(--linea)}
+.brand{color:var(--espresso)}
+.brand-word span+span{color:var(--taupe)}
+.desktop-nav{color:#4F403A}
+.desktop-nav a:hover,.desktop-nav a[aria-current=page]{color:var(--espresso)}
+.cotizacion-boton{border-color:rgb(46 36 32 / .4);color:var(--espresso)}
+.cotizacion-boton:hover,.cotizacion-boton[aria-current]{background:var(--boton-b);border-color:var(--boton-b);color:var(--hueso)}
+.carro-boton{color:var(--espresso);border-color:var(--linea)}
+@media(max-width:1360px){.cb-n{background:var(--boton-b);color:#fff}}
+.oscura-arriba .site-header:not(.baja){color:var(--espresso)}
+.header-inner{min-height:var(--cab)}
+@media(max-width:860px){
+  .mobile-nav summary{border-color:rgb(46 36 32 / .4);color:var(--espresso)}
+  .mobile-nav[open] summary{background:var(--espresso);color:var(--hueso);border-color:var(--espresso)}
+  .site-header:has(.mobile-nav[open]){background:var(--hueso);color:var(--espresso)}
+  .mobile-nav nav{background:var(--hueso);color:var(--espresso)}
+  .mobile-nav nav a{border-bottom-color:var(--linea)}
+  .mobile-nav nav>a span{color:var(--boton-b)}
+  .mobile-nav nav>a[aria-current=page]{color:var(--boton-b)}
+  .menu-pie p{color:var(--suave)}
+}
+
+/* ===== Botones: arcilla más oscura para que el texto hueso pase 4,5:1 (se conserva el relieve) ===== */
+.button,.desktop-nav a:last-child{background:linear-gradient(180deg,var(--boton-a) 0,var(--boton-b) 100%);border-color:#6E2F16;color:#fff;text-shadow:none}
+.button:hover,.desktop-nav a:last-child:hover{background:linear-gradient(180deg,var(--boton-a) 0,var(--boton-b) 100%);border-color:#6E2F16}
+.button .flecha,.button:hover .flecha,a.button:hover .flecha{color:var(--boton-b)}
+.v2-tarjeta-ir,.ir-redondo{background:linear-gradient(180deg,var(--boton-a) 0,var(--boton-b) 100%)}
+.cta .button{background:linear-gradient(180deg,var(--boton-a) 0,var(--boton-b) 100%);color:#fff}
+.eyebrow,.banda-arena .eyebrow{color:#7A3519}
+
+/* ===== Héroe: una sola foto grande a pantalla completa (estilo Contract) ===== */
+.r5-heroe{background:var(--hueso);padding-top:var(--cab)}
+.r5-heroe-marco{position:relative;overflow:hidden;max-width:var(--foto-max,1920px);margin-inline:auto;height:clamp(520px,calc(100svh - var(--cab) - 74px),820px);background:var(--arena)}
+.r5-heroe-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--enfoque,50% 50%);transform-origin:50% 50%;animation:r5-zoom 2.6s var(--curva) both}
+@keyframes r5-zoom{from{transform:scale(1.06)}to{transform:none}}
+/* Velo suave a la izquierda y abajo: solo donde va el texto */
+.r5-heroe-marco::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(46 36 32 / .8) 0,rgb(46 36 32 / .62) 30%,rgb(46 36 32 / .08) 58%,transparent 70%)}
+.r5-heroe-in{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;margin-inline:auto;left:0;right:0}
+.r5-copia{width:min(56%,700px);padding-block:clamp(32px,4vw,64px);color:#fff}
+.r5-copia .v2-titular{color:#fff;font-weight:400}
+.v2-palabra>span{animation-name:r5-sube}
+@keyframes r5-sube{from{transform:translateY(105%)}to{transform:none}}
+.r5-copia .intro{color:#fff;max-width:34em}
+.r5-copia .actions>a:not(.button){color:#fff;border-color:rgb(255 255 255 / .7)}
+.r5-copia .intro-mas{color:#fff;border-bottom-color:rgb(255 255 255 / .6)}
+.r5-copia .intro-mas:hover{color:#fff;border-bottom-color:#fff}
+.v2-heroe .intro-resto{display:none}
+.r5-copia .intro-resto{display:none}
+.r5-copia .intro-resto.abierto{display:inline}
+html:not(.js) .r5-copia .intro-resto{display:inline}
+@media(max-width:860px){
+  :root{--cab:68px}
+  .r5-heroe-marco{height:clamp(560px,calc(100svh - var(--cab) - 64px),760px)}
+  .r5-heroe-marco::after{background:linear-gradient(0deg,rgb(46 36 32 / .88) 0,rgb(46 36 32 / .74) 44%,rgb(46 36 32 / .05) 72%,transparent 100%)}
+  .r5-copia{width:100%;padding-block:24px 28px}
+  .r5-copia .v2-titular{font-size:clamp(2.1rem,10.6vw,3.2rem)}
+  .r5-copia .actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:22px}
+}
+@media(prefers-reduced-motion:reduce){.r5-heroe-foto{animation:none}}
+
+/* Franja de logos justo bajo el héroe */
+.v2-clientes{background:var(--arena)}
+
+/* ===== Servicios: tarjetas claras (foto sin velo café, texto abajo sobre hueso) ===== */
+.v2-tarjetas{height:auto;align-items:stretch}
+.v2-tarjeta{display:flex;flex-direction:column;background:transparent;color:var(--espresso);overflow:visible;border-radius:0;box-shadow:none;flex:1 1 0;position:relative}
+.v2-tarjeta:hover,.v2-tarjeta:focus-visible{flex-grow:1}
+.v2-tarjeta img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5;opacity:1;border-radius:var(--r-foto);object-fit:cover;transition:transform .9s var(--curva)}
+.v2-tarjeta:hover img,.v2-tarjeta:focus-visible img{transform:scale(1.02);opacity:1}
+.v2-tarjeta-texto{position:static;display:grid;gap:8px;padding-top:16px}
+.v2-tarjeta-titulo{font:400 clamp(1.15rem,1.6vw,1.5rem)/1.15 var(--titulos)}
+.v2-tarjeta-detalle{max-height:none;opacity:1;overflow:visible;color:#4F403A;font-size:.98rem}
+.v2-tarjeta-ir{top:14px;right:14px}
+@media(max-width:860px){.v2-tarjeta{flex:none;aspect-ratio:auto}.v2-tarjeta img{aspect-ratio:6/5}.v2-tarjeta-texto{right:auto}}
+@media(min-width:861px) and (max-width:1100px){.v2-tarjetas{flex-wrap:wrap}.v2-tarjeta{flex:1 1 calc(50% - 12px)}}
+
+/* ===== Dos caras: foto de proyecto a sangre y productos arriba con el título en su propia zona ===== */
+.dos-caras{align-items:stretch}
+.cara{padding:0;min-height:0;height:clamp(440px,48vw,620px);background:var(--arena);color:#fff;display:block}
+.cara .cara-foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.cara .velo{background:linear-gradient(0deg,rgb(46 36 32 / .84) 0,rgb(46 36 32 / .62) 34%,transparent 58%)}
+.cara:not(.producto)>span:not(.velo):not(.ir-redondo){position:absolute;left:0;right:0;bottom:0;display:grid;gap:12px;max-width:none;padding:clamp(22px,3vw,40px) clamp(78px,7vw,96px) clamp(22px,3vw,40px) clamp(22px,3vw,40px)}
+.cara .cara-texto{opacity:1;color:#fff}
+.cara.producto{background:#fff;color:var(--espresso);display:grid;grid-template-rows:minmax(0,1fr) auto;box-shadow:none}
+.cara.producto>span.mosaico{position:relative;inset:auto;height:auto;min-height:0;background:#fff;border-radius:0}
+.cara.producto>span.cara-pie{position:relative;display:grid;gap:8px;max-width:none;padding:clamp(18px,2.4vw,30px) clamp(78px,7vw,96px) clamp(20px,2.6vw,32px) clamp(22px,3vw,40px);background:var(--hueso);border-top:0}
+.cara.producto .cara-nombre{font-size:clamp(1.6rem,2.8vw,2.4rem)}
+.cara.producto .cara-texto{color:#4F403A;font-size:.98rem}
+.cara.producto .cara-ir{color:var(--espresso)}
+.ir-redondo{display:grid;position:absolute;right:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px);z-index:2;width:46px;height:46px;border-radius:50%;place-items:center;color:#fff}
+.cara.producto .ir-redondo{background:linear-gradient(180deg,var(--boton-a) 0,var(--boton-b) 100%);color:#fff}
+.mos-item::after{display:none}
+@media(max-width:860px){
+  .cara{height:auto;min-height:0}
+  .cara:not(.producto){height:380px}
+  .cara.producto{display:block;height:auto}
+  .cara.producto>span.mosaico{display:block;height:270px;position:relative;top:auto}
+  .cara.producto>span.cara-pie{padding:18px 76px 22px 20px}
+  .cara .cara-ir{display:none}
+  .cara.producto .cara-ir{display:inline}
+  .cara .velo{background:linear-gradient(0deg,rgb(46 36 32 / .9) 0,rgb(46 36 32 / .72) 52%,transparent 90%)}
+}
+
+/* ===== Manifiesto en tinta plena ===== */
+.texto-revela{color:var(--espresso);font-weight:400}
+.tr-si,.tr-no{color:var(--espresso)}
+.texto-revela span{transition:none}
+
+/* ===== Proyectos: grilla de fotos grandes con el cliente debajo (estilo Staging, mejorado) ===== */
+.r5-proyectos{background:var(--hueso)}
+.r5-grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2vw,28px)}
+.r5-grilla-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.r5-grilla>*{min-width:0}
+.r5-proy{position:relative}
+.r5-proy-foto{aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-foto);background:var(--arena)}
+.r5-proy-foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--curva)}
+.r5-proy:hover .r5-proy-foto img{transform:scale(1.04)}
+.r5-proy-texto{display:grid;gap:4px;padding-top:16px}
+.r5-proy .card-title{margin:0;font-size:clamp(1.3rem,1.8vw,1.7rem)}
+.r5-proy .card-title a{text-decoration:none}
+.r5-proy .card-title a::after{content:'';position:absolute;inset:0;z-index:1}
+.r5-proy:focus-within .r5-proy-foto{outline:2px solid var(--boton-b);outline-offset:4px}
+.r5-proy-nombre{margin:0;color:#4F403A;font-size:1rem}
+.r5-proy-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 0;font:500 .9rem/1.3 var(--titulos);color:#7A3519}
+.r5-proy-meta span+span::before{content:'·';margin-right:14px;color:var(--taupe)}
+@media(max-width:1100px){.r5-grilla-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.r5-grilla,.r5-grilla-3{grid-template-columns:1fr}}
+
+/* ===== Chips de filtro (radios accesibles; sin JavaScript no se ven y todo queda a la vista) ===== */
+html:not(.js) .chips{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(28px,3.4vw,44px)}
+.chip{min-height:44px;padding:8px 18px;border:1px solid rgb(46 36 32 / .35);border-radius:var(--r-pildora);background:#fff;color:var(--espresso);font:500 .95rem/1.2 var(--titulos);transition:background .3s,color .3s,border-color .3s}
+.chip:hover{border-color:var(--espresso)}
+.chip[aria-checked=true]{background:var(--espresso);border-color:var(--espresso);color:var(--hueso)}
+.chip:focus-visible{outline:2px solid var(--boton-b);outline-offset:3px}
+.chip-n{margin-left:4px;font-size:.8rem;font-variant-numeric:tabular-nums;opacity:.8}
+.category-links{display:none}
+.filtro-ancla{scroll-margin-top:calc(var(--cab) + 16px)}
+
+/* ===== Mobiliario estilo Vicca, sin precios: fondo claro y fichas uniformes ===== */
+.r5-catalogo{background:var(--hueso)}
+.r5-destacados h2{margin-bottom:clamp(20px,2.4vw,32px)}
+.r5-grilla-prod,.grid:has(.product-card){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.8vw,26px)}
+@media(max-width:1100px){.r5-grilla-prod,.grid:has(.product-card){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.r5-grilla-prod,.grid:has(.product-card){grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}}
+.product-card{container-type:inline-size;display:flex;flex-direction:column;min-width:0}
+.product-card .product-visual{height:auto;aspect-ratio:1/1;padding:8%;background:#fff;border-radius:var(--r-tarjeta);overflow:hidden}
+.product-card .product-visual::after{display:none}
+.product-card .product-image{width:100%;height:100%;max-height:none!important;max-width:100%;object-fit:contain;aspect-ratio:auto;mix-blend-mode:multiply}
+.product-card h3{margin:14px 0 4px;font-size:1.1rem;font-family:var(--cuerpo);font-weight:600;letter-spacing:0}
+.product-card h3 a{text-decoration:none}
+.product-card p{margin:0 0 4px;color:#4F403A;font-size:.9rem;line-height:1.4}
+.product-card .plazo{margin-top:0}
+.product-card .actions{margin-top:auto;padding-top:12px;display:grid;gap:10px;justify-items:stretch}
+.product-card .button{width:100%;min-height:46px;padding:10px 16px;font-size:.92rem;white-space:nowrap}
+.product-card .bc{display:none}
+@container (max-width:239px){.product-card .bl{display:none}.product-card .bc{display:inline}}
+.ver-ficha{justify-self:center;font:500 .92rem/1 var(--titulos);text-decoration:none;border-bottom:1px solid var(--boton-b);padding-bottom:3px}
+@media(hover:hover){.product-card:hover .product-image{transform:scale(1.04)}}
+@media(max-width:860px){
+  .product-card .product-visual{height:auto;padding:8%}
+  .product-card .product-image{max-height:none}
+  .product-card h3{font-size:1rem}
+  .product-card p{font-size:.82rem}
+  .product-card .button{padding:8px 10px;font-size:.88rem}
+}
+.product-detail .product-visual{background:#fff}
+
+/* ===== Cifras y llamados sin café fuera del pie ===== */
+.b-grande,.bento>.b-grande{background:#fff!important;color:var(--espresso)}
+.b-grande strong{color:var(--espresso)}
+.b-grande span,.bento>.b-grande .b-rotulo{color:#4F403A}
+.bento>.b-grande .b-rotulo{color:#7A3519}
+.b-cota{stroke:var(--boton-b)}
+.cta,.cta .firma-fondo{color:var(--espresso)}
+.cta{background:var(--arena)}
+.cta p{color:#4F403A}
+.cta .firma-fondo{color:var(--boton-b)}
+.cta .firma-fondo svg{opacity:.1}
+
+/* ===== Aparición por scroll sin bajar la opacidad (el contraste se mide siempre igual) ===== */
+@keyframes v2-aparece{from{translate:0 28px}to{translate:0 0}}
+.resenas-lista{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.resenas blockquote{margin:0;padding:24px;background:#fff;border-radius:var(--r-tarjeta)}
