@@ -9,7 +9,7 @@
   "tema": "Planificación",
   "orden": 4,
   "imagen": "/blog/cuanto-demora-habilitar-oficina-2026-11-28.webp",
-  "imagen_alt": "Vista de puestos y circulaciones de un proyecto real de PZ Design",
+  "imagen_alt": "Sala de reuniones con paredes de vidrio y una mesa aún sin equipar, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {

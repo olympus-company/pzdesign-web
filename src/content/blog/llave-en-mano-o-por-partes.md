@@ -9,7 +9,7 @@
   "tema": "Planificación",
   "orden": 3,
   "imagen": "/blog/llave-en-mano-o-por-partes-2026-11-28.webp",
-  "imagen_alt": "Sala de reunión y mobiliario de un proyecto real de PZ Design",
+  "imagen_alt": "Sala de reuniones con mesa, sillas y televisor, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {

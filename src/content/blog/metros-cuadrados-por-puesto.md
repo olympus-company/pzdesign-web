@@ -9,7 +9,7 @@
   "tema": "Diseño",
   "orden": 6,
   "imagen": "/blog/metros-cuadrados-por-puesto-2026-11-28.webp",
-  "imagen_alt": "Vista de puestos y circulaciones de un proyecto real de PZ Design",
+  "imagen_alt": "Puestos de trabajo agrupados junto a una columna, con muebles de apoyo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {

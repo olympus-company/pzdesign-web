@@ -9,7 +9,7 @@
   "tema": "Normativa",
   "orden": 5,
   "imagen": "/blog/permisos-habilitar-oficina-chile-2026-11-28.webp",
-  "imagen_alt": "Vista de puestos y circulaciones de un proyecto real de PZ Design",
+  "imagen_alt": "Pasillo central de una oficina con puestos de trabajo y muro de ladrillo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
