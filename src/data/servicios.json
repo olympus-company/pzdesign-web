@@ -31,7 +31,28 @@
         "pregunta": "¿Trabajan con empresas grandes?",
         "respuesta": "Trabajamos con empresas de servicios, proveedores de minería y compañías químicas, entre otros sectores. Nuestra propuesta considera equipos de más de 100 personas y necesidades particulares de cada operación."
       }
-    ]
+    ],
+    "precios": {
+      "titulo": "Valores de referencia por m²",
+      "nota": "Valores desde, por metro cuadrado, más IVA. Cada proyecto se cotiza a medida después de visitar el espacio: el valor final depende del estado del lugar, las terminaciones y el mobiliario que elijas.",
+      "tramos": [
+        {
+          "tipo": "Adaptación",
+          "uf": 5,
+          "texto": "Ajustamos un espacio que ya funciona: redistribución de puestos, terminaciones y mobiliario."
+        },
+        {
+          "tipo": "Remodelación",
+          "uf": 10,
+          "texto": "Renovamos un piso existente: tabiques, cielos, iluminación, redes y terminaciones."
+        },
+        {
+          "tipo": "Habilitación completa",
+          "uf": 15,
+          "texto": "De planta libre a oficina lista para trabajar: diseño, obra, instalaciones y mobiliario."
+        }
+      ]
+    }
   },
   {
     "slug": "diseno-y-arquitectura-interior",

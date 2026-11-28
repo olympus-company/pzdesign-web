@@ -192,3 +192,10 @@ html:not(.js) .chips{display:none}
 @keyframes v2-aparece{from{translate:0 28px}to{translate:0 0}}
 .resenas-lista{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .resenas blockquote{margin:0;padding:24px;background:#fff;border-radius:var(--r-tarjeta)}
+/* Valores de referencia por m² (solo habilitación, aprobados por Bernardo 28-nov) */
+.precios-tramos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-block:24px 18px}
+.precios-tramos>div{background:#fff;border:1px solid var(--linea);border-radius:var(--r-tarjeta);padding:24px}
+.precios-tramos h3{margin:0 0 6px}
+.precio-uf{font-family:var(--titulos);font-size:1.15rem;margin:0 0 10px}.precio-uf strong{font-size:1.9rem;font-weight:400;color:var(--espresso)}
+.paola-foto{max-width:520px;margin-block:0 24px}
+@media(max-width:860px){.precios-tramos{grid-template-columns:1fr}}
