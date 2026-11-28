@@ -30,10 +30,10 @@
       "id": 3,
       "estado": "PASS",
       "evidencia": {
-        "html": 108,
+        "html": 112,
         "titulos": {
           "min": 25,
-          "max": 56
+          "max": 59
         },
         "descripciones": {
           "min": 120,
@@ -46,10 +46,10 @@
       "id": 4,
       "estado": "PASS",
       "evidencia": {
-        "html": 108,
+        "html": 112,
         "respuestas": {
           "min": 44,
-          "max": 59
+          "max": 60
         },
         "errores": []
       }
@@ -61,12 +61,12 @@
         "estados": [
           {
             "PUBLIC_LANZADO": true,
-            "html": 108,
+            "html": 112,
             "errores": []
           },
           {
             "PUBLIC_LANZADO": false,
-            "html": 108,
+            "html": 112,
             "errores": []
           }
         ]
@@ -76,7 +76,7 @@
       "id": 6,
       "estado": "PASS",
       "evidencia": {
-        "redirecciones": 48,
+        "redirecciones": 50,
         "errores": []
       }
     },
@@ -84,7 +84,7 @@
       "id": 7,
       "estado": "PASS",
       "evidencia": {
-        "html": 108,
+        "html": 112,
         "errores": []
       }
     },

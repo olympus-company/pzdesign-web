@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/tienda/carro/",
+      "destination": "/cotizacion/",
+      "permanent": true
+    },
+    {
+      "source": "/tienda/pagar/",
+      "destination": "/cotizacion/",
+      "permanent": true
+    },
+    {
+      "source": "/tienda/carro",
+      "destination": "/cotizacion/",
+      "permanent": true
+    },
+    {
+      "source": "/tienda/pagar",
+      "destination": "/cotizacion/",
+      "permanent": true
+    }
+  ]
+}

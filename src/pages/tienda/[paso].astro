@@ -1,12 +1,11 @@
 ---
-// Maqueta de compra (carro y pago). Solo existe con PUBLIC_TIENDA=true; apagada, no se genera ninguna página.
+// Maqueta de compra (carro y pago) RETIRADA el 28-nov: Bernardo decidió catálogo sin precios que termina en cotización. Ya no genera páginas; /tienda/carro/ y /tienda/pagar/ redirigen a /cotizacion/. Se deja el archivo sin borrar.
 import Base from '../../layouts/Base.astro';
 import Intro from '../../components/Intro.astro';
 import {tienda, VOLUMEN} from '../../lib/tienda';
 import {whatsapp} from '../../lib/negocio';
 export function getStaticPaths(){
-  if(import.meta.env.PUBLIC_TIENDA!=='true')return [];
-  return [{params:{paso:'carro'}},{params:{paso:'pagar'}}];
+  return [];
 }
 const {paso}=Astro.params;
 const esCarro=paso==='carro';

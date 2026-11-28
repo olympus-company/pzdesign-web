@@ -51,7 +51,8 @@ export function verificarDist(lanzado = false) {
     for(const [,level,heading] of h.matchAll(/<(h[12])[^>]*>([\s\S]*?)<\/\1>/g)) check('extras',!text(heading).endsWith('.'),`${file}: punto final en ${level}`);
     const noindex = metas.some(m=>attr(m,'name')==='robots'&&attr(m,'content').split(/[, ]+/).includes('noindex'));
     check('indexacion',noindex===!lanzado,`${file}: noindex=${noindex}`);
-    check('contenido',!/(?:^|[^\p{L}])(hogares?|jard[ií]n(?:es)?|terrazas?|casas?)(?![\p{L}])/iu.test(text(h)),`${file}: vocabulario fuera de alcance`);
+    // Desde el 28-nov la línea Hogar entra por decisión de Bernardo: solo /hogar/ puede hablar de casas.
+    if(file!=='hogar/index.html')check('contenido',!/(?:^|[^\p{L}])(hogares?|jard[ií]n(?:es)?|terrazas?|casas?)(?![\p{L}])/iu.test(text(h)),`${file}: vocabulario fuera de alcance`);
     check('extras',!/(?:\$\s*\d|CLP\s*\d)/.test(text(main)),`${file}: precio publicado`);
     for(const [tag] of h.matchAll(/<img\s[^>]*>/g)) {
       const src=attr(tag,'src');const info=imagenes[src];stats.imagenes++;

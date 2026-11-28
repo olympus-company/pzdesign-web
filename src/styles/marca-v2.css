@@ -179,3 +179,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--arcilla)}
 html:not(.js) .intro-mas{display:none}
 .intro-mas{margin-top:12px;padding:0;border:0;background:none;color:#D8CABD;font:500 .92rem/1.4 var(--titulos);border-bottom:1px solid rgb(243 239 233 / .35);cursor:pointer}
 .intro-mas:hover{color:var(--hueso)}
+/* ===== Mi cotización (28-nov): botón del encabezado, lista sin precios y envío por WhatsApp o correo ===== */
+.cotizacion-boton{display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border:1px solid rgb(243 239 233 / .4);border-radius:var(--r-pildora);color:var(--hueso);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .4s,color .4s}
+.cotizacion-boton:hover,.cotizacion-boton[aria-current]{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
+.cb-corto{display:none}
+.product-card .plazo{font-size:.9rem;color:var(--suave);margin-top:-4px}
+.linea.sin-precio{grid-template-columns:96px minmax(0,1fr) auto auto}
+.carro-vacio{display:grid;gap:14px;justify-items:start;padding:24px 0}
+.carro-vacio[hidden]{display:none}
+.cotizacion-envio{display:flex;flex-wrap:wrap;gap:12px}
+.cotizacion .resumen .button{width:auto}
+@media(max-width:860px){.linea.sin-precio{grid-template-areas:'img info info' 'img cant quitar'}.linea.sin-precio .quitar{justify-self:end}}
+.cb-icono{display:none;width:22px;height:22px}
+@media(max-width:1360px){.desktop-nav{gap:20px}.desktop-nav a:last-child{padding:10px 16px}}
+@media(max-width:1360px){.cotizacion-boton{position:relative;width:42px;height:42px;padding:0;justify-content:center}.cb-largo,.cb-corto,.cb-par{display:none}.cb-icono{display:block}.cb-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--arcilla);color:var(--hueso);font-size:.72rem;font-weight:700;display:grid;place-items:center}}
+.hogar-lineas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.hogar-lineas h3{font-size:1.35rem}
+@media(max-width:860px){.hogar-lineas{grid-template-columns:1fr}}
+@media(max-width:1120px){.header-inner{gap:12px}.cabecera-acciones{gap:8px}.desktop-nav{gap:9px;font-size:.78rem}.desktop-nav a:last-child{padding:9px 12px}.brand-word{letter-spacing:.2em}}
+.desktop-nav a{white-space:nowrap}
+@media(max-width:900px){.desktop-nav{gap:8px;font-size:.76rem}}

@@ -19,9 +19,21 @@
   "slug": "u-de-chile",
   "ratio": 1.26
  },
- "Ibero Americana Radio Chile": {
-  "slug": "ibero-americana-radio-chile",
-  "ratio": 8.5
+ "Prisa Media": {
+  "slug": "prisa-media-2026-11",
+  "ratio": 4.195
+ },
+ "ADN": {
+  "slug": "adn-radio-2026-11",
+  "ratio": 2.86
+ },
+ "Los 40": {
+  "slug": "los-40-2026-11",
+  "ratio": 1.71
+ },
+ "Rock & Pop": {
+  "slug": "rock-and-pop-2026-11",
+  "ratio": 2.325
  },
  "Panini": {
   "slug": "panini",
