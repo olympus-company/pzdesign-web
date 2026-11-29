@@ -58,7 +58,8 @@ export function verificarDist(lanzado = false) {
       const src=attr(tag,'src');const info=imagenes[src];stats.imagenes++;
       check('extras',fs.existsSync(`dist${src}`),`${file}: imagen faltante ${src}`);
       check('extras',!!info&&Number(attr(tag,'width'))===info.width&&Number(attr(tag,'height'))===info.height,`${file}: dimensiones ${src}`);
-      check('extras',attr(tag,'loading')==='lazy' && attr(tag,'alt').length>12,`${file}: lazy/alt ${src}`);
+      // La foto del héroe (LCP) carga de inmediato: es la única con fetchpriority="high" y no lleva lazy.
+      check('extras',(attr(tag,'loading')==='lazy'||attr(tag,'fetchpriority')==='high') && attr(tag,'alt').length>12,`${file}: lazy/alt ${src}`);
     }
     for(const [tag] of h.matchAll(/<(?:a|link|script)\s[^>]*>/g)){
       const url=attr(tag,'href')||attr(tag,'src');if(!url.startsWith('/')||url.startsWith('//'))continue;
