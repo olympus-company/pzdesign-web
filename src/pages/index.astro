@@ -19,10 +19,11 @@ const dim=(src:string)=>imagenes[src as keyof typeof imagenes];
 const alt=(p:ReturnType<typeof P>)=>`${p.nombre} de ${p.cliente}, proyecto de ${p.tipo.toLowerCase()} realizado por PZ Design`;
 // Héroe: una sola foto grande que sale de datos (fotos-portada.json). Los tamaños WebP los genera `npm run fotos`.
 const heroe=fotosGen.heroe;
-if(heroe.fuente!==fotos.heroe)throw new Error(`La foto del héroe cambió en fotos-portada.json: corre «npm run fotos» (${heroe.fuente} → ${fotos.heroe})`);
+if(heroe.fuente!==fotos.heroe||heroe.enfoque!==fotos.heroeEnfoque)throw new Error(`La foto del héroe cambió en fotos-portada.json: corre «npm run fotos» (${heroe.fuente} → ${fotos.heroe})`);
 const proyectoHeroe=proyectos.find(p=>fotos.heroe.includes(`/${p.slug}/`));
 const altHeroe=proyectoHeroe?`${proyectoHeroe.nombre} de ${proyectoHeroe.cliente}, proyecto de ${proyectoHeroe.tipo.toLowerCase()} realizado por PZ Design`:'Proyecto de oficinas realizado por PZ Design';
 const sizesHeroe='max(100vw,150vh)';
+const mediaMovil='(max-width: 600px)';
 // Tarjeta del mobiliario: un abanico de productos confirmados del catálogo (sin butacas ni cabinas), cada uno con su lugar y escala.
 const mosaicoSlugs:[string,string][]=[['ergohuman','m-a'],['big-boss-negra','m-b'],['gold-up','m-c'],['logan-malla','m-d'],['max-plus','m-e'],['tossy-blanca','m-f']];
 const mosaico=mosaicoSlugs.map(([slug,pos])=>{const p=porSlug(slug);return p&&publicados.includes(p)?{pos,modelo:p.modelo,src:p.imagen.replace('/catalogo/','/catalogo/mini/'),...dim(p.imagen.replace('/catalogo/','/catalogo/mini/'))}:null;}).filter((x):x is NonNullable<typeof x>=>!!x);
@@ -40,10 +41,10 @@ const cifraK=(P('kupfer-2').resultado?.cifra??'').match(/^(\D*)([\d.,]+)(.*)$/);
 const flecha='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 ---
 <Base title="Habilitación de oficinas y diseño interior | PZ Design" description="Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago. Un proceso integrado, mobiliario a medida y un responsable de principio a fin.">
-<Fragment slot="head"><link rel="preload" as="image" href={heroe.src} imagesrcset={heroe.srcset} imagesizes={sizesHeroe} fetchpriority="high"/></Fragment>
+<Fragment slot="head"><link rel="preload" as="image" href={heroe.movil.src} media={mediaMovil} fetchpriority="high"/><link rel="preload" as="image" href={heroe.src} imagesrcset={heroe.srcset} imagesizes={sizesHeroe} media={`not all and ${mediaMovil}`} fetchpriority="high"/></Fragment>
 <section class="r5-heroe" style={`--foto-max:${heroe.anchoMax}px;--enfoque:${fotos.heroeEnfoque}`}>
   <div class="r5-heroe-marco">
-    <img class="r5-heroe-foto" src={heroe.src} srcset={heroe.srcset} sizes={sizesHeroe} width={heroe.width} height={heroe.height} alt={altHeroe} fetchpriority="high" decoding="async" loading="lazy"/>
+    <picture><source media={mediaMovil} srcset={heroe.movil.src} width={heroe.movil.width} height={heroe.movil.height}/><img class="r5-heroe-foto" src={heroe.src} srcset={heroe.srcset} sizes={sizesHeroe} width={heroe.width} height={heroe.height} alt={altHeroe} fetchpriority="high" decoding="async"/></picture>
     <div class="container r5-heroe-in">
       <div class="v2-copia r5-copia">
         <h1 class="v2-titular">{titular.map((w,i)=><><span class="v2-palabra"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}</h1>

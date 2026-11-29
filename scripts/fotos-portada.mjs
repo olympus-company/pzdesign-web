@@ -21,7 +21,15 @@ for (const w of anchos) {
   salidas.push({ url: `/img/portada/${nombre}`, width: info.width, height: info.height, kb: Math.round(info.size / 1024) });
 }
 const mayor = salidas.at(-1);
-const gen = { heroe: { fuente, src: mayor.url, width: mayor.width, height: mayor.height, srcset: salidas.map(s => `${s.url} ${s.width}w`).join(', '), anchoMax: mayor.width } };
+// Celular: un recorte vertical 3:4 centrado en el enfoque (heroeEnfoque). En pantalla angosta se ve solo un tercio del ancho; así no baja la foto completa.
+const x = parseFloat(datos.heroeEnfoque ?? '50') / 100;
+const anchoRecorte = Math.min(meta.width, Math.round(meta.height * 0.75));
+const izquierda = Math.round(Math.min(Math.max(meta.width * x - anchoRecorte / 2, 0), meta.width - anchoRecorte));
+const nombreMovil = `heroe-movil-${hash}-${Math.round(x * 100)}.webp`;
+const infoMovil = await sharp(bytes).extract({ left: izquierda, top: 0, width: anchoRecorte, height: meta.height }).resize({ width: Math.min(anchoRecorte, 768) }).webp({ quality: 76, effort: 5 }).toFile(`public/img/portada/${nombreMovil}`);
+imagenes[`/img/portada/${nombreMovil}`] = { width: infoMovil.width, height: infoMovil.height };
+salidas.push({ url: `/img/portada/${nombreMovil}`, width: infoMovil.width, height: infoMovil.height, kb: Math.round(infoMovil.size / 1024) });
+const gen = { heroe: { fuente, enfoque: datos.heroeEnfoque, src: mayor.url, width: mayor.width, height: mayor.height, srcset: salidas.filter(s => s !== salidas.at(-1)).map(s => `${s.url} ${s.width}w`).join(', '), anchoMax: mayor.width, movil: { src: `/img/portada/${nombreMovil}`, width: infoMovil.width, height: infoMovil.height } } };
 fs.writeFileSync('src/data/fotos-portada-gen.json', JSON.stringify(gen, null, 2) + '\n');
 fs.writeFileSync('src/data/imagenes.json', JSON.stringify(imagenes, null, 2) + '\n');
 console.log(salidas.map(s => `${s.url} ${s.width}x${s.height} ${s.kb} KB`).join('\n'));

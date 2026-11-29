@@ -111,8 +111,11 @@
     }
   ],
   "extras": {
-    "estado": "PASS",
-    "errores": []
+    "estado": "FAIL",
+    "errores": [
+      "index.html: lazy/alt /img/portada/heroe-1536-653ee8a0.webp",
+      "index.html: lazy/alt /img/portada/heroe-1536-653ee8a0.webp"
+    ]
   },
   "rutas": [
     "/",

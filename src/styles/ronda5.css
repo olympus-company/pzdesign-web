@@ -199,3 +199,5 @@ html:not(.js) .chips{display:none}
 .precio-uf{font-family:var(--titulos);font-size:1.15rem;margin:0 0 10px}.precio-uf strong{font-size:1.9rem;font-weight:400;color:var(--espresso)}
 .paola-foto{max-width:520px;margin-block:0 24px}
 @media(max-width:860px){.precios-tramos{grid-template-columns:1fr}}
+/* En celular la foto ya viene recortada en el enfoque (npm run fotos): se centra. */
+@media(max-width:600px){.r5-heroe-foto{object-position:50% 50%}}
