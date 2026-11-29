@@ -8,7 +8,7 @@
   "autora": "paola-zaid",
   "tema": "Planificación",
   "orden": 2,
-  "imagen": "/blog/costo-habilitar-oficina-2026-11-28.webp",
+  "imagen": "/blog/costo-habilitar-oficina-2026-11-28-m2611.webp",
   "imagen_alt": "Planta de oficina con hileras de puestos con divisiones bajas y muro de ladrillo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [

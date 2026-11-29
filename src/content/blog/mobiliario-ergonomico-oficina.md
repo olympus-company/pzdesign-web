@@ -8,7 +8,7 @@
   "autora": "paola-zaid",
   "tema": "Normativa",
   "orden": 11,
-  "imagen": "/blog/mobiliario-ergonomico-oficina-2026-11-28.webp",
+  "imagen": "/blog/mobiliario-ergonomico-oficina-2026-11-28-m2611.webp",
   "imagen_alt": "Escritorios con sillas de oficina junto a ventanales, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [

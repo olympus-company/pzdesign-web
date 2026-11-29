@@ -8,7 +8,7 @@
   "autora": "paola-zaid",
   "tema": "Planificación",
   "orden": 1,
-  "imagen": "/blog/que-es-habilitacion-de-oficinas-2026-11-28.webp",
+  "imagen": "/blog/que-es-habilitacion-de-oficinas-2026-11-28-m2611.webp",
   "imagen_alt": "Oficina amplia con puestos de trabajo en línea, columnas y piso de madera, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [

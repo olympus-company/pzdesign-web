@@ -8,7 +8,7 @@
   "autora": "paola-zaid",
   "tema": "Diseño",
   "orden": 8,
-  "imagen": "/blog/planta-libre-hibrida-o-cerrada-2026-11-28.webp",
+  "imagen": "/blog/planta-libre-hibrida-o-cerrada-2026-11-28-m2611.webp",
   "imagen_alt": "Oficinas cerradas con vidrio y puestos abiertos junto al pasillo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [

@@ -8,7 +8,7 @@
   "autora": "paola-zaid",
   "tema": "Normativa",
   "orden": 9,
-  "imagen": "/blog/iluminacion-y-acustica-en-oficinas-2026-11-28.webp",
+  "imagen": "/blog/iluminacion-y-acustica-en-oficinas-2026-11-28-m2611.webp",
   "imagen_alt": "Planta de oficina con luminarias en el cielo y divisiones de vidrio, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
