@@ -1,0 +1,23 @@
+[
+ {
+  "alt": "Planta libre de oficinas de Sadia-BRF, proyecto de oficinas realizado por PZ Design",
+  "movil": "/img/portada-n/sadia-brf-movil-ae5d2176.webp",
+  "src": "/img/portada-n/sadia-brf-1920-ae5d2176.webp",
+  "alto": 1280,
+  "srcset": "/img/portada-n/sadia-brf-768-ae5d2176.webp 768w, /img/portada-n/sadia-brf-1280-ae5d2176.webp 1280w, /img/portada-n/sadia-brf-1920-ae5d2176.webp 1920w"
+ },
+ {
+  "alt": "Edificio comercial de Pesco, proyecto de oficinas realizado por PZ Design",
+  "movil": "/img/portada-n/pesco-edificio-comercial-movil-8cbec5f8.webp",
+  "src": "/img/portada-n/pesco-edificio-comercial-1920-8cbec5f8.webp",
+  "alto": 1665,
+  "srcset": "/img/portada-n/pesco-edificio-comercial-768-8cbec5f8.webp 768w, /img/portada-n/pesco-edificio-comercial-1280-8cbec5f8.webp 1280w, /img/portada-n/pesco-edificio-comercial-1920-8cbec5f8.webp 1920w"
+ },
+ {
+  "alt": "Edificio comercial de Küpfer, proyecto de oficinas realizado por PZ Design",
+  "movil": "/img/portada-n/kupfer-2-movil-f2d39653.webp",
+  "src": "/img/portada-n/kupfer-2-1920-f2d39653.webp",
+  "alto": 1662,
+  "srcset": "/img/portada-n/kupfer-2-768-f2d39653.webp 768w, /img/portada-n/kupfer-2-1280-f2d39653.webp 1280w, /img/portada-n/kupfer-2-1920-f2d39653.webp 1920w"
+ }
+]

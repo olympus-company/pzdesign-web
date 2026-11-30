@@ -1,0 +1,32 @@
+/* PZ sobre la home de Robert (30-nov): ajustes pedidos por Patricio y Bernardo. La paleta gris ya va en estilo-v1.css. */
+/* 1 · Héroe: corte limpio entre fotos (sin fundido ni fantasma). */
+.heroe-slide{transition:none}
+/* 2 · Respuesta directa bajo el H1 (SEO): el párrafo va pegado al título en el HTML y la grilla lo deja donde Robert lo puso. */
+.heroe-in{display:grid;grid-template-columns:minmax(0,38em) auto;justify-content:space-between;column-gap:48px;align-items:end}
+.heroe-in .heroe-titular{grid-column:1/-1}
+.heroe-in>.intro{grid-column:1;animation:sube-suave 1.1s var(--curva-s) both;animation-delay:1.3s}
+.heroe-in>.intro-mas{grid-column:1;justify-self:start;animation:sube-suave 1.1s var(--curva-s) both;animation-delay:1.35s}
+.heroe-in>.heroe-pie{grid-column:2;grid-row:2/4;display:block}
+html.visto .heroe-in>.intro,html.visto .heroe-in>.intro-mas{animation-delay:.6s}
+@media (width<=860px){.heroe-in{grid-template-columns:1fr}.heroe-in>.heroe-pie{grid-column:1;grid-row:auto;margin-top:24px}}
+/* 3 · Proyectos en claro (base clara; solo el manifiesto con el plano y el pie quedan en grafito). */
+.proyectos{color:var(--espresso);background:var(--hueso)}
+.proyectos::after{display:none}
+.proyectos .pr-foto{background:var(--arena)}
+.proyectos .pr-nombre{color:var(--taupe)}
+.proyectos .pr-meta span{border-color:var(--linea);color:var(--taupe)}
+.proyectos .pr-meta span+span{color:var(--arcilla);border-color:rgb(168 79 46/.4)}
+.proyectos .pr-riel-linea{background:var(--linea)}
+.proyectos .pr-riel-linea i{background:var(--arcilla)}
+.proyectos .pr-foto::after{box-shadow:inset 0 0 0 1px rgb(36 36 36/.06)}
+/* 4 · «Reducir movimiento»: estado final, sin animación. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  html.motor [data-revela]>*{opacity:1;transform:none}
+  .v2-cinta-pista{animation:none!important}
+}
+/* 5 · Fondos grafito sin velo café: los brillos de ambiente pasan a luz neutra; las letras encendidas y los trazos conservan la arcilla. */
+.pie::before{background:radial-gradient(60% 30% at 50% 100%,rgb(255 255 255/.06),transparent 72%)}
+.pie-haz{background:radial-gradient(circle,rgb(255 255 255/.10) 0,rgb(255 255 255/.04) 30%,transparent 62%)}
+.pie-tira::after{background:radial-gradient(50% 100% at 50% 0%,rgb(255 255 255/.07),transparent 75%)}
+.planta-rejilla{background:linear-gradient(rgb(231 230 227/.09) 1px,transparent 1px) 0 0/192px 192px,linear-gradient(90deg,rgb(231 230 227/.09) 1px,transparent 1px) 0 0/192px 192px,linear-gradient(rgb(231 230 227/.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgb(231 230 227/.045) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(70% 60% at 50% 50%,rgb(255 255 255/.05),transparent 72%)}
