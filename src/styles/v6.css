@@ -1,0 +1,180 @@
+/* v6 (30-nov): portada reconstruida sobre madegood.space (referencia aprobada por Patricio) con la marca PZ.
+   Medidas de Made Good: margen ≈3vw, secciones ≈8,8vw, títulos livianos con tracking negativo, sin cajas ni sombras. */
+@font-face{font-family:Newsreader;src:url('/fonts/newsreader-300.woff2') format('woff2');font-style:normal;font-weight:300;font-display:swap}
+:root{
+  --v6-fondo:#F3EFE9;--v6-arena:#E8D3C4;--v6-tinta:#2E2420;--v6-gris:#4E433D;--v6-acento:#B08A5E;--v6-claro:#FBF8F3;
+  --display:Jost,Futura,'Century Gothic',Arial,sans-serif;--v6-peso:300;
+  --v6-m:clamp(20px,3.05vw,56px);--v6-sec:clamp(88px,8.8vw,168px);
+}
+:root[data-display="serif"]{--display:Newsreader,'Times New Roman',Georgia,serif}
+body{background:var(--v6-fondo);color:var(--v6-tinta)}
+.v6-c{padding-inline:var(--v6-m);max-width:1920px;margin-inline:auto}
+.v6-enlace{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;font-size:15px}
+.v6-enlace:hover{text-decoration-thickness:2px}
+.v6-grande{font-size:clamp(19px,1.78vw,26px);line-height:1.32;max-width:30ch;color:var(--v6-tinta)}
+.v6-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+main h2,.v6-heroe h1{font-family:var(--display);font-weight:var(--v6-peso);letter-spacing:-.022em;line-height:1.05;text-wrap:balance}
+
+/* Encabezado sobre el héroe: transparente con texto claro hasta bajar */
+body:has(.v6-heroe) .site-header:not(.baja){background:transparent;box-shadow:none;border-color:transparent}
+@media(min-width:601px){
+  body:has(.v6-heroe) .site-header{position:fixed;inset-inline:0;top:0;z-index:50}
+  body:has(.v6-heroe) .site-header:not(.baja) :is(.desktop-nav a:not(:last-child),.brand,.brand-word span,.cotizacion-boton,.menu-toggle){color:var(--v6-claro);border-color:rgb(251 248 243 / .55)}
+  body:has(.v6-heroe) .site-header:not(.baja) .brand-firma{color:var(--v6-claro)}
+  body:has(.v6-heroe) .site-header:not(.baja){background:linear-gradient(180deg,rgb(30 22 19 / .35),rgb(30 22 19 / 0))}
+}
+
+@media(min-width:1361px){body:has(.v6-heroe) .site-header .container{max-width:none;padding-inline:var(--v6-m)}}
+
+/* 1 · Héroe (Studio Plato en la composición de Made Good) */
+.v6-heroe{position:relative;height:max(620px,100svh);color:var(--v6-claro);overflow:hidden;background:var(--v6-tinta)}
+.v6-heroe-fotos,.v6-slide,.v6-slide img{position:absolute;inset:0;width:100%;height:100%}
+.v6-slide img{object-fit:cover;object-position:var(--enfoque,50% 50%)}
+.v6-slide{opacity:0;transition:opacity .9s var(--curva)}
+.v6-slide:first-child,.v6-slide.activa{opacity:1}
+.js .v6-slide:not(.activa){opacity:0}
+.v6-heroe::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(30 22 19 / .38) 0,rgb(30 22 19 / 0) 22%,rgb(30 22 19 / 0) 42%,rgb(30 22 19 / .72) 82%,rgb(30 22 19 / .82) 100%)}
+.v6-heroe-texto{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:0 var(--v6-m) clamp(28px,3.4vw,56px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px clamp(32px,5vw,96px);align-items:end}
+.v6-heroe h1{font-size:clamp(44px,5.4vw,86px);margin:0;color:var(--v6-claro);max-width:12ch}
+.v6-heroe .intro{grid-column:2;margin:0;font-size:clamp(16px,1.15vw,19px);line-height:1.5;color:var(--v6-claro);max-width:44ch}
+.v6-heroe .intro-resto{display:inline}
+.v6-heroe .v6-acciones{grid-column:2}
+.v6-heroe .v6-enlace{color:var(--v6-claro)}
+.v6-heroe-pie{position:absolute;z-index:3;top:clamp(84px,9vh,112px);inset-inline:0;padding-inline:var(--v6-m);display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.v6-heroe-proyecto{color:var(--v6-claro);text-decoration:none;background:rgb(30 22 19 / .62);padding:8px 14px;backdrop-filter:none}
+.v6-heroe-proyecto .v6-sub{text-decoration:underline;text-underline-offset:4px;margin-left:10px}
+.v6-heroe-ctrl{white-space:nowrap;background:rgb(30 22 19 / .62);padding:6px 8px;border-radius:999px;display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums}
+.v6-heroe-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgb(251 248 243 / .55);background:transparent;color:var(--v6-claro);font-size:18px;cursor:pointer}
+.v6-heroe-ctrl button:hover{background:rgb(251 248 243 / .14)}
+@media(max-width:860px){.v6-heroe-texto{grid-template-columns:1fr}.v6-heroe .intro,.v6-heroe .v6-acciones{grid-column:1}}
+@media(max-width:600px){
+  .v6-heroe{height:auto;background:var(--v6-fondo);color:var(--v6-tinta)}
+  .v6-heroe-fotos{position:relative;height:58svh;min-height:360px}
+  .v6-heroe::after{display:none}
+  .v6-heroe-texto{position:static;padding:26px var(--v6-m) 40px}
+  .v6-heroe h1,.v6-heroe .intro,.v6-heroe .v6-enlace{color:var(--v6-tinta)}
+  .v6-heroe h1{font-size:clamp(38px,10.4vw,46px)}
+  .v6-heroe-pie{top:auto;bottom:auto;position:absolute;top:calc(58svh - 56px);font-size:13px;text-shadow:0 1px 8px rgb(0 0 0 / .5)}
+  .v6-heroe-pie .v6-heroe-ctrl button{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.v6-slide{transition:none}}
+
+/* 2 · Logos: franja tranquila */
+.v2-clientes{background:var(--v6-fondo)!important;border:0}
+
+/* 3 · Firma: planta que se habilita al bajar */
+.v6-metodo{padding-block:var(--v6-sec) 0}
+.v6-metodo-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,5vw,96px);align-items:end;margin-bottom:clamp(40px,5vw,80px)}
+.v6-metodo-cab h2{font-size:clamp(40px,5.37vw,86px);margin:0;max-width:11ch}
+.v6-metodo-cab p{margin:0}
+.v6-metodo-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,5vw,96px);padding-inline:var(--v6-m);max-width:1920px;margin-inline:auto}
+.v6-escenario{order:2}
+.v6-planta{position:sticky;top:max(80px,calc(50vh - 300px))}
+.v6-planta svg{width:100%;height:auto;display:block}
+.v6-pasos{order:1;list-style:none;margin:0;padding:0 0 var(--v6-sec)}
+.v6-paso{min-height:72vh;display:flex;flex-direction:column;justify-content:center;max-width:430px;opacity:.38;transition:opacity .5s}
+.v6-paso.actual,html:not(.planta-viva) .v6-paso{opacity:1}
+.v6-paso-nota{min-height:auto;opacity:1;font-size:14px;color:var(--v6-gris)}
+.v6-num{font-family:var(--display);font-weight:300;font-size:clamp(32px,2.8vw,42px);color:var(--v6-acento);line-height:1}
+.v6-paso h3{font-family:var(--display);font-weight:300;font-size:clamp(30px,2.9vw,44px);letter-spacing:-.018em;line-height:1.06;margin:.3em 0 .4em}
+.v6-paso p{font-size:16px;line-height:1.55;color:var(--v6-tinta);margin:0 0 18px;max-width:38ch}
+.v6-paso figure{margin:0;display:flex;align-items:center;gap:12px}
+.v6-paso figure img{width:96px;height:72px;object-fit:cover;display:block}
+.v6-paso figcaption{font-size:13px;color:var(--v6-gris)}
+/* Colores del dibujo (estilo plano de Made Good con la paleta PZ) */
+.planta polygon,.planta path{stroke:#4A3B33;stroke-width:.7;stroke-linejoin:round}
+.planta .piso{fill:#EFE6DA}.planta .losa{fill:#D9CBB9}.planta .losa-d{fill:#CDBDA8}
+.planta .piso-fin{fill:#E3CDB3}.planta .trazo-fino{stroke:#CDB394;stroke-width:.6}
+.planta .muro-c{fill:#F7F2EA}.planta .muro{fill:#E8DED0}.planta .muro-d{fill:#DCCFBE}
+.planta .pilar-c{fill:#F4EEE5}.planta .pilar{fill:#E3D8C9}.planta .pilar-d{fill:#D3C5B3}
+.planta .vidrio{fill:#C9D3D2;fill-opacity:.85}.planta .puerta{fill:#B69476}
+.planta .trazo{stroke:#4A3B33;stroke-width:.7}
+.planta .mampara-c,.planta .mampara,.planta .mampara-d{fill:#D7E0DE;fill-opacity:.62}
+.planta .cielo-c{fill:#FFFFFF}.planta .cielo,.planta .cielo-d{fill:#F1EBE2}
+.planta .mesa-c{fill:#FBF8F3}.planta .mesa{fill:#E9E1D6}.planta .mesa-d{fill:#DDD3C6}
+.planta .pata-c,.planta .pata,.planta .pata-d{fill:#6E6058}
+.planta .pantalla-c,.planta .pantalla,.planta .pantalla-d{fill:#3B302B}
+.planta .mostrador-c{fill:#C9A27F}.planta .mostrador{fill:#B88D69}.planta .mostrador-d{fill:#A77B58}
+.planta .luz-c{fill:#FFF4D8}.planta .luz,.planta .luz-d{fill:#EADFC9}
+.planta .silla-c{fill:#4A3B33}.planta .silla{fill:#3E322B}.planta .silla-d{fill:#342A24}
+.planta .maceta-c{fill:#C9A27F}.planta .maceta{fill:#A77B58}.planta .maceta-d{fill:#946B4B}
+.planta .hoja-1{fill:#8E9C78}.planta .hoja-2{fill:#748261}
+.planta .huella{fill:none;stroke:#A84F2E;stroke-width:1;stroke-dasharray:4 4}
+.planta .brillo{fill:#FFE9B8;fill-opacity:.55;stroke:none}
+.planta .cota{stroke:#A84F2E;stroke-width:1}
+/* Estados: con JS, cada grupo aparece cuando el paso llega a su número */
+.planta [data-e]{transition:opacity .6s var(--curva),transform .7s var(--curva)}
+.planta-viva .planta[data-p="1"] [data-e]:is([data-e="2"],[data-e="3"],[data-e="4"],[data-e="5"],[data-e="6"]),
+.planta-viva .planta[data-p="2"] [data-e]:is([data-e="3"],[data-e="4"],[data-e="5"],[data-e="6"]),
+.planta-viva .planta[data-p="3"] [data-e]:is([data-e="4"],[data-e="5"],[data-e="6"]),
+.planta-viva .planta[data-p="4"] [data-e]:is([data-e="5"],[data-e="6"]),
+.planta-viva .planta[data-p="5"] [data-e="6"]{opacity:0;transform:translateY(-14px)}
+.planta-viva .planta:not([data-p="1"]) [data-id="cotas"]{opacity:.25}
+@media(max-width:860px){
+  .v6-metodo-cab,.v6-metodo-cuerpo{grid-template-columns:1fr}
+  .v6-escenario{order:1;position:sticky;top:64px;z-index:2;background:var(--v6-fondo);padding-block:8px}
+  .v6-planta{position:static;max-width:520px;margin-inline:auto}
+  .v6-paso{min-height:auto;padding-block:36px;opacity:1}
+}
+
+/* 4 · Servicios en lista */
+.v6-servicios{padding-block:var(--v6-sec) 0}
+.v6-servicios h2{font-size:clamp(34px,2.9vw,46px);margin:0 0 28px}
+.v6-servicios ul{list-style:none;margin:0;padding:0;border-top:1px solid rgb(46 36 32 / .18)}
+.v6-servicios li{border-bottom:1px solid rgb(46 36 32 / .18)}
+.v6-servicios a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 168px;gap:16px 40px;align-items:center;padding-block:26px;color:inherit;text-decoration:none}
+.v6-serv-t{font-family:var(--display);font-weight:300;font-size:clamp(26px,2.4vw,38px);letter-spacing:-.016em;line-height:1.1}
+.v6-serv-x{font-size:16px;line-height:1.5;color:var(--v6-gris)}
+.v6-servicios img{width:168px;height:112px;object-fit:cover}
+.v6-servicios a:hover .v6-serv-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media(max-width:860px){.v6-servicios a{grid-template-columns:1fr 112px}.v6-serv-x{grid-column:1/-1;grid-row:2}.v6-servicios img{width:112px;height:80px;grid-column:2;grid-row:1}}
+
+/* 5 · Frase con fotos */
+.v6-frase{padding-block:var(--v6-sec)}
+.v6-frase-t{font-family:var(--display);font-weight:300;font-size:clamp(30px,3.6vw,58px);line-height:1.18;letter-spacing:-.018em;margin:0 0 .9em;max-width:26ch}
+.v6-frase-t img{display:inline-block;width:1.7em;height:1.12em;object-fit:cover;vertical-align:-.14em;margin:0 .22em}
+.v6-manifiesto{font-size:clamp(18px,1.6vw,24px);line-height:1.42;max-width:44ch;margin:0 0 28px}
+
+/* 6 · Proyectos: nombres grandes con foto fija */
+.v6-proyectos{padding-bottom:var(--v6-sec)}
+.v6-proyectos h2{font-size:clamp(34px,2.9vw,46px);margin:0 0 28px}
+.v6-proy-cuerpo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,96px);align-items:start}
+.v6-proyectos ol{list-style:none;margin:0;padding:0}
+.v6-proyectos li a{display:flex;flex-direction:column;gap:10px;padding-block:10px;color:inherit;text-decoration:none}
+.v6-proy-n{font-family:var(--display);font-weight:300;font-size:clamp(40px,5.6vw,92px);letter-spacing:-.022em;line-height:1.16;transition:opacity .3s}
+.v6-proy-m{font-size:14px;color:var(--v6-gris)}
+.v6-proyectos ol:hover .v6-proy-n{opacity:.32}.v6-proyectos li a:is(:hover,:focus-visible) .v6-proy-n{opacity:1}
+.v6-proy-movil{display:none}
+.v6-proy-foto{position:sticky;top:96px;aspect-ratio:4/5;overflow:hidden;background:var(--v6-arena)}
+.v6-proy-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.v6-proy-foto img.activa{opacity:1}
+@media(max-width:860px){.v6-proy-cuerpo{grid-template-columns:1fr}.v6-proy-foto{display:none}.v6-proy-movil{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:10px 0 18px;flex-basis:100%}.v6-proyectos ol:hover .v6-proy-n{opacity:1}}
+
+/* 7 · Mobiliario: franja arena con tira horizontal */
+.v6-mobiliario{background:var(--v6-arena);padding-block:var(--v6-sec)}
+.v6-mob-cab{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.v6-mobiliario h2{font-size:clamp(34px,2.9vw,46px);margin:0}
+.v6-mobiliario .v6-grande{margin:18px 0 36px;max-width:46ch;font-size:clamp(17px,1.3vw,20px)}
+.v6-tira{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,300px);gap:20px;overflow-x:auto;padding:0 var(--v6-m) 12px;scroll-snap-type:x mandatory}
+.v6-tira>*{scroll-snap-align:start}
+
+/* 8 · Plazos y garantías */
+.v6-plazos{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,5vw,96px);padding-block:var(--v6-sec)}
+.v6-plazos h2{font-size:clamp(30px,2.5vw,40px);margin:0 0 14px}
+.v6-plazos p{font-size:clamp(17px,1.3vw,20px);line-height:1.5;max-width:44ch}
+@media(max-width:760px){.v6-plazos{grid-template-columns:1fr}}
+
+/* Cifras y Paola: mismas reglas de títulos y sin cajas */
+body:has(.v6-heroe) .cifras .bento>*{box-shadow:none}
+
+/* 9 · Cierre al estilo BCG: franja espresso con «PZ Design» gigante */
+.site-footer{background:var(--v6-tinta)!important;color:var(--v6-fondo)}
+.site-footer .pie-titular{font-family:var(--display);font-weight:300;letter-spacing:-.022em}
+.pie-firma .pie-nombre{font-family:Jost,sans-serif;font-weight:300;font-size:clamp(52px,14.5vw,280px)!important;letter-spacing:.06em!important;line-height:1}
+
+/* Cifras, Paola y pie sin cajas ni rótulos sobre títulos (reglas de la casa) */
+body:has(.v6-heroe) .cifras .bento>*{background:transparent!important;border:0;border-top:1px solid rgb(46 36 32 / .2);border-radius:0}
+body:has(.v6-heroe) .cifras strong{font-family:var(--display);font-weight:300;color:var(--v6-tinta)}
+.paola .eyebrow,.pie-cta .eyebrow{display:none}
+.paola h2{font-size:clamp(34px,2.9vw,46px)}
+@media(max-width:600px){.v6-heroe-proyecto .v6-sub{display:none}}

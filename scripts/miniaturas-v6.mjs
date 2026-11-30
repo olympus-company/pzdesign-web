@@ -8,7 +8,7 @@ const imagenes = JSON.parse(fs.readFileSync('src/data/imagenes.json', 'utf8'));
 const proy = JSON.parse(fs.readFileSync('src/data/proyectos.json', 'utf8'));
 const fotos = JSON.parse(fs.readFileSync('src/data/fotos-portada.json', 'utf8'));
 const lista = fotos.portada.map((sl) => fotos.fotoProyecto[sl] ?? proy.find((p) => p.slug === sl).imagen);
-const pies = ['/img/proyectos/pesco-edificio-comercial/03-m2611.jpg', '/img/proyectos/kupfer-2/01-m2611.jpg', '/img/proyectos/chile-food-oficinas/03-m2611.jpg', '/img/proyectos/sadia-brf/01-m2611.jpg', '/img/proyectos/radio-40-principales/01-m2611.jpg', '/img/proyectos/pesco-casino/01-m2611.jpg'];
+const pies = ['pesco-edificio-comercial/03','sadia-brf/01','kupfer-2/05','kupfer-1/02','sadia-brf/04','pesco-edificio-comercial/01','radio-40-principales/01','universidad-de-chile/01'].map((k) => `/img/proyectos/${k}-m2611.jpg`);
 const hacer = async (fuente, carpeta, ancho) => {
   if (!fuente.includes('-m2611')) throw new Error(`Foto no aprobada: ${fuente}`);
   const [, , , slug, archivo] = fuente.split('/');

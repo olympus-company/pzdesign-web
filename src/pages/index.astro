@@ -17,13 +17,6 @@ import {cinta,altoLogo,logoDe,logoProyecto} from '../lib/clientes';
 const P=(slug:string)=>proyectos.find(p=>p.slug===slug)!;
 const dim=(src:string)=>imagenes[src as keyof typeof imagenes];
 const alt=(p:ReturnType<typeof P>)=>`${p.nombre} de ${p.cliente}, proyecto de ${p.tipo.toLowerCase()} realizado por PZ Design`;
-// Héroe: una sola foto grande que sale de datos (fotos-portada.json). Los tamaños WebP los genera `npm run fotos`.
-const heroe=fotosGen.heroe;
-if(heroe.fuente!==fotos.heroe||heroe.enfoque!==fotos.heroeEnfoque)throw new Error(`La foto del héroe cambió en fotos-portada.json: corre «npm run fotos» (${heroe.fuente} → ${fotos.heroe})`);
-const proyectoHeroe=proyectos.find(p=>fotos.heroe.includes(`/${p.slug}/`));
-const altHeroe=proyectoHeroe?`${proyectoHeroe.nombre} de ${proyectoHeroe.cliente}, proyecto de ${proyectoHeroe.tipo.toLowerCase()} realizado por PZ Design`:'Proyecto de oficinas realizado por PZ Design';
-const sizesHeroe='max(100vw,150vh)';
-const mediaMovil='(max-width: 600px)';
 // Tarjeta del mobiliario: un abanico de productos confirmados del catálogo (sin butacas ni cabinas), cada uno con su lugar y escala.
 const mosaicoSlugs:[string,string][]=[['ergohuman','m-a'],['big-boss-negra','m-b'],['gold-up','m-c'],['logan-malla','m-d'],['max-plus','m-e'],['tossy-blanca','m-f']];
 const mosaico=mosaicoSlugs.map(([slug,pos])=>{const p=porSlug(slug);return p&&publicados.includes(p)?{pos,modelo:p.modelo,src:p.imagen.replace('/catalogo/','/catalogo/mini/'),...dim(p.imagen.replace('/catalogo/','/catalogo/mini/'))}:null;}).filter((x):x is NonNullable<typeof x>=>!!x);
@@ -39,32 +32,46 @@ const totalM2=conM2.reduce((a,p)=>a+Number(p.m2),0);
 const manifiesto='Tu empresa cambia. Diseñamos el espacio para lo que viene. Escuchamos lo que necesita tu equipo y lo traducimos en un proyecto integrado, con diseño, presupuesto, obra y equipamiento supervisados por Paola.';
 const cifraK=(P('kupfer-2').resultado?.cifra??'').match(/^(\D*)([\d.,]+)(.*)$/);
 const flecha='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+import metodo from '../data/metodo.json';
+import {planta} from '../lib/planta';
+const slides=fotosGen.heroeSlides.map((s,i)=>{const sl=s.fuente.split('/')[3];const p=P(sl);return {...s,p,alt:alt(p),i}});
+const svgPlanta=planta();
+const fotoPaso:Record<number,string>={3:'pesco-edificio-comercial/03-m2611',4:'sadia-brf/01-m2611',5:'kupfer-2/05-m2611',6:'kupfer-1/02-m2611'};
+const pieFoto=(k:string)=>{const p=P(k.split('/')[0]);return `${p.cliente} · ${p.nombre}`};
+const pasos=metodo.slice(0,6).map((m,i)=>{const n=i+1;const k=fotoPaso[n];const src=k?`/img/proyectos/pie/${k}.jpg`:null;return {n,...m,src,pie:k?pieFoto(k):null,...(src&&dim(src)?dim(src):{})}});
+const meta=(p:ReturnType<typeof P>)=>[p.tipo,p.m2?`${Number(p.m2).toLocaleString('es-CL')} m²`:null].filter(Boolean).join(' · ');
+const listaPortada=grilla.map(p=>{const full=(fotos.fotoProyecto as Record<string,string>)[p.slug]??p.imagen;const src=full.replace('/img/proyectos/','/img/proyectos/mini/');return {p,src,...dim(src)}});
+const nombres=['Sadia','Pesco','Radio 40','la Universidad de Chile','Küpfer'];
+const miniFrase=['sadia-brf/04-m2611','pesco-edificio-comercial/01-m2611','radio-40-principales/01-m2611','universidad-de-chile/01-m2611','kupfer-2/05-m2611'].map(k=>`/img/proyectos/pie/${k}.jpg`);
+const destacados=['tossy-negra','ergohuman','gold-up','big-boss-negra','logan-malla','max-plus','tossy-blanca'].map(s=>porSlug(s)).filter((p):p is NonNullable<ReturnType<typeof porSlug>>=>!!p&&publicados.includes(p));
 ---
 <Base title="Habilitación de oficinas y diseño interior | PZ Design" description="Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago. Un proceso integrado, mobiliario a medida y un responsable de principio a fin.">
-<Fragment slot="head"><link rel="preload" as="image" href={heroe.movil.src} media={mediaMovil} fetchpriority="high"/><link rel="preload" as="image" href={heroe.src} imagesrcset={heroe.srcset} imagesizes={sizesHeroe} media={`not all and ${mediaMovil}`} fetchpriority="high"/></Fragment>
-<section class="r5-heroe" style={`--foto-max:${heroe.anchoMax}px;--enfoque:${fotos.heroeEnfoque}`}>
-  <div class="r5-heroe-marco">
-    <picture><source media={mediaMovil} srcset={heroe.movil.src} width={heroe.movil.width} height={heroe.movil.height}/><img class="r5-heroe-foto" src={heroe.src} srcset={heroe.srcset} sizes={sizesHeroe} width={heroe.width} height={heroe.height} alt={altHeroe} fetchpriority="high" decoding="async"/></picture>
-    <div class="container r5-heroe-in">
-      <div class="v2-copia r5-copia">
-        <h1 class="v2-titular">{titular.map((w,i)=><><span class="v2-palabra"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}</h1>
-        <p class="intro answer-first"><span>Proyecto, mobiliario e instalación con un solo responsable, del primer plano a la entrega llave en mano.</span> <span class="intro-resto" id="intro-resto">Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago, e integramos arquitectura interior, obra y mobiliario para que tu espacio responda a lo que necesita tu equipo, con una propuesta acordada contigo.</span></p><button type="button" class="intro-mas" aria-expanded="false" aria-controls="intro-resto" data-intro-mas>Leer más</button>
-        <div class="actions"><a class="button" href="/contacto/">Agenda una visita <span class="flecha" aria-hidden="true">↗</span></a><a href="/proyectos/">Ver {proyectos.length} proyectos</a></div>
-      </div>
-    </div>
+<Fragment slot="head"><link rel="preload" as="image" href={slides[0].movil.src} media="(max-width: 600px)" fetchpriority="high"/><link rel="preload" as="image" href={slides[0].src} imagesrcset={slides[0].srcset} imagesizes="100vw" media="not all and (max-width: 600px)" fetchpriority="high"/></Fragment>
+<section class="v6-heroe" data-heroe>
+  <div class="v6-heroe-fotos">{slides.map(s=><picture class="v6-slide" data-slide={s.i} aria-hidden={s.i>0?'true':undefined} style={`--enfoque:${s.enfoque}`}><source media="(max-width: 600px)" srcset={s.movil.src} width={s.movil.width} height={s.movil.height}/><img src={s.src} srcset={s.srcset} sizes="100vw" width={s.width} height={s.height} alt={s.alt} fetchpriority={s.i===0?'high':undefined} loading={s.i===0?undefined:'lazy'} decoding="async"/></picture>)}</div>
+  <div class="v6-heroe-pie">{slides.map(s=><a class="v6-heroe-proyecto" data-slide-pie={s.i} hidden={s.i>0} href={`/proyectos/${s.p.slug}/`}><span>{s.p.cliente} · {meta(s.p)}</span> <span class="v6-sub">Ver proyecto ↗</span></a>)}<div class="v6-heroe-ctrl"><button type="button" data-prev aria-label="Proyecto anterior">←</button><span data-cuenta-slide>1 / {slides.length}</span><button type="button" data-next aria-label="Proyecto siguiente">→</button></div></div>
+  <div class="v6-heroe-texto">
+    <h1>Espacios de trabajo diseñados a la medida</h1>
+    <p class="intro answer-first"><span>Proyecto, mobiliario e instalación con un solo responsable, del primer plano a la entrega llave en mano.</span> <span class="intro-resto" id="intro-resto">Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago, e integramos arquitectura interior, obra y mobiliario para que tu espacio responda a lo que necesita tu equipo, con una propuesta acordada contigo.</span></p>
+    <div class="v6-acciones"><a class="button" href="/contacto/">Agenda una visita <span class="flecha" aria-hidden="true">↗</span></a><a class="v6-enlace" href="/proyectos/">Ver los {proyectos.length} proyectos</a></div>
   </div>
 </section>
 
 <section class="v2-clientes"><h2 class="solo-lectores sr-only">Clientes de nuestro book</h2><div class="v2-cinta" aria-hidden="true"><div class="v2-cinta-pista">{[0,1].map(()=>cinta.map(c=><><span class:list={['v2-cliente',c.logo?'v2-logo':'v2-nombre']} style={c.logo?`--u:url(/img/clientes/${c.logo.slug}.png);--r:${c.logo.ratio};--h:${altoLogo(c.logo.ratio)}px`:undefined}>{c.logo?'':c.nombre}</span><i>✕</i></>))}</div></div><ul class="solo-lectores sr-only">{negocio.clientes.map(c=><li>{c}</li>)}</ul></section>
 
-<section class="v2-servicios"><div class="container"><div class="section-heading" data-revela><h2>Lo que hacemos, de principio a fin</h2><a href="/como-trabajamos/">Conoce nuestro proceso <span class="flecha" aria-hidden="true">↗</span></a></div>
-<div class="v2-tarjetas">{tarjetas.map(t=><a class="v2-tarjeta" href={t.href} data-servicio><img src={t.src} alt={`${t.titulo}, proyecto realizado por PZ Design`} width={t.width} height={t.height} loading="lazy" decoding="async" style={`max-width:${t.width}px`}/><span class="v2-tarjeta-texto"><span class="v2-tarjeta-titulo">{t.titulo}</span><span class="v2-tarjeta-detalle">{t.texto}</span></span><span class="v2-tarjeta-ir" aria-hidden="true" set:html={flecha}/></a>)}</div></div></section>
+<section class="v6-metodo" data-metodo>
+  <div class="v6-c v6-metodo-cab"><h2>Lo que hacemos, de principio a fin</h2><p class="v6-grande">Del primer recorrido por tu espacio a la entrega llave en mano: un solo responsable coordina el diseño, la obra y el mobiliario.</p><a class="v6-enlace" href="/como-trabajamos/">Conoce nuestro proceso</a></div>
+  <div class="v6-metodo-cuerpo">
+    <div class="v6-escenario"><div class="v6-planta" set:html={svgPlanta}/></div>
+    <ol class="v6-pasos">{pasos.map(p=><li class="v6-paso" data-paso={p.n}><span class="v6-num" aria-hidden="true">{p.n}</span><h3>{p.titulo}</h3><p>{p.texto}</p>{p.src&&<figure><img src={p.src} width={p.width} height={p.height} alt={`${p.pie}, proyecto realizado por PZ Design`} loading="lazy" decoding="async"/><figcaption>{p.pie}</figcaption></figure>}</li>)}<li class="v6-paso v6-paso-nota"><p>{metodo[6].titulo}: {metodo[6].texto}</p></li></ol>
+  </div>
+</section>
 
-<section class="container section"><h2 class="solo-lectores sr-only">Dos maneras de trabajar con PZ Design</h2><div class="dos-caras" data-revela><a class="cara" href="/habilitacion-de-oficinas/"><img class="cara-foto" src={tarjetaProyectos} alt={altTarjeta} width={dimTarjeta.width} height={dimTarjeta.height} loading="lazy" decoding="async"/><span class="velo" aria-hidden="true"></span><span><span class="cara-nombre">Proyectos para empresas</span><span class="cara-texto">Habilitamos oficinas, radios y locales: diseño, obra y mobiliario con un solo responsable.</span><span class="cara-ir">Ver servicios <span class="flecha" aria-hidden="true">↗</span></span></span><span class="ir-redondo" aria-hidden="true">↗</span></a><a class="cara producto" href="/mobiliario-de-oficina/"><span class="mosaico">{mosaico.map((m,i)=><span class={`mos-item ${m.pos}`} style={`--d:${i}`}><img src={m.src} alt={`${m.modelo}, mobiliario del catálogo de PZ Design`} width={m.width} height={m.height} loading="lazy" decoding="async"/></span>)}</span><span class="cara-pie"><span class="cara-nombre">Mobiliario de oficina</span><span class="cara-texto">Sillas, escritorios y cabinas como parte de tu proyecto, con asesoría y cotización según la cantidad que necesitas.</span><span class="cara-ir">Ver el catálogo <span class="flecha" aria-hidden="true">↗</span></span></span><span class="ir-redondo" aria-hidden="true">↗</span></a></div></section>
+<section class="v6-servicios v6-c"><h2>Cuatro formas de trabajar con nosotros</h2><ul>{tarjetas.map(t=><li><a href={t.href}><span class="v6-serv-t">{t.titulo}</span><span class="v6-serv-x">{t.texto}</span><img src={t.src} alt={`${t.titulo}, proyecto realizado por PZ Design`} width={t.width} height={t.height} loading="lazy" decoding="async"/></a></li>)}</ul></section>
 
-<section class="container manifiesto"><p class="texto-revela">{manifiesto}</p><a class="manifiesto-enlace" href="/paola-zaid/">Conoce a Paola Zaid <span class="flecha" aria-hidden="true">↗</span></a></section>
+<section class="v6-frase v6-c"><p class="v6-frase-t">{proyectos.length} proyectos para {nombres.map((n,i)=><>{i>0&&(i===nombres.length-1?' y ':', ')}<img src={miniFrase[i]} alt={`Proyecto de ${n} realizado por PZ Design`} width={dim(miniFrase[i]).width} height={dim(miniFrase[i]).height} loading="lazy" decoding="async"/>{n}</>)}: oficinas, radios, locales y casinos.</p><p class="v6-manifiesto">{manifiesto}</p><div class="v6-acciones"><a class="v6-enlace" href="/proyectos/">Ver los {proyectos.length} proyectos</a><a class="v6-enlace" href="/paola-zaid/">Conoce a Paola Zaid</a></div></section>
 
-<section class="container section r5-proyectos"><div class="section-heading" data-revela><h2>Espacios con identidad</h2><a href="/proyectos/">Ver los {proyectos.length} proyectos <span class="flecha" aria-hidden="true">↗</span></a></div><div class="r5-grilla r5-grilla-2">{grilla.map(p=><ProyectoCard proyecto={p}/>)}</div></section>
+<section class="v6-proyectos" data-lista-proy><div class="v6-c"><h2>Espacios con identidad</h2></div><div class="v6-proy-cuerpo v6-c"><ol>{listaPortada.map((x,i)=><li><a href={`/proyectos/${x.p.slug}/`} data-proy={i}><span class="v6-proy-n">{x.p.cliente}</span><span class="v6-proy-m">{x.p.nombre} · {meta(x.p)}</span><img class="v6-proy-movil" src={x.src} alt={alt(x.p)} width={x.width} height={x.height} loading="lazy" decoding="async"/></a></li>)}</ol><div class="v6-proy-foto" aria-hidden="true">{listaPortada.map((x,i)=><img data-proy-foto={i} class:list={[i===0&&'activa']} src={x.src} alt={alt(x.p)} width={x.width} height={x.height} loading="lazy" decoding="async"/>)}</div></div></section>
 
 <Resenas/>
 
@@ -72,11 +79,23 @@ const flecha='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6
 
 <section class="container section paola"><div class="paola-firma" aria-hidden="true" data-revela><span set:html={firma}/></div><div data-revela><p class="eyebrow">Diseño y ejecución</p><h2>Lo que acordamos guía lo que entregamos</h2><p>Escuchamos lo que necesita tu empresa y lo traducimos en un proyecto integrado. Coordinamos diseño, presupuesto, obra y equipamiento con equipo propio y contratistas supervisados por Paola.</p><p>Buscamos que cada decisión se refleje en una solución útil, con muebles de calidad y atención durante el proceso.</p><div class="actions"><a href="/paola-zaid/">Conoce a Paola Zaid</a></div></div></section>
 
-<section class="banda-arena"><div class="container section"><div class="section-heading" data-revela><h2>Mobiliario para tu forma de trabajar</h2><a href="/mobiliario-de-oficina/">Explora el catálogo <span class="flecha" aria-hidden="true">↗</span></a></div><p class="text-column muted">Te ayudamos a elegir según el espacio y la cantidad que necesitas. Entregamos las sillas armadas en 3 a 7 días hábiles; el mobiliario tiene un plazo de 7 a 20 días hábiles, sujeto a la confirmación de tu cotización.</p><div class="grid" data-revela>{['tossy-negra','ergohuman','gold-up'].map(slug=>porSlug(slug)).filter(p=>p&&publicados.includes(p)).map(p=><ProductoCard producto={p}/>)}</div></div></section>
+<section class="v6-mobiliario"><div class="v6-c"><div class="v6-mob-cab"><h2>Mobiliario para tu forma de trabajar</h2><a class="v6-enlace" href="/mobiliario-de-oficina/">Explora el catálogo</a></div><p class="v6-grande">Te ayudamos a elegir según el espacio y la cantidad que necesitas. Entregamos las sillas armadas en 3 a 7 días hábiles; el mobiliario tiene un plazo de 7 a 20 días hábiles, sujeto a la confirmación de tu cotización.</p></div><div class="v6-tira">{destacados.map(p=><ProductoCard producto={p}/>)}</div></section>
+
+<section class="v6-plazos v6-c"><div><h2>Plazos de entrega</h2><p>Las sillas se entregan armadas en 3 a 7 días hábiles. El mobiliario se entrega en 7 a 20 días hábiles. En proyectos de habilitación, el plazo de la obra lo definimos contigo en el presupuesto.</p></div><div><h2>Garantías</h2><p>El mobiliario tiene una garantía de 1 a 5 años según el producto, que detallamos en cada ficha y en tu cotización. Si algo falla dentro de ese plazo, lo revisamos contigo.</p><a class="v6-enlace" href="/como-trabajamos/">Cómo trabajamos</a></div></section>
 <CTA/>
 </Base>
 <script>
-// «Leer más» del héroe: el párrafo completo está siempre en el HTML; aquí solo se abre a la vista.
-const mas=document.querySelector<HTMLButtonElement>('[data-intro-mas]');
-mas?.addEventListener('click',()=>{const abierto=mas.getAttribute('aria-expanded')==='true';mas.setAttribute('aria-expanded',String(!abierto));mas.textContent=abierto?'Leer más':'Leer menos';document.getElementById('intro-resto')?.classList.toggle('abierto',!abierto);});
+// Héroe: cambio manual de proyecto (nada rota solo).
+const fotosH=[...document.querySelectorAll<HTMLElement>('[data-slide]')],pies=[...document.querySelectorAll<HTMLElement>('[data-slide-pie]')],cuenta=document.querySelector('[data-cuenta-slide]');let act=0;
+const ir=(n:number)=>{act=(n+fotosH.length)%fotosH.length;fotosH.forEach((f,i)=>{f.classList.toggle('activa',i===act);f.toggleAttribute('aria-hidden',i!==act);f.querySelector('img')?.setAttribute('loading','eager')});pies.forEach((p,i)=>p.hidden=i!==act);if(cuenta)cuenta.textContent=`${act+1} / ${fotosH.length}`};
+fotosH[0]?.classList.add('activa');document.querySelector('[data-prev]')?.addEventListener('click',()=>ir(act-1));document.querySelector('[data-next]')?.addEventListener('click',()=>ir(act+1));
+// Planta: cada paso que entra en pantalla arma el dibujo hasta ese paso.
+const svg=document.querySelector<SVGElement>('.planta');const pasosEl=[...document.querySelectorAll<HTMLElement>('[data-paso]')];
+if(svg&&pasosEl.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('planta-viva');svg.dataset.p='1';
+const marcar=()=>{const mitad=innerHeight*0.55;let p=1;for(const el of pasosEl){if(el.getBoundingClientRect().top<mitad)p=Number(el.dataset.paso);}svg.dataset.p=String(p);pasosEl.forEach(el=>el.classList.toggle('actual',Number(el.dataset.paso)===p));};
+marcar();addEventListener('scroll',marcar,{passive:true});}
+// Lista de proyectos: la foto sigue al proyecto con el mouse o el foco.
+const fotosP=[...document.querySelectorAll<HTMLElement>('[data-proy-foto]')];document.querySelectorAll<HTMLElement>('[data-proy]').forEach(a=>{const on=()=>fotosP.forEach(f=>f.classList.toggle('activa',f.dataset.proyFoto===a.dataset.proy));a.addEventListener('pointerenter',on);a.addEventListener('focus',on);});
+// Revisión de letras: ?serif=1 muestra los títulos en serifa.
+if(new URLSearchParams(location.search).get('serif')==='1')document.documentElement.dataset.display='serif';
 </script>
