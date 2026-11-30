@@ -108,7 +108,7 @@
     if (planta) {
       const r = planta.getBoundingClientRect();
       if (r.bottom > -40 && r.top < vh + 40) {
-        const p = clamp((vh * 0.5 - r.top) / Math.max(1, r.height - vh * 0.5), 0, 1);
+        const p = clamp((vh * 0.15 - r.top) / Math.max(1, r.height - vh * 0.85), 0, 1); // casi todo el avance con la escena ya fija
         planta.style.setProperty('--p', p.toFixed(4));
         planta.style.setProperty('--n', String(Math.round(p * 100)));
       }
@@ -161,9 +161,8 @@
     if (previo >= 0) setTimeout(() => { if (servicioActivo !== previo) planos[previo]?.classList.remove('activo', 'sale'); }, 1200);
   };
   filas.forEach((f, i) => {
-    f.addEventListener('pointerenter', () => { servicioPuntero = i; activarServicio(i); });
-    f.addEventListener('focus', () => { servicioPuntero = i; activarServicio(i); });
-    f.addEventListener('pointerleave', () => { servicioPuntero = -1; pedir(); });
+    // En pantalla ancha manda el desplazamiento (escena fija, ~100 vh por servicio); el puntero solo en pantallas chicas.
+    f.addEventListener('focus', () => { activarServicio(i); });
   });
   if (filas.length) activarServicio(0);
 
@@ -234,10 +233,15 @@
       el.style.setProperty('--p', p.toFixed(3));
     }
     // servicios por desplazamiento (pantalla ancha y sin puntero encima)
-    if (filas.length && vw > 980 && servicioPuntero < 0) {
-      let mejor = -1; let dist = Infinity;
-      filas.forEach((f, i) => { const r = f.getBoundingClientRect(); const c = Math.abs(r.top + r.height / 2 - vh * 0.46); if (c < dist) { dist = c; mejor = i; } });
-      activarServicio(mejor);
+    if (filas.length && vw > 980) {
+      // la grilla es sticky: el avance es cuánto ha bajado la caja mientras la grilla sigue fija
+      const grilla = filas[0].closest('.sv-grilla'); const caja = grilla.parentElement.getBoundingClientRect();
+      const enc = grilla.previousElementSibling; const h0 = enc.getBoundingClientRect().bottom - caja.top + parseFloat(getComputedStyle(enc).marginBottom) + parseFloat(getComputedStyle(grilla).marginTop);
+      const fijo = parseFloat(getComputedStyle(grilla).top) || 0;
+      const recorrido = Math.max(1, caja.height - h0 - grilla.offsetHeight);
+      const avance = clamp((fijo - (caja.top + h0)) / recorrido, 0, 0.9999);
+      grilla.style.setProperty('--sv', avance.toFixed(4));
+      activarServicio(Math.floor(avance * filas.length));
     }
     // carril de proyectos
     if (proyectos && proyectos.classList.contains('carril')) {

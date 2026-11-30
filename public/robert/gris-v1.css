@@ -33,24 +33,6 @@ html.visto .heroe-in>.intro,html.visto .heroe-in>.intro-mas{animation-delay:.6s}
 /* 6 · Logo completo: el recuadro de la firma estaba corrido (viewBox) y cortaba la P; corregido en home.html. Un poco más grande. */
 .marca-firma{width:52px}
 @media (width<=860px){.marca-firma{width:44px}}
-/* 7 · Plano sobrio (feedback Patricio 30-nov: «excesivo»). Solo la planta en línea gris fina que se dibuja
-   y un fundido suave a la foto real. Fuera: letras gigantes, mira, barrido de luz, números, brújula, cotas y contador. */
-.planta{height:170vh;height:170svh}
-.planta-palabra,.planta-mira,.planta-barrido,.planta-marco,.pt-rotulo,.pt-textos,.pt-cota{display:none}
-.planta-svg .pt-muro,.planta-svg .pt-tabique{stroke:rgb(231 230 227/.85);stroke-width:1.4}
-.planta-svg .pt-vidrio,.planta-svg .pt-puerta,.planta-svg .pt-mueble,.planta-svg .pt-silla,.planta-svg .pt-verde{stroke:rgb(231 230 227/.5);stroke-width:1;stroke-opacity:1}
-.planta-svg{opacity:calc(1 - var(--q)*.85)}
-.planta-foto{clip-path:none;opacity:var(--q)}
-.planta-foto img{transform:none}
-.planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/.35),rgb(28 28 28/.1) 40%,rgb(28 28 28/.45))}
-.planta-rejilla{opacity:calc(.5 - var(--q)*.5)}
-.planta-cuenta{left:var(--margen);bottom:clamp(24px,4vw,44px);counter-reset:none;font:400 clamp(1rem,1.4vw,1.25rem)/1.3 var(--titulos);letter-spacing:.04em;text-transform:none;color:#fafafa;opacity:var(--q)}
-.planta-cuenta::before{content:"Del plano a la obra"}
-@media (max-aspect-ratio:1/1){
-  .planta{height:150vh;height:150svh}
-  .planta-svg{width:100%;transform:none}
-  .planta-cuenta{left:var(--margen)}
-}
 /* 8 · Firma del pie entera: letras y PZ siempre visibles en gris claro; la luz del puntero es solo un brillo blanco encima (sin café). */
 .pie-firma{color:#a9a8a5}
 .pf-trazo svg:first-child{color:#a9a8a5}
@@ -59,4 +41,46 @@ html.visto .heroe-in>.intro,html.visto .heroe-in>.intro-mas{animation-delay:.6s}
 [data-encender]::after{text-shadow:0 0 8px rgb(255 255 255/.7),0 0 28px rgb(255 255 255/.35)}
 /* 9 · Paneles: el título del panel que se cierra quedaba cortado («Locales co…») mientras se achicaba. Ahora se esconde al instante. */
 .ab-panel:not(.activo) .ab-titulo,.ab-panel:not(.activo) .ab-cota{opacity:0;transition:opacity .12s linear,transform .12s linear;transition-delay:0s}
-@media (max-aspect-ratio:1/1){.planta-svg{inset:auto 0;top:50%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%)}}
+/* 7 · «Del plano a la obra» (feedback 1-dic): escena fija de 240 vh en 3 tiempos, sin adornos.
+   (a) la planta se dibuja trazo a trazo · (b) la foto real aparece bajo el plano con un divisor que avanza
+   · (c) la lámina se abre a pantalla completa. El wow viene del movimiento y la escala. */
+.planta{height:240vh;height:240svh;border-radius:0;
+  --t:clamp(0,calc(var(--p)/.4),1);--q:clamp(0,calc((var(--p) - .38)/.32),1);--e:clamp(0,calc((var(--p) - .7)/.22),1)}
+.planta::after{display:none}
+.planta-palabra,.planta-mira,.planta-barrido,.planta-marco,.planta-cuenta,.pt-rotulo,.pt-textos,.pt-cota{display:none}
+.planta-fijo{clip-path:inset(calc((1 - var(--e))*9vh) calc((1 - var(--e))*7vw) round calc((1 - var(--e))*28px))}
+.planta-rejilla{opacity:calc(.6 - var(--q)*.6)}
+.planta-svg .pt-muro,.planta-svg .pt-tabique{stroke:rgb(244 243 241/.92);stroke-width:1.6}
+.planta-svg .pt-vidrio,.planta-svg .pt-puerta,.planta-svg .pt-mueble,.planta-svg .pt-silla,.planta-svg .pt-verde{stroke:rgb(244 243 241/.55);stroke-width:1.1;stroke-opacity:1}
+.planta-svg{clip-path:inset(0 0 0 calc(var(--q)*100%))}
+.planta-foto{clip-path:inset(0 calc((1 - var(--q))*100%) 0 0)}
+.planta-foto img{transform:scale(calc(1.12 - var(--q)*.08 - var(--e)*.04))}
+.planta-foto::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--q)*100%);width:1px;background:rgb(255 255 255/.85);z-index:2;opacity:clamp(0,calc(min(var(--q),calc(1 - var(--q)))*20),1)}
+.planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/.2),rgb(28 28 28/0) 35%,rgb(28 28 28/.15) 55%,rgb(28 28 28/.72))}
+.planta-texto{position:absolute;z-index:3;left:calc(var(--margen) + (1 - var(--e))*7vw);right:var(--margen);bottom:calc(clamp(28px,6vh,72px) + (1 - var(--e))*9vh);color:#fafafa;
+  opacity:clamp(0,calc(var(--p)*8 - .4),1);translate:0 calc((1 - clamp(0,calc(var(--p)*6),1))*24px)}
+.planta-titular{margin:0;font:300 clamp(2.6rem,7.4vw,7.6rem)/.95 var(--titulos);letter-spacing:-.03em;text-wrap:balance}
+.planta-apoyo{margin:clamp(12px,1.6vw,22px) 0 0;max-width:34em;font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.45;color:rgb(250 250 250/.86)}
+.planta-dato{margin:10px 0 0;font:500 .8rem/1 var(--titulos);letter-spacing:.16em;text-transform:uppercase;color:rgb(250 250 250/.7)}
+@media (max-aspect-ratio:1/1){
+  .planta{height:220vh;height:220svh}
+  .planta-svg{inset:auto 0;top:38%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%)}
+  .planta-fijo{clip-path:inset(calc((1 - var(--e))*6vh) calc((1 - var(--e))*4vw) round calc((1 - var(--e))*20px))}
+  .planta-texto{left:calc(var(--margen) + (1 - var(--e))*4vw);bottom:calc(32px + (1 - var(--e))*6vh)}
+}
+/* 10 · «Lo que hacemos» (feedback 1-dic): escena fija, ~100 vh de desplazamiento por servicio, foto que entra
+   con barrido + zoom y fotos en su mayor resolución real. Solo pantalla ancha; en chica quedan las tarjetas. */
+@media (width>980px){
+  .servicios>.contenedor::after{content:"";display:block;height:400vh;height:400svh}
+  .sv-grilla{position:sticky;top:calc(var(--cab) + 2vh);height:calc(100svh - var(--cab) - 5vh);align-items:stretch}
+  .sv-lista{display:flex;flex-direction:column}
+  .sv-fila{flex:1;min-height:0;padding:clamp(10px,1.6vh,22px) 0}
+  .sv-escenario{position:relative;top:auto;height:min(100%,700px);align-self:center}
+  .sv-plano{clip-path:inset(0 100% 0 0);transition:clip-path 1.35s cubic-bezier(.65,0,.25,1)}
+  .sv-plano img{scale:1.16;transition:scale 2.2s cubic-bezier(.22,1,.36,1)}
+  .sv-plano.activo,.sv-plano.sale{clip-path:inset(0 0 0 0)}
+  .sv-plano.activo img{scale:1}
+  .sv-plano.sale img{scale:1.04}
+}
+.planta-texto::before{content:"";position:absolute;z-index:-1;left:-8%;top:-35%;width:min(980px,90%);height:170%;background:radial-gradient(closest-side,rgb(28 28 28/.88),rgb(28 28 28/.55) 55%,transparent);pointer-events:none}
+.planta-texto{text-shadow:0 2px 24px rgb(28 28 28/.45)}
