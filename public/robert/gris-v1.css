@@ -30,3 +30,33 @@ html.visto .heroe-in>.intro,html.visto .heroe-in>.intro-mas{animation-delay:.6s}
 .pie-haz{background:radial-gradient(circle,rgb(255 255 255/.10) 0,rgb(255 255 255/.04) 30%,transparent 62%)}
 .pie-tira::after{background:radial-gradient(50% 100% at 50% 0%,rgb(255 255 255/.07),transparent 75%)}
 .planta-rejilla{background:linear-gradient(rgb(231 230 227/.09) 1px,transparent 1px) 0 0/192px 192px,linear-gradient(90deg,rgb(231 230 227/.09) 1px,transparent 1px) 0 0/192px 192px,linear-gradient(rgb(231 230 227/.045) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgb(231 230 227/.045) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(70% 60% at 50% 50%,rgb(255 255 255/.05),transparent 72%)}
+/* 6 · Logo completo: el recuadro de la firma estaba corrido (viewBox) y cortaba la P; corregido en home.html. Un poco más grande. */
+.marca-firma{width:52px}
+@media (width<=860px){.marca-firma{width:44px}}
+/* 7 · Plano sobrio (feedback Patricio 30-nov: «excesivo»). Solo la planta en línea gris fina que se dibuja
+   y un fundido suave a la foto real. Fuera: letras gigantes, mira, barrido de luz, números, brújula, cotas y contador. */
+.planta{height:170vh;height:170svh}
+.planta-palabra,.planta-mira,.planta-barrido,.planta-marco,.pt-rotulo,.pt-textos,.pt-cota{display:none}
+.planta-svg .pt-muro,.planta-svg .pt-tabique{stroke:rgb(231 230 227/.85);stroke-width:1.4}
+.planta-svg .pt-vidrio,.planta-svg .pt-puerta,.planta-svg .pt-mueble,.planta-svg .pt-silla,.planta-svg .pt-verde{stroke:rgb(231 230 227/.5);stroke-width:1;stroke-opacity:1}
+.planta-svg{opacity:calc(1 - var(--q)*.85)}
+.planta-foto{clip-path:none;opacity:var(--q)}
+.planta-foto img{transform:none}
+.planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/.35),rgb(28 28 28/.1) 40%,rgb(28 28 28/.45))}
+.planta-rejilla{opacity:calc(.5 - var(--q)*.5)}
+.planta-cuenta{left:var(--margen);bottom:clamp(24px,4vw,44px);counter-reset:none;font:400 clamp(1rem,1.4vw,1.25rem)/1.3 var(--titulos);letter-spacing:.04em;text-transform:none;color:#fafafa;opacity:var(--q)}
+.planta-cuenta::before{content:"Del plano a la obra"}
+@media (max-aspect-ratio:1/1){
+  .planta{height:150vh;height:150svh}
+  .planta-svg{width:100%;transform:none}
+  .planta-cuenta{left:var(--margen)}
+}
+/* 8 · Firma del pie entera: letras y PZ siempre visibles en gris claro; la luz del puntero es solo un brillo blanco encima (sin café). */
+.pie-firma{color:#a9a8a5}
+.pf-trazo svg:first-child{color:#a9a8a5}
+[data-encender]::before{display:none}
+.pf-luz{filter:drop-shadow(0 0 8px rgb(255 255 255/.45))}
+[data-encender]::after{text-shadow:0 0 8px rgb(255 255 255/.7),0 0 28px rgb(255 255 255/.35)}
+/* 9 · Paneles: el título del panel que se cierra quedaba cortado («Locales co…») mientras se achicaba. Ahora se esconde al instante. */
+.ab-panel:not(.activo) .ab-titulo,.ab-panel:not(.activo) .ab-cota{opacity:0;transition:opacity .12s linear,transform .12s linear;transition-delay:0s}
+@media (max-aspect-ratio:1/1){.planta-svg{inset:auto 0;top:50%;width:100%;height:auto;aspect-ratio:16/9;transform:translateY(-50%)}}
