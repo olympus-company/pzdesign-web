@@ -1,0 +1,71 @@
+---
+// Lista de cotización (reemplaza el carro de la maqueta): productos con cantidad, sin precios, y datos de contacto. Se envía a Paola por WhatsApp o por correo.
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import {negocio, whatsapp} from '../lib/negocio';
+---
+<Base title="Mi cotización de mobiliario | PZ Design" description="Revisa los modelos y cantidades que elegiste y envía tu solicitud a PZ Design. Te respondemos con disponibilidad, plazo de entrega y condiciones." migas={[{nombre:'Mobiliario de oficina',ruta:'/mobiliario-de-oficina/'},{nombre:'Mi cotización',ruta:'/cotizacion/'}]}>
+<Intro titulo="Mi cotización" respuesta="Aquí están los modelos que elegiste, con la cantidad de cada uno. Completa tus datos y envíanos la lista por WhatsApp o por correo. Revisamos tu solicitud y te respondemos con disponibilidad, plazo de entrega y condiciones. Las sillas se entregan en 3 a 7 días hábiles y el mobiliario en 7 a 20 días hábiles."/>
+<section class="container section compra cotizacion">
+  <div>
+    <h2 class="solo-lectores sr-only">Productos de tu cotización</h2>
+    <ul class="lineas" data-lineas></ul>
+    <div class="carro-vacio" data-vacio><p>Todavía no agregas productos a tu cotización.</p><a class="button" href="/mobiliario-de-oficina/">Ver el catálogo <span class="flecha" aria-hidden="true">↗</span></a></div>
+    <p class="small muted">¿Buscas algo que no está en el catálogo? Escríbelo en el comentario: también diseñamos mobiliario a medida.</p>
+  </div>
+  <aside class="resumen">
+    <h2>Tus datos</h2>
+    <form class="form-grid" data-cotizacion-form>
+      <label>Nombre<input name="nombre" required autocomplete="name" maxlength="120"/></label>
+      <label>Empresa <span class="small">Opcional</span><input name="empresa" autocomplete="organization" maxlength="120"/></label>
+      <label>Correo<input name="correo" type="email" required autocomplete="email" maxlength="160"/></label>
+      <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel" maxlength="40"/></label>
+      <label>Comuna<input name="comuna" required maxlength="80" placeholder="Providencia"/></label>
+      <label>Fecha estimada <span class="small">Opcional</span><input name="fecha" type="date"/></label>
+      <label>Comentario <span class="small">Opcional</span><textarea name="comentario" maxlength="1500" placeholder="Por ejemplo: equipamos 20 puestos en un piso nuevo"></textarea></label>
+      <p class="status" data-sin-productos role="status" hidden>Agrega al menos un producto o cuéntanos en el comentario qué necesitas.</p>
+      <div class="cotizacion-envio">
+        <button type="submit" class="button">Enviar por WhatsApp <span class="flecha" aria-hidden="true">↗</span></button>
+        <a class="button secondary" data-correo href={`mailto:${negocio.correo}`}>O envíalo por correo</a>
+      </div>
+      <p class="small">Usaremos estos datos solo para responder tu cotización. Revisa nuestra <a href="/privacidad/">política de privacidad</a>.</p>
+      <noscript><p>Para enviar tu cotización, escríbenos a <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a> o por <a href={whatsapp()}>WhatsApp</a>.</p></noscript>
+    </form>
+  </aside>
+</section>
+</Base>
+<script>
+import {leer,guardar,mensaje,type Datos} from '../lib/cotizacion';
+import {whatsapp,negocio} from '../lib/negocio';
+const lineas=document.querySelector<HTMLElement>('[data-lineas]')!;
+const vacio=document.querySelector<HTMLElement>('[data-vacio]')!;
+const pintar=()=>{
+  const l=leer();
+  vacio.hidden=l.length>0;
+  lineas.replaceChildren(...l.map(x=>{
+    const li=document.createElement('li');li.className='linea sin-precio';
+    li.innerHTML=`<img src="${x.imagen}" alt="" width="800" height="860" loading="lazy"/><div><h3><a href="/mobiliario-de-oficina/${x.slug}/"></a></h3></div><div class="cant"><button type="button" data-menos aria-label="Quitar una unidad">−</button><span></span><button type="button" data-mas aria-label="Agregar una unidad">+</button></div><button type="button" class="quitar" data-quitar>Quitar</button>`;
+    li.querySelector('h3 a')!.textContent=x.modelo;li.querySelector('.cant span')!.textContent=String(x.cantidad);
+    li.querySelector('[data-mas]')!.addEventListener('click',()=>{x.cantidad++;guardar(l);});
+    li.querySelector('[data-menos]')!.addEventListener('click',()=>{x.cantidad=Math.max(1,x.cantidad-1);guardar(l);});
+    li.querySelector('[data-quitar]')!.addEventListener('click',()=>guardar(l.filter(y=>y!==x)));
+    return li;}));
+};
+pintar();document.addEventListener('cotizacion',pintar);
+const form=document.querySelector<HTMLFormElement>('[data-cotizacion-form]')!;
+const aviso=form.querySelector<HTMLElement>('[data-sin-productos]')!;
+const correo=form.querySelector<HTMLAnchorElement>('[data-correo]')!;
+const datos=()=>Object.fromEntries(new FormData(form)) as unknown as Datos;
+// Valida y devuelve el texto del pedido, o null si falta algo.
+const listo=()=>{
+  if(!form.reportValidity())return null;
+  const d=datos(),l=leer();
+  aviso.hidden=l.length>0||d.comentario.trim().length>0;
+  return aviso.hidden?mensaje(l,d):null;
+};
+// El enlace de correo se mantiene al día con la lista y los datos, así funciona como enlace normal.
+const actualizarCorreo=()=>{const d=datos();correo.href=`mailto:${negocio.correo}?subject=${encodeURIComponent(`Cotización PZ Design · ${d.empresa||d.nombre}`)}&body=${encodeURIComponent(mensaje(leer(),d))}`;};
+form.addEventListener('input',actualizarCorreo);document.addEventListener('cotizacion',actualizarCorreo);actualizarCorreo();
+correo.addEventListener('click',ev=>{if(!listo())ev.preventDefault();else actualizarCorreo();});
+form.addEventListener('submit',ev=>{ev.preventDefault();const texto=listo();if(texto)window.location.assign(whatsapp(texto));});
+</script>

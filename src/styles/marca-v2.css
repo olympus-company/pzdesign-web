@@ -1,0 +1,201 @@
+/* Marca v2 (23-nov) · capa visual del manual aprobado («Así se ve la marca en la web»).
+   Va después de global.css y movil.css: pisa solo lo visual, no el contenido. */
+
+/* Base: sin vidrio en la cabecera, fotos sin filtro */
+html,body{background:var(--hueso);color:var(--espresso)}
+::selection{background:var(--arcilla);color:var(--hueso)}
+:focus-visible{outline-color:var(--arcilla)}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em}
+.eyebrow{font-family:var(--titulos);font-weight:500;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--arcilla)}
+.eyebrow::before{background:var(--arcilla)}
+
+/* Cabecera espresso con la firma */
+.site-header,.site-header.baja{background:var(--espresso);color:var(--hueso);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.site-header.baja{box-shadow:0 1px 0 var(--linea-noche)}
+.brand{gap:14px;color:var(--hueso)}
+.brand-firma svg{width:58px;height:44px;fill:currentColor;transition:width .5s var(--curva)}
+.baja .brand-firma svg{width:48px}
+.brand-word{display:grid;gap:5px;font-family:var(--titulos);font-weight:300;letter-spacing:.42em;font-size:.78rem;line-height:1}
+.brand-word span+span{font-size:.58rem;letter-spacing:.62em;color:var(--sobre-noche-suave)}
+.desktop-nav{font-family:var(--titulos);color:#D8CABD}
+.desktop-nav a:hover,.desktop-nav a[aria-current=page]{color:var(--hueso)}
+.desktop-nav a:last-child{padding:11px 22px;border-radius:var(--r-pildora);background:var(--arcilla);color:var(--hueso);font-weight:500;transition:background .35s,translate .5s var(--curva)}
+.desktop-nav a:last-child:hover{background:var(--arcilla-hover)}
+.oscura-arriba .site-header:not(.baja){color:var(--hueso)}
+.carro-boton{color:var(--hueso)}
+
+/* Botón píldora arcilla con flecha en círculo hueso que gira al pasar el mouse */
+.button{border-radius:var(--r-pildora);border-color:var(--arcilla);background:var(--arcilla);color:var(--hueso);font-family:var(--titulos);font-weight:500;letter-spacing:.01em;transition:background .35s,border-color .35s,color .35s,translate .5s var(--curva)}
+.button:hover{background:var(--arcilla-hover);border-color:var(--arcilla-hover)}
+.button.secondary{background:transparent;color:var(--espresso);border-color:var(--espresso)}
+.button.secondary:hover{background:var(--espresso);color:var(--hueso);border-color:var(--espresso)}
+.button .flecha,.button:has(.flecha) .flecha{width:42px;height:42px;background:var(--hueso);color:var(--arcilla);font-size:0;transform:none;transition:transform .5s var(--curva)}
+.button .flecha::before{content:'→';font-size:1.15rem;line-height:1}
+.button:hover .flecha,a.button:hover .flecha{width:42px;background:var(--hueso);color:var(--arcilla);transform:rotate(-45deg)}
+.cta .button:hover .flecha{background:var(--hueso);color:var(--arcilla)}
+.actions>a:not(.button),.section-heading>a,.manifiesto-enlace{font-family:var(--titulos);font-weight:500;border-bottom:1px solid var(--arcilla);text-decoration:none}
+
+/* ===== Héroe de la portada (maqueta del manual) ===== */
+.v2-heroe{position:relative;overflow:hidden;background:var(--espresso);color:var(--hueso);padding-top:88px}
+.v2-heroe-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:min(46vw,760px)}
+.v2-copia{position:relative;z-index:2;width:min(50%,640px);padding-block:clamp(48px,5vw,88px)}
+.v2-titular{font-size:clamp(2.6rem,5.6vw,6rem);font-weight:400;line-height:1.02;letter-spacing:-.02em;max-width:none;margin-bottom:clamp(20px,2.4vw,36px)}
+.v2-palabra{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.v2-palabra>span{display:inline-block;animation:v2-sube 1s var(--curva) both;animation-delay:calc(.15s + var(--i)*60ms)}
+.v2-acento{color:var(--arcilla-clara)}
+@keyframes v2-sube{from{transform:translateY(105%);filter:blur(6px)}to{transform:none;filter:none}}
+.v2-heroe .intro{color:#D8CABD;font-size:clamp(1rem,1.15vw,1.15rem);max-width:34em;margin:0}
+.v2-heroe .actions{margin-top:clamp(28px,3vw,44px);gap:16px 30px}
+.v2-heroe .actions>a:not(.button){color:var(--hueso);border-color:var(--arcilla-clara)}
+/* Galería inclinada: el bloque sangra más allá del héroe (arriba, abajo y a los lados) y el borde del héroe lo recorta;
+   una máscara vertical y otra lateral desvanecen las fotos, así ninguna queda cortada en seco. Sin pausa al pasar el mouse. */
+/* La galería llega siempre al borde derecho de la pantalla: en pantallas anchas el contenedor (1320 px) queda centrado y el espacio sobrante a la derecha es max(margen, (100vw - ancho)/2). */
+.v2-galeria{--sobra:max(var(--margen),(100vw - var(--ancho))/2);position:absolute;z-index:1;top:0;bottom:0;right:calc(-1*var(--sobra) - 2vw);width:calc(58% + var(--sobra) + 2vw);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 20%,#000 80%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.v2-inclina{--hueco:clamp(12px,1.6vw,24px);position:absolute;left:-14%;top:-32%;width:142%;height:164%;display:flex;align-items:flex-start;gap:var(--hueco);transform:perspective(2200px) rotateX(18deg) rotateZ(-11deg)}
+/* Pantallas anchas: la galería crece hasta el borde, pero las fotos mantienen el tamaño de 1440 px (si no, se ven gigantes y pixeladas) */
+@media(min-width:1600px){.v2-inclina{left:auto;right:-240px;width:1500px}}
+.v2-col{flex:1;min-width:0}
+.v2-pista{display:flex;flex-direction:column;gap:var(--hueco);animation:v2-corre 70s linear infinite}
+.v2-col-0{margin-top:-6%}.v2-col-1{margin-top:-30%}.v2-col-2{margin-top:-14%}.v2-col-3{margin-top:-38%}
+.v2-col-0 .v2-pista{animation-delay:-8s}
+.v2-col-1 .v2-pista{animation-duration:84s;animation-direction:reverse;animation-delay:-31s}
+.v2-col-2 .v2-pista{animation-duration:76s;animation-delay:-52s}
+.v2-col-3 .v2-pista{animation-duration:92s;animation-direction:reverse;animation-delay:-17s}
+.v2-col figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:var(--noche-2)}
+.v2-col img{width:100%;height:100%;object-fit:cover}
+.v2-col figcaption{position:absolute;left:10px;bottom:10px;margin:0;padding:6px 9px;border-radius:4px;background:var(--hueso);color:var(--espresso);font:500 .68rem/1 var(--titulos);letter-spacing:.12em;text-transform:uppercase}
+/* El bucle avanza justo un juego de fotos (la mitad de la pista menos medio hueco): el salto no se nota */
+@keyframes v2-corre{to{transform:translateY(calc(-50% - var(--hueco)/2))}}
+
+/* Marquesina de clientes sobre arena */
+.v2-clientes{background:var(--arena);color:var(--espresso);overflow:hidden;padding-block:clamp(18px,1.6vw,26px)}
+.v2-cinta-pista{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);width:max-content;white-space:nowrap;font:400 clamp(1.2rem,1.7vw,1.6rem)/1 var(--titulos);animation:v2-cinta 60s linear infinite}
+.v2-cinta-pista i{font-style:normal;font-size:.5em;color:var(--arcilla)}
+@keyframes v2-cinta{to{transform:translateX(-50%)}}
+
+/* Servicios: tarjetas con foto que se expanden */
+.v2-servicios{background:var(--hueso);padding-block:var(--seccion) calc(var(--seccion)/2)}
+.v2-servicios .section-heading h2{max-width:12em}
+.v2-tarjetas{display:flex;gap:clamp(10px,1.2vw,18px);height:clamp(380px,30vw,540px)}
+.v2-tarjeta{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:var(--r-foto);background:var(--espresso);color:var(--hueso);text-decoration:none;transition:flex-grow .8s var(--curva)}
+.v2-tarjeta:hover,.v2-tarjeta:focus-visible{flex-grow:2.2}
+.v2-tarjeta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transition:transform 1.2s var(--curva),opacity .6s}
+.v2-tarjeta:hover img,.v2-tarjeta:focus-visible img{transform:scale(1.06);opacity:.8}
+.v2-tarjeta-texto{position:absolute;left:clamp(16px,1.6vw,26px);right:clamp(16px,1.6vw,26px);bottom:clamp(16px,1.6vw,26px);display:grid;gap:10px}
+.v2-tarjeta-titulo{font:400 clamp(1.15rem,1.9vw,1.75rem)/1.1 var(--titulos)}
+.v2-tarjeta-detalle{font-size:1rem;line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--curva),opacity .4s}
+.v2-tarjeta:hover .v2-tarjeta-detalle,.v2-tarjeta:focus-visible .v2-tarjeta-detalle{max-height:6em;opacity:1}
+.v2-tarjeta-ir{position:absolute;top:clamp(14px,1.4vw,22px);right:clamp(14px,1.4vw,22px);display:grid;place-items:center;width:clamp(40px,3vw,48px);aspect-ratio:1;border-radius:50%;background:var(--arcilla);transition:transform .5s var(--curva)}
+.v2-tarjeta-ir svg{width:45%}
+.v2-tarjeta:hover .v2-tarjeta-ir{transform:rotate(-45deg)}
+
+/* Resto de las secciones con el sistema: bandas arena y espresso, tarjetas sin sombra */
+.banda-arena{background:var(--hueso)}
+.banda-arena .muted{color:#5E5049}
+.banda-noche{background:var(--espresso)}
+.cara .velo{background:rgb(46 36 32 / .45)}
+.cara:hover .velo{background:rgb(46 36 32 / .35)}
+.pe-velo{background:rgb(46 36 32 / .5)}
+.b-grande{background:var(--espresso)!important}
+.b-roble{background:var(--arcilla)!important}
+.b-roble span,.b-roble .b-rotulo{color:#F6E6DC}
+.bento>div{background:var(--arena)}
+.b-cota{stroke:var(--arcilla-clara)}
+.tr-si{color:var(--espresso)}
+.tr-no{color:rgb(46 36 32 / .16)}
+.product-visual{background:var(--papel);border-radius:var(--r-tarjeta)}
+.cta{background:var(--espresso);border-radius:var(--r-tarjeta)}
+.cta .button{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
+.cta .button:hover{background:var(--arcilla-hover);border-color:var(--arcilla-hover);color:var(--hueso)}
+.cta .firma-fondo{color:var(--arcilla-clara)}
+.cta .firma-fondo svg{opacity:.12}
+.toast{border-radius:var(--r-campo);box-shadow:none}
+.maqueta-aviso{border-radius:var(--r-pildora)}
+.steps li::before{color:var(--arcilla)}
+.split ul li::before{background:var(--arcilla)}
+input,select,textarea{border-radius:var(--r-campo);border-color:var(--piedra)}
+input:focus,select:focus,textarea:focus{border-color:var(--arcilla)}
+.page-intro h1{font-weight:400}
+
+/* Aparición por scroll sin JavaScript donde el navegador lo permite (la opacidad nunca llega a 0) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .project-card,.product-card,.faq details,.steps li,.v2-tarjetas{animation:v2-aparece linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@keyframes v2-aparece{from{opacity:.35;translate:0 40px}to{opacity:1;translate:0 0}}
+
+/* ===== Celular ===== */
+@media(max-width:860px){
+  .v2-heroe{padding-top:68px}
+  .v2-heroe-in{min-height:0}
+  .v2-copia{width:auto;padding-block:36px 8px}
+  .v2-titular{font-size:clamp(2.3rem,11.5vw,3.4rem)}
+  .v2-heroe .intro{font-size:1rem;line-height:1.6}
+  .v2-heroe .actions{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+  .v2-heroe .actions>a:not(.button){display:inline-block}
+  .v2-heroe .actions .button{width:auto}
+  .v2-galeria{position:relative;top:auto;bottom:auto;right:auto;width:calc(100% + 2*var(--margen) + 16%);margin-left:calc(-1*var(--margen) - 8%);height:clamp(380px,104vw,540px);margin-top:12px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .v2-inclina{left:-14%;top:-30%;width:132%;height:160%;transform:perspective(1200px) rotateX(14deg) rotateZ(-9deg)}
+  .v2-col figcaption{font-size:.6rem;left:6px;bottom:6px;padding:5px 7px}
+  .v2-tarjetas{flex-direction:column;height:auto}
+  .v2-tarjeta{flex:none;height:auto;aspect-ratio:6/5}
+  .v2-tarjeta:hover,.v2-tarjeta:focus-visible{flex-grow:0}
+  .v2-tarjeta-detalle{max-height:none;opacity:1}
+  .v2-tarjeta img{opacity:.55}
+  .v2-tarjeta-texto{right:20px}
+  .mobile-nav summary{border-radius:var(--r-pildora);border-color:rgb(243 239 233 / .4)}
+  .mobile-nav[open] summary{background:var(--hueso);color:var(--espresso);border-color:var(--hueso)}
+  .site-header:has(.mobile-nav[open]){background:var(--espresso);color:var(--hueso)}
+  .mobile-nav nav{background:var(--espresso);color:var(--hueso)}
+  .mobile-nav nav a{border-bottom-color:var(--linea-noche)}
+  .mobile-nav nav>a span{color:var(--arcilla-clara)}
+  .mobile-nav nav>a[aria-current=page]{color:var(--arcilla-clara)}
+  .menu-pie p{color:var(--sobre-noche-suave)}
+  .brand-word{font-size:.66rem;gap:4px}
+  .brand-word span+span{font-size:.5rem}
+  .brand-firma svg,.baja .brand-firma svg{width:46px;height:36px}
+}
+@media(max-width:380px){.brand-word{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  .v2-palabra>span{animation:none}
+  .v2-pista,.v2-cinta-pista,.mos-item img{animation:none}
+  }
+@media(max-width:420px){.bento strong{font-size:clamp(1.7rem,8.4vw,2.3rem)}}
+.bento strong{line-height:1;padding-block:.24em .2em;margin-block:-.12em 0}
+/* Texto chico sobre arena: arcilla y taupe no llegan a 4,5:1 ahí; se oscurecen solo en ese fondo */
+.bento>div:not(.b-grande):not(.b-roble) .b-rotulo,.banda-arena .eyebrow{color:#8E4025}
+.bento>div:not(.b-grande):not(.b-roble) span:not(.b-rotulo),.banda-arena .muted,.banda-arena .product-card p{color:#55463F}
+/* Texto sobre foto: velo plano espresso (sin degradado) para que lea en fotos claras */
+.cara .velo{background:rgb(46 36 32 / .58)}
+@media(max-width:860px){.gh-texto{background:rgb(46 36 32 / .78);padding-top:20px}}
+.carro-boton{border-color:var(--linea-noche)}
+.carro-boton:hover{background:var(--arcilla);color:var(--hueso)}
+/* Héroe en una frase (como la maqueta); el resto del párrafo answer-first sigue en el HTML y se abre con «Leer más» */
+.v2-heroe .intro-resto{display:none}
+.v2-heroe .intro-resto.abierto{display:inline}
+.no-js .v2-heroe .intro-resto,html:not(.js) .v2-heroe .intro-resto{display:inline}
+html:not(.js) .intro-mas{display:none}
+.intro-mas{margin-top:12px;padding:0;border:0;background:none;color:#D8CABD;font:500 .92rem/1.4 var(--titulos);border-bottom:1px solid rgb(243 239 233 / .35);cursor:pointer}
+.intro-mas:hover{color:var(--hueso)}
+/* ===== Mi cotización (28-nov): botón del encabezado, lista sin precios y envío por WhatsApp o correo ===== */
+.cotizacion-boton{display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border:1px solid rgb(243 239 233 / .4);border-radius:var(--r-pildora);color:var(--hueso);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .4s,color .4s}
+.cotizacion-boton:hover,.cotizacion-boton[aria-current]{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
+.cb-corto{display:none}
+.product-card .plazo{margin-top:-4px}
+.linea.sin-precio{grid-template-columns:96px minmax(0,1fr) auto auto}
+.carro-vacio{display:grid;gap:14px;justify-items:start;padding:24px 0}
+.carro-vacio[hidden]{display:none}
+.cotizacion-envio{display:flex;flex-wrap:wrap;gap:12px}
+.cotizacion .resumen .button{width:auto}
+@media(max-width:860px){.linea.sin-precio{grid-template-areas:'img info info' 'img cant quitar'}.linea.sin-precio .quitar{justify-self:end}}
+.cb-icono{display:none;width:22px;height:22px}
+@media(max-width:1360px){.desktop-nav{gap:20px}.desktop-nav a:last-child{padding:10px 16px}}
+@media(max-width:1360px){.cotizacion-boton{position:relative;width:42px;height:42px;padding:0;justify-content:center}.cb-largo,.cb-corto,.cb-par{display:none}.cb-icono{display:block}.cb-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--arcilla);color:var(--hueso);font-size:.72rem;font-weight:700;display:grid;place-items:center}}
+.hogar-lineas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.hogar-lineas h3{font-size:1.35rem}
+@media(max-width:860px){.hogar-lineas{grid-template-columns:1fr}}
+@media(max-width:1120px){.header-inner{gap:12px}.cabecera-acciones{gap:8px}.desktop-nav{gap:9px;font-size:.78rem}.desktop-nav a:last-child{padding:9px 12px}.brand-word{letter-spacing:.2em}}
+.desktop-nav a{white-space:nowrap}
+@media(max-width:900px){.desktop-nav{gap:8px;font-size:.76rem}}

@@ -1,0 +1,7 @@
+---
+// Reseñas de Google y testimonios reales de clientes. No dibuja nada mientras src/data/resenas.json esté vacío:
+// cada entrada debe ser {autor, texto, fuente, fecha} verificable; nunca se inventan.
+import resenas from '../data/resenas.json';
+const items=resenas as {autor:string;texto:string;fuente:string;fecha:string}[];
+---
+{items.length>0&&<section class="container section resenas"><h2>Lo que dicen nuestros clientes</h2><ul class="resenas-lista">{items.map(r=><li><blockquote><p>{r.texto}</p><footer>{r.autor} · {r.fuente}, {r.fecha}</footer></blockquote></li>)}</ul></section>}

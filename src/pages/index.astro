@@ -2,20 +2,81 @@
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import Imagen from '../components/Imagen.astro';
-import ProyectoCard from '../components/ProyectoCard.astro';
 import ProductoCard from '../components/ProductoCard.astro';
+import ProyectoCard from '../components/ProyectoCard.astro';
+import Resenas from '../components/Resenas.astro';
+import fotos from '../data/fotos-portada.json';
+import fotosGen from '../data/fotos-portada-gen.json';
 import servicios from '../data/servicios.json';
 import proyectos from '../data/proyectos.json';
-import catalogo from '../data/catalogo.json';
+import {publicados, porSlug} from '../lib/catalogo';
+import imagenes from '../data/imagenes.json';
+import firma from '../../public/img/marca/firma-pz.svg?raw';
 import {negocio} from '../lib/negocio';
-const destacados=['kupfer-2','panini','radio-40-principales'];
+import {cinta,altoLogo,logoDe,logoProyecto} from '../lib/clientes';
+const P=(slug:string)=>proyectos.find(p=>p.slug===slug)!;
+const dim=(src:string)=>imagenes[src as keyof typeof imagenes];
+const alt=(p:ReturnType<typeof P>)=>`${p.nombre} de ${p.cliente}, proyecto de ${p.tipo.toLowerCase()} realizado por PZ Design`;
+// Héroe: una sola foto grande que sale de datos (fotos-portada.json). Los tamaños WebP los genera `npm run fotos`.
+const heroe=fotosGen.heroe;
+if(heroe.fuente!==fotos.heroe||heroe.enfoque!==fotos.heroeEnfoque)throw new Error(`La foto del héroe cambió en fotos-portada.json: corre «npm run fotos» (${heroe.fuente} → ${fotos.heroe})`);
+const proyectoHeroe=proyectos.find(p=>fotos.heroe.includes(`/${p.slug}/`));
+const altHeroe=proyectoHeroe?`${proyectoHeroe.nombre} de ${proyectoHeroe.cliente}, proyecto de ${proyectoHeroe.tipo.toLowerCase()} realizado por PZ Design`:'Proyecto de oficinas realizado por PZ Design';
+const sizesHeroe='max(100vw,150vh)';
+const mediaMovil='(max-width: 600px)';
+// Tarjeta del mobiliario: un abanico de productos confirmados del catálogo (sin butacas ni cabinas), cada uno con su lugar y escala.
+const mosaicoSlugs:[string,string][]=[['ergohuman','m-a'],['big-boss-negra','m-b'],['gold-up','m-c'],['logan-malla','m-d'],['max-plus','m-e'],['tossy-blanca','m-f']];
+const mosaico=mosaicoSlugs.map(([slug,pos])=>{const p=porSlug(slug);return p&&publicados.includes(p)?{pos,modelo:p.modelo,src:p.imagen.replace('/catalogo/','/catalogo/mini/'),...dim(p.imagen.replace('/catalogo/','/catalogo/mini/'))}:null;}).filter((x):x is NonNullable<typeof x>=>!!x);
+const titular=['Espacios','de','trabajo','diseñados','a','la','medida'];
+const fotoServicio:Record<string,string>={'habilitacion-de-oficinas':'pesco-edificio-comercial/06','diseno-y-arquitectura-interior':'sadia-brf/03','proyectos-especiales':'radio-40-principales/01','locales-comerciales':'la-folie/02'};
+const tarjetas=servicios.map(s=>{const src=`/img/proyectos/mini/${fotoServicio[s.slug]}.jpg`;return {href:`/${s.slug}/`,titulo:s.titulo,texto:s.intro,src,...dim(src)};});
+const grilla=fotos.portada.map(sl=>P(sl));
+const tarjetaProyectos=fotos.tarjetaProyectos;
+const dimTarjeta=dim(tarjetaProyectos);
+const altTarjeta=`${P(tarjetaProyectos.split('/')[3]).nombre} de ${P(tarjetaProyectos.split('/')[3]).cliente}, proyecto de oficinas realizado por PZ Design`;
+const conM2=proyectos.filter(p=>p.m2);
+const totalM2=conM2.reduce((a,p)=>a+Number(p.m2),0);
+const manifiesto='Tu empresa cambia. Diseñamos el espacio para lo que viene. Escuchamos lo que necesita tu equipo y lo traducimos en un proyecto integrado, con diseño, presupuesto, obra y equipamiento supervisados por Paola.';
+const cifraK=(P('kupfer-2').resultado?.cifra??'').match(/^(\D*)([\d.,]+)(.*)$/);
+const flecha='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 ---
 <Base title="Habilitación de oficinas y diseño interior | PZ Design" description="Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago. Un proceso integrado, mobiliario a medida y un responsable de principio a fin.">
-<section class="container hero"><p class="eyebrow">Arquitectura + diseño de interior · Desde {negocio.fundacion}</p><h1>Espacios que acompañan<br/>a tu empresa</h1><p class="intro answer-first">Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago con soluciones a la medida. Integramos arquitectura interior, obra y mobiliario para que tu espacio responda a las necesidades de tu equipo. Te acompañamos desde el levantamiento hasta la entrega, con un solo responsable y una propuesta acordada contigo.</p><div class="hero-bottom"><div class="actions"><a class="button" href="/contacto/">Conversemos sobre tu proyecto ↗</a><a href="/proyectos/">Conoce nuestro trabajo</a></div><p class="hero-note">Tu empresa cambia.<br/>Diseñamos el espacio para lo que viene.</p></div></section>
-<figure class="container"><Imagen src="/img/proyectos/kupfer-2.jpg" alt="Puestos de trabajo y paneles separadores en el edificio comercial de Küpfer"/><figcaption>Küpfer · Edificio comercial · 585 m² intervenidos</figcaption></figure>
-<section class="container section"><div class="section-heading"><h2>Un proyecto, una mirada integral</h2><a href="/como-trabajamos/">Conoce nuestro proceso ↗</a></div><div class="grid two">{servicios.map((s,i)=><article class="service-card"><p class="number">0{i+1}</p><h3><a href={`/${s.slug}/`}>{s.titulo}</a></h3><p>{s.texto}</p></article>)}</div></section>
-<section class="container section"><div class="section-heading"><h2>Espacios con identidad</h2><a href="/proyectos/">Ver todos los proyectos ↗</a></div><div class="grid">{destacados.map(slug=><ProyectoCard proyecto={proyectos.find(p=>p.slug===slug)}/>)}</div></section>
-<section class="container section"><div class="split"><div><p class="eyebrow">Diseño y ejecución</p><h2>Lo que acordamos guía lo que entregamos</h2></div><div><p>Escuchamos lo que necesita tu empresa y lo traducimos en un proyecto integrado. Coordinamos diseño, presupuesto, obra y equipamiento con equipo propio y contratistas supervisados por Paola.</p><p>Buscamos que cada decisión se refleje en una solución útil, con muebles de calidad y atención durante el proceso.</p><a href="/paola-zaid/">Conoce a Paola Zaid ↗</a></div></div></section>
-<section class="container section"><div class="section-heading"><h2>Mobiliario para tu forma de trabajar</h2><a href="/mobiliario-de-oficina/">Explora el catálogo ↗</a></div><p class="text-column">Te ayudamos a elegir según el espacio y la cantidad que necesitas. Entregamos las sillas armadas en 3 a 7 días hábiles; el mobiliario tiene un plazo de 7 a 20 días hábiles, sujeto a la confirmación de tu cotización.</p><div class="grid">{['tossy-negra','ergohuman','gold-up'].map(slug=><ProductoCard producto={catalogo.find(p=>p.slug===slug)}/>)}</div></section>
-<section class="container section"><p class="eyebrow">Clientes de nuestro book</p><h2>Experiencia en distintos sectores</h2><ul class="client-list">{negocio.clientes.map(c=><li>{c}</li>)}</ul></section><CTA/>
+<Fragment slot="head"><link rel="preload" as="image" href={heroe.movil.src} media={mediaMovil} fetchpriority="high"/><link rel="preload" as="image" href={heroe.src} imagesrcset={heroe.srcset} imagesizes={sizesHeroe} media={`not all and ${mediaMovil}`} fetchpriority="high"/></Fragment>
+<section class="r5-heroe" style={`--foto-max:${heroe.anchoMax}px;--enfoque:${fotos.heroeEnfoque}`}>
+  <div class="r5-heroe-marco">
+    <picture><source media={mediaMovil} srcset={heroe.movil.src} width={heroe.movil.width} height={heroe.movil.height}/><img class="r5-heroe-foto" src={heroe.src} srcset={heroe.srcset} sizes={sizesHeroe} width={heroe.width} height={heroe.height} alt={altHeroe} fetchpriority="high" decoding="async"/></picture>
+    <div class="container r5-heroe-in">
+      <div class="v2-copia r5-copia">
+        <h1 class="v2-titular">{titular.map((w,i)=><><span class="v2-palabra"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}</h1>
+        <p class="intro answer-first"><span>Proyecto, mobiliario e instalación con un solo responsable, del primer plano a la entrega llave en mano.</span> <span class="intro-resto" id="intro-resto">Diseñamos y habilitamos oficinas, radios y locales comerciales en Santiago, e integramos arquitectura interior, obra y mobiliario para que tu espacio responda a lo que necesita tu equipo, con una propuesta acordada contigo.</span></p><button type="button" class="intro-mas" aria-expanded="false" aria-controls="intro-resto" data-intro-mas>Leer más</button>
+        <div class="actions"><a class="button" href="/contacto/">Agenda una visita <span class="flecha" aria-hidden="true">↗</span></a><a href="/proyectos/">Ver {proyectos.length} proyectos</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="v2-clientes"><h2 class="solo-lectores sr-only">Clientes de nuestro book</h2><div class="v2-cinta" aria-hidden="true"><div class="v2-cinta-pista">{[0,1].map(()=>cinta.map(c=><><span class:list={['v2-cliente',c.logo?'v2-logo':'v2-nombre']} style={c.logo?`--u:url(/img/clientes/${c.logo.slug}.png);--r:${c.logo.ratio};--h:${altoLogo(c.logo.ratio)}px`:undefined}>{c.logo?'':c.nombre}</span><i>✕</i></>))}</div></div><ul class="solo-lectores sr-only">{negocio.clientes.map(c=><li>{c}</li>)}</ul></section>
+
+<section class="v2-servicios"><div class="container"><div class="section-heading" data-revela><h2>Lo que hacemos, de principio a fin</h2><a href="/como-trabajamos/">Conoce nuestro proceso <span class="flecha" aria-hidden="true">↗</span></a></div>
+<div class="v2-tarjetas">{tarjetas.map(t=><a class="v2-tarjeta" href={t.href} data-servicio><img src={t.src} alt={`${t.titulo}, proyecto realizado por PZ Design`} width={t.width} height={t.height} loading="lazy" decoding="async" style={`max-width:${t.width}px`}/><span class="v2-tarjeta-texto"><span class="v2-tarjeta-titulo">{t.titulo}</span><span class="v2-tarjeta-detalle">{t.texto}</span></span><span class="v2-tarjeta-ir" aria-hidden="true" set:html={flecha}/></a>)}</div></div></section>
+
+<section class="container section"><h2 class="solo-lectores sr-only">Dos maneras de trabajar con PZ Design</h2><div class="dos-caras" data-revela><a class="cara" href="/habilitacion-de-oficinas/"><img class="cara-foto" src={tarjetaProyectos} alt={altTarjeta} width={dimTarjeta.width} height={dimTarjeta.height} loading="lazy" decoding="async"/><span class="velo" aria-hidden="true"></span><span><span class="cara-nombre">Proyectos para empresas</span><span class="cara-texto">Habilitamos oficinas, radios y locales: diseño, obra y mobiliario con un solo responsable.</span><span class="cara-ir">Ver servicios <span class="flecha" aria-hidden="true">↗</span></span></span><span class="ir-redondo" aria-hidden="true">↗</span></a><a class="cara producto" href="/mobiliario-de-oficina/"><span class="mosaico">{mosaico.map((m,i)=><span class={`mos-item ${m.pos}`} style={`--d:${i}`}><img src={m.src} alt={`${m.modelo}, mobiliario del catálogo de PZ Design`} width={m.width} height={m.height} loading="lazy" decoding="async"/></span>)}</span><span class="cara-pie"><span class="cara-nombre">Mobiliario de oficina</span><span class="cara-texto">Sillas, escritorios y cabinas como parte de tu proyecto, con asesoría y cotización según la cantidad que necesitas.</span><span class="cara-ir">Ver el catálogo <span class="flecha" aria-hidden="true">↗</span></span></span><span class="ir-redondo" aria-hidden="true">↗</span></a></div></section>
+
+<section class="container manifiesto"><p class="texto-revela">{manifiesto}</p><a class="manifiesto-enlace" href="/paola-zaid/">Conoce a Paola Zaid <span class="flecha" aria-hidden="true">↗</span></a></section>
+
+<section class="container section r5-proyectos"><div class="section-heading" data-revela><h2>Espacios con identidad</h2><a href="/proyectos/">Ver los {proyectos.length} proyectos <span class="flecha" aria-hidden="true">↗</span></a></div><div class="r5-grilla r5-grilla-2">{grilla.map(p=><ProyectoCard proyecto={p}/>)}</div></section>
+
+<Resenas/>
+
+<section class="container section cifras"><h2 class="solo-lectores sr-only">PZ Design en cifras</h2><div class="bento" data-revela><div class="b-grande"><span class="b-rotulo">Superficie del book</span><strong data-cuenta={totalM2} data-sufijo=" m²">{totalM2.toLocaleString('es-CL')} m²</strong><span>intervenidos en {conM2.length} proyectos del book con superficie documentada</span><svg class="b-cota" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="2" x2="0" y2="14"/><line x1="0" y1="8" x2="100" y2="8"/><line x1="100" y1="2" x2="100" y2="14"/></svg></div><div class="b-roble"><span class="b-rotulo">Küpfer</span><strong data-cuenta={cifraK?.[2]} data-prefijo={cifraK?.[1]} data-sufijo={cifraK?.[3]}>{P('kupfer-2').resultado?.cifra}</strong><span>de dotación en el área intervenida</span></div><div class="b-papel"><span class="b-rotulo">Book 2024</span><strong data-cuenta={proyectos.length}>{proyectos.length}</strong><span>proyectos de oficinas, radios y locales</span></div><div class="b-linea"><span class="b-rotulo">Desde {negocio.fundacion}</span><span>PZ Design es la marca de la diseñadora industrial Paola Zaid</span></div></div><p class="small muted">Fuente: book PZ Design 2024 (v2). Superficies en las páginas 4, 8, 10, 11, 12 y 18; dotación de Küpfer en la página 11. El total suma los 6 proyectos con superficie publicada.</p></section>
+
+<section class="container section paola"><div class="paola-firma" aria-hidden="true" data-revela><span set:html={firma}/></div><div data-revela><p class="eyebrow">Diseño y ejecución</p><h2>Lo que acordamos guía lo que entregamos</h2><p>Escuchamos lo que necesita tu empresa y lo traducimos en un proyecto integrado. Coordinamos diseño, presupuesto, obra y equipamiento con equipo propio y contratistas supervisados por Paola.</p><p>Buscamos que cada decisión se refleje en una solución útil, con muebles de calidad y atención durante el proceso.</p><div class="actions"><a href="/paola-zaid/">Conoce a Paola Zaid</a></div></div></section>
+
+<section class="banda-arena"><div class="container section"><div class="section-heading" data-revela><h2>Mobiliario para tu forma de trabajar</h2><a href="/mobiliario-de-oficina/">Explora el catálogo <span class="flecha" aria-hidden="true">↗</span></a></div><p class="text-column muted">Te ayudamos a elegir según el espacio y la cantidad que necesitas. Entregamos las sillas armadas en 3 a 7 días hábiles; el mobiliario tiene un plazo de 7 a 20 días hábiles, sujeto a la confirmación de tu cotización.</p><div class="grid" data-revela>{['tossy-negra','ergohuman','gold-up'].map(slug=>porSlug(slug)).filter(p=>p&&publicados.includes(p)).map(p=><ProductoCard producto={p}/>)}</div></div></section>
+<CTA/>
 </Base>
+<script>
+// «Leer más» del héroe: el párrafo completo está siempre en el HTML; aquí solo se abre a la vista.
+const mas=document.querySelector<HTMLButtonElement>('[data-intro-mas]');
+mas?.addEventListener('click',()=>{const abierto=mas.getAttribute('aria-expanded')==='true';mas.setAttribute('aria-expanded',String(!abierto));mas.textContent=abierto?'Leer más':'Leer menos';document.getElementById('intro-resto')?.classList.toggle('abierto',!abierto);});
+</script>

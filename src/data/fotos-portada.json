@@ -1,0 +1,20 @@
+{
+  "heroe": "/img/proyectos/sadia-brf/04-m2611.jpg",
+  "heroeEnfoque": "70% 50%",
+  "tarjetaProyectos": "/img/proyectos/pesco-edificio-comercial/03-m2611.jpg",
+  "fotoProyecto": {
+    "kupfer-1": "/img/proyectos/kupfer-1/02-m2611.jpg",
+    "kupfer-2": "/img/proyectos/kupfer-2/05-m2611.jpg",
+    "chile-food-oficinas": "/img/proyectos/chile-food-oficinas/03-m2611.jpg"
+  },
+  "portada": [
+    "pesco-edificio-comercial",
+    "universidad-de-chile",
+    "panini",
+    "kupfer-2",
+    "radio-40-principales",
+    "pesco-casino",
+    "la-folie",
+    "sadia-brf"
+  ]
+}

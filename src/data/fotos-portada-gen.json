@@ -1,0 +1,16 @@
+{
+  "heroe": {
+    "fuente": "/img/proyectos/sadia-brf/04-m2611.jpg",
+    "enfoque": "70% 50%",
+    "src": "/img/portada/heroe-1536-653ee8a0.webp",
+    "width": 1536,
+    "height": 1024,
+    "srcset": "/img/portada/heroe-768-653ee8a0.webp 768w, /img/portada/heroe-1280-653ee8a0.webp 1280w, /img/portada/heroe-1536-653ee8a0.webp 1536w",
+    "anchoMax": 1536,
+    "movil": {
+      "src": "/img/portada/heroe-movil-653ee8a0-70.webp",
+      "width": 768,
+      "height": 1024
+    }
+  }
+}

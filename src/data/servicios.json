@@ -1,10 +1,10 @@
 [
   {
     "slug": "habilitacion-de-oficinas",
-    "titulo": "Habilitación y remodelación de oficinas",
+    "titulo": "Habilitación de oficinas",
     "title": "Habilitación de oficinas en Santiago | PZ Design",
-    "description": "Habilitamos y remodelamos tu oficina en Santiago. Integramos diseño, obra y mobiliario con un responsable desde el levantamiento hasta la entrega.",
-    "respuesta": "Habilitamos y remodelamos oficinas en Santiago para que el espacio acompañe el crecimiento de tu empresa. Integramos diseño, arquitectura interior, obra y mobiliario en un proceso a la medida. Desde el levantamiento hasta la entrega, coordinamos las especialidades con un solo responsable y un alcance acordado contigo.",
+    "description": "Habilitamos tu oficina en Santiago con arquitectura interior, obra y mobiliario, y un solo responsable desde el levantamiento hasta la entrega.",
+    "respuesta": "Habilitamos oficinas en Santiago para que el espacio acompañe el crecimiento de tu empresa. Integramos diseño, arquitectura interior, obra y mobiliario en un proceso a la medida. Desde el levantamiento hasta la entrega, coordinamos las especialidades con un solo responsable y un alcance acordado contigo.",
     "intro": "Una oficina que responda a tu equipo",
     "texto": "Si tu oficina se ve antigua, los puestos ya no alcanzan o la distribución dificulta el trabajo, partimos por entender cómo la usas. Diseñamos una solución que considere tu operación actual y los cambios que vienen.",
     "incluye": [
@@ -31,7 +31,28 @@
         "pregunta": "¿Trabajan con empresas grandes?",
         "respuesta": "Trabajamos con empresas de servicios, proveedores de minería y compañías químicas, entre otros sectores. Nuestra propuesta considera equipos de más de 100 personas y necesidades particulares de cada operación."
       }
-    ]
+    ],
+    "precios": {
+      "titulo": "Valores de referencia por m²",
+      "nota": "Valores desde, por metro cuadrado, más IVA. Cada proyecto se cotiza a medida después de visitar el espacio: el valor final depende del estado del lugar, las terminaciones y el mobiliario que elijas.",
+      "tramos": [
+        {
+          "tipo": "Adaptación",
+          "uf": 5,
+          "texto": "Ajustamos un espacio que ya funciona: redistribución de puestos, terminaciones y mobiliario."
+        },
+        {
+          "tipo": "Remodelación",
+          "uf": 10,
+          "texto": "Renovamos un piso existente: tabiques, cielos, iluminación, redes y terminaciones."
+        },
+        {
+          "tipo": "Habilitación completa",
+          "uf": 15,
+          "texto": "De planta libre a oficina lista para trabajar: diseño, obra, instalaciones y mobiliario."
+        }
+      ]
+    }
   },
   {
     "slug": "diseno-y-arquitectura-interior",

@@ -11,7 +11,7 @@ const fileFor = (ruta) => ruta === '/404/' ? '404.html' : ruta.replace(/^\//, ''
 export function verificarDist(lanzado = false) {
   const negocio = json('src/data/negocio.json');
   const catalogo = json('src/data/catalogo.json');
-  const publicados = catalogo.filter(p => !p.pendiente);
+  const publicados = catalogo.filter(p => !p.pendiente && p.visible !== false);
   const proyectos = json('src/data/proyectos.json');
   const servicios = json('src/data/servicios.json');
   const redirects = json('src/data/redirecciones.json');
@@ -22,7 +22,7 @@ export function verificarDist(lanzado = false) {
   const check = (grupo, condition, detail) => { if (!condition) errors[grupo].push(detail); };
   const stats = {html:archivos.length,paginas:rutas.length,modelos:publicados.length,proyectos:proyectos.length,redirecciones:Object.keys(redirects).length,titulos:[],descripciones:[],respuestas:[],imagenes:0};
   for (const ruta of rutas) check('rutas', fs.existsSync(path.join('dist', fileFor(ruta))), ruta);
-  for (const p of catalogo.filter(p=>p.pendiente)) check('rutas', !fs.existsSync(`dist/mobiliario-de-oficina/${p.slug}/index.html`), `Pendiente publicado: ${p.slug}`);
+  for (const p of catalogo.filter(p=>p.pendiente||p.visible===false)) check('rutas', !fs.existsSync(`dist/mobiliario-de-oficina/${p.slug}/index.html`), `Pendiente publicado: ${p.slug}`);
   for (const file of archivos) {
     const h = read(path.join('dist', file));
     const title = text(h.match(/<title>([\s\S]*?)<\/title>/)?.[1] ?? '');
@@ -51,13 +51,15 @@ export function verificarDist(lanzado = false) {
     for(const [,level,heading] of h.matchAll(/<(h[12])[^>]*>([\s\S]*?)<\/\1>/g)) check('extras',!text(heading).endsWith('.'),`${file}: punto final en ${level}`);
     const noindex = metas.some(m=>attr(m,'name')==='robots'&&attr(m,'content').split(/[, ]+/).includes('noindex'));
     check('indexacion',noindex===!lanzado,`${file}: noindex=${noindex}`);
-    check('contenido',!/(?:^|[^\p{L}])(hogares?|jard[ií]n(?:es)?|terrazas?|casas?)(?![\p{L}])/iu.test(text(h)),`${file}: vocabulario fuera de alcance`);
+    // Desde el 28-nov la línea Hogar entra por decisión de Bernardo: solo /hogar/ puede hablar de casas.
+    if(file!=='hogar/index.html')check('contenido',!/(?:^|[^\p{L}])(hogares?|jard[ií]n(?:es)?|terrazas?|casas?)(?![\p{L}])/iu.test(text(h)),`${file}: vocabulario fuera de alcance`);
     check('extras',!/(?:\$\s*\d|CLP\s*\d)/.test(text(main)),`${file}: precio publicado`);
     for(const [tag] of h.matchAll(/<img\s[^>]*>/g)) {
       const src=attr(tag,'src');const info=imagenes[src];stats.imagenes++;
       check('extras',fs.existsSync(`dist${src}`),`${file}: imagen faltante ${src}`);
       check('extras',!!info&&Number(attr(tag,'width'))===info.width&&Number(attr(tag,'height'))===info.height,`${file}: dimensiones ${src}`);
-      check('extras',attr(tag,'loading')==='lazy' && attr(tag,'alt').length>12,`${file}: lazy/alt ${src}`);
+      // La foto del héroe (LCP) carga de inmediato: es la única con fetchpriority="high" y no lleva lazy.
+      check('extras',(attr(tag,'loading')==='lazy'||attr(tag,'fetchpriority')==='high') && attr(tag,'alt').length>12,`${file}: lazy/alt ${src}`);
     }
     for(const [tag] of h.matchAll(/<(?:a|link|script)\s[^>]*>/g)){
       const url=attr(tag,'href')||attr(tag,'src');if(!url.startsWith('/')||url.startsWith('//'))continue;

@@ -1,0 +1,19 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import Imagen from '../../components/Imagen.astro';
+import { articulosBlog, fechaBlog, minutosBlog } from '../../lib/blog';
+const articulos = await articulosBlog();
+const temas = [...new Set(articulos.map(a=>a.data.tema))];
+---
+<Blog title="Blog de habilitación de oficinas | PZ Design" description="Guías de Paola Zaid para planificar tu oficina: habilitación, distribución, permisos, accesibilidad y mobiliario, con fuentes oficiales y criterios prácticos.">
+<section class="container blog-intro"><p class="eyebrow">Ideas para tu espacio de trabajo</p><h1>Una oficina bien pensada empieza aquí</h1><p class="intro answer-first">Planificar una oficina exige conectar el espacio con las necesidades de tu equipo. Aquí encontrarás guías de Paola Zaid sobre habilitación, diseño, normativa y mobiliario, con fuentes para revisar cada decisión. Úsalas para ordenar tus preguntas antes de definir el alcance de tu proyecto.</p></section>
+<section class="container blog-explorador" aria-label="Artículos del blog">
+{articulos.length>0 ? <><div class="blog-filtros" data-filtros hidden><label for="tema-blog">Filtrar por tema</label><select id="tema-blog"><option value="">Todos los temas</option>{temas.map(t=><option value={t}>{t}</option>)}</select><p role="status" data-conteo>{articulos.length} artículos</p></div>
+<div class="blog-tarjetas">{articulos.map(a=><article class="blog-tarjeta" data-tema={a.data.tema}><a href={`/blog/${a.id}/`}><Imagen src={a.data.imagen} alt={a.data.imagen_alt}/><div class="blog-tarjeta-texto"><p class="eyebrow">{a.data.tema}</p><h2>{a.data.titulo}</h2><p>{a.data.descripcion}</p><p class="blog-meta"><time datetime={a.data.publicado.toISOString()}>{fechaBlog(a.data.publicado)}</time><span>· {minutosBlog(a.body)} min de lectura</span></p>{a.data.borrador && <span class="blog-borrador">Borrador para revisión</span>}</div></a></article>)}</div></> : <p>Estamos preparando las primeras guías. Mientras tanto, revisa nuestro servicio de <a href="/habilitacion-de-oficinas/">habilitación de oficinas</a>.</p>}
+</section>
+</Blog>
+<script>
+const filtros=document.querySelector<HTMLElement>('[data-filtros]');
+const selector=document.querySelector<HTMLSelectElement>('#tema-blog');
+if(filtros && selector){filtros.hidden=false;selector.addEventListener('change',()=>{let n=0;document.querySelectorAll<HTMLElement>('[data-tema]').forEach(card=>{card.hidden=!!selector.value&&card.dataset.tema!==selector.value;if(!card.hidden)n++;});const conteo=document.querySelector('[data-conteo]');if(conteo)conteo.textContent=`${n} ${n===1?'artículo':'artículos'}`;});}
+</script>

@@ -1,0 +1,18 @@
+---
+// Línea Hogar (decisión de Bernardo, 28-nov): sofás y cocinas a medida, sillas de comedor y estudio. Sin fotos reales de PZ todavía, así que va con texto y «Conversemos»; nunca fotos de banco como trabajos propios. Cuando lleguen 4 o más fotos de Paola, se suman tarjetas con «Agregar a mi cotización».
+import Base from '../layouts/Base.astro';
+import Intro from '../components/Intro.astro';
+import CTA from '../components/CTA.astro';
+import {whatsapp} from '../lib/negocio';
+const lineas=[
+  {titulo:'Sofás a medida',texto:'Definimos contigo las medidas, el tapiz y la forma según tu living o tu sala de estar, para que el sofá calce con el espacio y con el uso que le das.'},
+  {titulo:'Cocinas a medida',texto:'Diseñamos los muebles de tu cocina a partir de las medidas reales del espacio: módulos, cubiertas y terminaciones pensados para tu forma de cocinar.'},
+  {titulo:'Sillas de comedor y estudio',texto:'Te ayudamos a elegir sillas cómodas para tu comedor o tu escritorio en casa, en la cantidad que necesitas y con la misma asesoría que damos a las empresas.'},
+];
+---
+<Base title="Muebles a medida para el hogar: sofás y cocinas | PZ Design" description="Sofás y cocinas a medida, y sillas de comedor y estudio para tu casa, con la asesoría de PZ Design. Cuéntanos tu espacio y preparamos una cotización." migas={[{nombre:'Hogar',ruta:'/hogar/'}]}>
+<Intro titulo="Muebles a medida para tu casa" etiqueta="Hogar" respuesta="Llevamos a tu casa la misma forma de trabajar que usamos en oficinas: vemos tu espacio, te proponemos la mejor solución y hacemos el mueble a la medida. Diseñamos sofás y cocinas a medida y te asesoramos en sillas de comedor y de estudio. Cuéntanos qué necesitas y preparamos una cotización para ti."/>
+<section class="container section"><h2>Qué hacemos para el hogar</h2><div class="hogar-lineas" data-revela>{lineas.map(l=><div><h3>{l.titulo}</h3><p>{l.texto}</p></div>)}</div></section>
+<section class="container section"><div class="split"><div><h2>Cómo cotizamos un mueble a medida</h2><p>Partimos por las medidas y fotos de tu espacio. Con eso te proponemos el diseño, los materiales y el plazo, y acordamos contigo cómo avanzar.</p></div><div><h2>Escríbenos con tu idea</h2><p>Mándanos las medidas aproximadas y, si tienes, una foto del lugar. Te respondemos para conversar el proyecto.</p><div class="actions"><a class="button" href={whatsapp('Hola, quiero cotizar un mueble a medida para mi casa.')}>Cotizar por WhatsApp <span class="flecha" aria-hidden="true">↗</span></a><a href="/contacto/">Conversemos</a></div></div></div></section>
+<CTA titulo="¿Tienes un espacio en mente?" texto="Cuéntanos qué mueble necesitas y para qué espacio. Revisamos contigo el diseño y el siguiente paso."/>
+</Base>

@@ -1,0 +1,25 @@
+---
+// Chips de filtro accesibles (grupo de radios con flechas, base 21st.dev «Filter Grid», id 23525, y «Chip Filter», id 44978).
+// Sin JavaScript no se ven y todo el contenido queda visible; con JavaScript esconden lo que no coincide.
+const {destino,etiqueta,opciones}=Astro.props as {destino:string;etiqueta:string;opciones:{valor:string;texto:string;n:number}[]};
+---
+<div class="chips" role="radiogroup" aria-label={etiqueta} data-chips={destino}>{opciones.map((o,i)=><button type="button" role="radio" class="chip" aria-checked={i===0?'true':'false'} tabindex={i===0?0:-1} data-valor={o.valor}>{o.texto} <span class="chip-n">{o.n}</span></button>)}</div>
+<p class="solo-lectores sr-only" role="status" data-chips-estado></p>
+<script>
+// Cada [data-chips] apunta (selector) a un contenedor cuyos hijos [data-cat] se muestran u ocultan según el chip activo.
+document.querySelectorAll<HTMLElement>('[data-chips]').forEach(grupo=>{
+  const raiz=document.querySelector<HTMLElement>(grupo.dataset.chips!);if(!raiz)return;
+  const chips=[...grupo.querySelectorAll<HTMLButtonElement>('[role=radio]')];
+  const estado=grupo.nextElementSibling as HTMLElement|null;
+  const aplicar=(valor:string)=>{
+    chips.forEach(c=>{const on=c.dataset.valor===valor;c.setAttribute('aria-checked',String(on));c.tabIndex=on?0:-1;});
+    raiz.querySelectorAll<HTMLElement>('[data-cat]').forEach(el=>{const cats=(el.dataset.cat??'').split('|');el.hidden=!(valor==='todos'||cats.includes(valor));});
+    const activo=chips.find(c=>c.dataset.valor===valor);
+    if(estado)estado.textContent=valor==='todos'?'Mostrando todo':`Filtro activo: ${activo?.firstChild?.textContent?.trim()??valor}`;
+  };
+  chips.forEach((c,i)=>{
+    c.addEventListener('click',()=>aplicar(c.dataset.valor!));
+    c.addEventListener('keydown',e=>{const k=e.key;const paso=k==='ArrowRight'||k==='ArrowDown'?1:k==='ArrowLeft'||k==='ArrowUp'?-1:0;if(!paso&&k!=='Home'&&k!=='End')return;e.preventDefault();const j=k==='Home'?0:k==='End'?chips.length-1:(i+paso+chips.length)%chips.length;chips[j].focus();aplicar(chips[j].dataset.valor!);});
+  });
+});
+</script>
