@@ -1050,5 +1050,109 @@
   "/img/proyectos/mini/kupfer-2/05-m2611.jpg": {
     "width": 960,
     "height": 831
+  },
+  "/img/portada/heroe-sadia-brf-768-653ee8a0.webp": {
+    "width": 768,
+    "height": 512
+  },
+  "/img/portada/heroe-sadia-brf-1280-653ee8a0.webp": {
+    "width": 1280,
+    "height": 853
+  },
+  "/img/portada/heroe-sadia-brf-1920-653ee8a0.webp": {
+    "width": 1920,
+    "height": 1280
+  },
+  "/img/portada/heroe-sadia-brf-movil-653ee8a0.webp": {
+    "width": 768,
+    "height": 960
+  },
+  "/img/portada/heroe-pesco-edificio-comercial-768-24939c5c.webp": {
+    "width": 768,
+    "height": 463
+  },
+  "/img/portada/heroe-pesco-edificio-comercial-1280-24939c5c.webp": {
+    "width": 1280,
+    "height": 772
+  },
+  "/img/portada/heroe-pesco-edificio-comercial-1920-24939c5c.webp": {
+    "width": 1920,
+    "height": 1159
+  },
+  "/img/portada/heroe-pesco-edificio-comercial-movil-24939c5c.webp": {
+    "width": 768,
+    "height": 960
+  },
+  "/img/portada/heroe-radio-40-principales-768-5bf59ac0.webp": {
+    "width": 768,
+    "height": 432
+  },
+  "/img/portada/heroe-radio-40-principales-1280-5bf59ac0.webp": {
+    "width": 1280,
+    "height": 720
+  },
+  "/img/portada/heroe-radio-40-principales-1920-5bf59ac0.webp": {
+    "width": 1920,
+    "height": 1081
+  },
+  "/img/portada/heroe-radio-40-principales-movil-5bf59ac0.webp": {
+    "width": 768,
+    "height": 960
+  },
+  "/img/portada/heroe-kupfer-2-768-b673810e.webp": {
+    "width": 768,
+    "height": 665
+  },
+  "/img/portada/heroe-kupfer-2-1280-b673810e.webp": {
+    "width": 1280,
+    "height": 1108
+  },
+  "/img/portada/heroe-kupfer-2-1920-b673810e.webp": {
+    "width": 1920,
+    "height": 1662
+  },
+  "/img/portada/heroe-kupfer-2-movil-b673810e.webp": {
+    "width": 768,
+    "height": 960
+  },
+  "/img/proyectos/mini/universidad-de-chile/01-m2611.jpg": {
+    "width": 960,
+    "height": 720
+  },
+  "/img/proyectos/mini/panini/01-m2611.jpg": {
+    "width": 960,
+    "height": 717
+  },
+  "/img/proyectos/mini/pesco-casino/01-m2611.jpg": {
+    "width": 960,
+    "height": 720
+  },
+  "/img/proyectos/mini/sadia-brf/01-m2611.jpg": {
+    "width": 960,
+    "height": 540
+  },
+  "/img/proyectos/pie/pesco-edificio-comercial/03-m2611.jpg": {
+    "width": 480,
+    "height": 416
+  },
+  "/img/proyectos/pie/kupfer-2/01-m2611.jpg": {
+    "width": 480,
+    "height": 314
+  },
+  "/img/proyectos/pie/chile-food-oficinas/03-m2611.jpg": {
+    "width": 480,
+    "height": 355
+  },
+  "/img/proyectos/pie/sadia-brf/01-m2611.jpg": {
+    "width": 480,
+    "height": 270
+  },
+  "/img/proyectos/pie/radio-40-principales/01-m2611.jpg": {
+    "width": 480,
+    "height": 270
+  },
+  "/img/proyectos/pie/pesco-casino/01-m2611.jpg": {
+    "width": 480,
+    "height": 360
   }
 }

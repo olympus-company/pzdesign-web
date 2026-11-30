@@ -1,16 +1,60 @@
 {
-  "heroe": {
-    "fuente": "/img/proyectos/sadia-brf/04-m2611.jpg",
-    "enfoque": "70% 50%",
-    "src": "/img/portada/heroe-1536-653ee8a0.webp",
-    "width": 1536,
-    "height": 1024,
-    "srcset": "/img/portada/heroe-768-653ee8a0.webp 768w, /img/portada/heroe-1280-653ee8a0.webp 1280w, /img/portada/heroe-1536-653ee8a0.webp 1536w",
-    "anchoMax": 1536,
-    "movil": {
-      "src": "/img/portada/heroe-movil-653ee8a0-70.webp",
-      "width": 768,
-      "height": 1024
+  "heroeSlides": [
+    {
+      "fuente": "/img/proyectos/sadia-brf/04-m2611.jpg",
+      "enfoque": "70% 50%",
+      "fuenteAncho": 1536,
+      "src": "/img/portada/heroe-sadia-brf-1920-653ee8a0.webp",
+      "width": 1920,
+      "height": 1280,
+      "srcset": "/img/portada/heroe-sadia-brf-768-653ee8a0.webp 768w, /img/portada/heroe-sadia-brf-1280-653ee8a0.webp 1280w, /img/portada/heroe-sadia-brf-1920-653ee8a0.webp 1920w",
+      "movil": {
+        "src": "/img/portada/heroe-sadia-brf-movil-653ee8a0.webp",
+        "width": 768,
+        "height": 960
+      }
+    },
+    {
+      "fuente": "/img/proyectos/pesco-edificio-comercial/01-m2611.jpg",
+      "enfoque": "50% 50%",
+      "fuenteAncho": 1614,
+      "src": "/img/portada/heroe-pesco-edificio-comercial-1920-24939c5c.webp",
+      "width": 1920,
+      "height": 1159,
+      "srcset": "/img/portada/heroe-pesco-edificio-comercial-768-24939c5c.webp 768w, /img/portada/heroe-pesco-edificio-comercial-1280-24939c5c.webp 1280w, /img/portada/heroe-pesco-edificio-comercial-1920-24939c5c.webp 1920w",
+      "movil": {
+        "src": "/img/portada/heroe-pesco-edificio-comercial-movil-24939c5c.webp",
+        "width": 768,
+        "height": 960
+      }
+    },
+    {
+      "fuente": "/img/proyectos/radio-40-principales/01-m2611.jpg",
+      "enfoque": "50% 50%",
+      "fuenteAncho": 1672,
+      "src": "/img/portada/heroe-radio-40-principales-1920-5bf59ac0.webp",
+      "width": 1920,
+      "height": 1081,
+      "srcset": "/img/portada/heroe-radio-40-principales-768-5bf59ac0.webp 768w, /img/portada/heroe-radio-40-principales-1280-5bf59ac0.webp 1280w, /img/portada/heroe-radio-40-principales-1920-5bf59ac0.webp 1920w",
+      "movil": {
+        "src": "/img/portada/heroe-radio-40-principales-movil-5bf59ac0.webp",
+        "width": 768,
+        "height": 960
+      }
+    },
+    {
+      "fuente": "/img/proyectos/kupfer-2/05-m2611.jpg",
+      "enfoque": "50% 50%",
+      "fuenteAncho": 1348,
+      "src": "/img/portada/heroe-kupfer-2-1920-b673810e.webp",
+      "width": 1920,
+      "height": 1662,
+      "srcset": "/img/portada/heroe-kupfer-2-768-b673810e.webp 768w, /img/portada/heroe-kupfer-2-1280-b673810e.webp 1280w, /img/portada/heroe-kupfer-2-1920-b673810e.webp 1920w",
+      "movil": {
+        "src": "/img/portada/heroe-kupfer-2-movil-b673810e.webp",
+        "width": 768,
+        "height": 960
+      }
     }
-  }
+  ]
 }

@@ -1,6 +1,24 @@
 {
   "heroe": "/img/proyectos/sadia-brf/04-m2611.jpg",
   "heroeEnfoque": "70% 50%",
+  "heroeSlides": [
+    {
+      "fuente": "/img/proyectos/sadia-brf/04-m2611.jpg",
+      "enfoque": "70% 50%"
+    },
+    {
+      "fuente": "/img/proyectos/pesco-edificio-comercial/01-m2611.jpg",
+      "enfoque": "50% 50%"
+    },
+    {
+      "fuente": "/img/proyectos/radio-40-principales/01-m2611.jpg",
+      "enfoque": "50% 50%"
+    },
+    {
+      "fuente": "/img/proyectos/kupfer-2/05-m2611.jpg",
+      "enfoque": "50% 50%"
+    }
+  ],
   "tarjetaProyectos": "/img/proyectos/pesco-edificio-comercial/03-m2611.jpg",
   "fotoProyecto": {
     "kupfer-1": "/img/proyectos/kupfer-1/02-m2611.jpg",
