@@ -46,7 +46,7 @@
 .r5-heroe-marco::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(46 36 32 / .84) 0,rgb(46 36 32 / .8) 40%,rgb(46 36 32 / .5) 52%,rgb(46 36 32 / .1) 64%,transparent 72%)}
 .r5-heroe-in{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;margin-inline:auto;left:0;right:0}
 .r5-copia{width:min(50%,660px);padding-block:clamp(32px,4vw,64px);color:#fff}
-.r5-copia .v2-titular{color:#fff;font-weight:400}
+.r5-copia .v2-titular{color:#fff;font-weight:400;font-size:clamp(2.6rem,min(5.6vw,8.2svh),6rem)}
 .v2-palabra>span{animation-name:r5-sube}
 @keyframes r5-sube{from{transform:translateY(105%)}to{transform:none}}
 .r5-copia .intro{color:#fff;max-width:34em}
