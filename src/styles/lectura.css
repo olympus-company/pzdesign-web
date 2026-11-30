@@ -1,0 +1,11 @@
+.lectura{min-width:0;font-size:1.055rem;line-height:1.75;color:var(--espresso)}
+.lectura :is(p,li,td,th){overflow-wrap:anywhere}
+.lectura h2{font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.2;margin-block:48px 22px;font-weight:400;scroll-margin-top:24px}
+.lectura h3{font-size:1.25rem;line-height:1.3;font-weight:500;margin-top:28px}
+.lectura a:not(.button){color:var(--arcilla-hover);text-decoration:underline;text-underline-offset:.2em}
+.lectura ul,.lectura ol{padding-left:1.3em;margin-bottom:24px}
+.lectura .blog-tabla{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin-block:28px;border:1px solid var(--piedra);border-radius:var(--r-campo)}
+.lectura table{border-collapse:collapse;min-width:580px;width:100%;font-size:.95rem}
+.lectura th,.lectura td{padding:14px 18px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+.lectura th{background:var(--hueso);font-weight:600}.lectura tr:last-child td{border:0}
+.lectura .blog-faq{border-top:1px solid var(--linea);padding-top:4px}.lectura section{scroll-margin-top:24px}
