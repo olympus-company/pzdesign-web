@@ -68,19 +68,19 @@ html.visto .heroe-in>.intro,html.visto .heroe-in>.intro-mas{animation-delay:.6s}
   .planta-fijo{clip-path:inset(calc((1 - var(--e))*6vh) calc((1 - var(--e))*4vw) round calc((1 - var(--e))*20px))}
   .planta-texto{left:calc(var(--margen) + (1 - var(--e))*4vw);bottom:calc(32px + (1 - var(--e))*6vh)}
 }
-/* 10 · «Lo que hacemos» (feedback 1-dic): escena fija, ~100 vh de desplazamiento por servicio, foto que entra
-   con barrido + zoom y fotos en su mayor resolución real. Solo pantalla ancha; en chica quedan las tarjetas. */
+/* 10 · «Lo que hacemos» (feedback 1-dic, v2): fija pero corta (~50 vh por servicio) y TODO ligado a la rueda:
+   barrido de la foto siguiente, zoom continuo y barra de avance en la fila activa. Sin animaciones por tiempo. */
 @media (width>980px){
-  .servicios>.contenedor::after{content:"";display:block;height:400vh;height:400svh}
+  .servicios>.contenedor::after{content:"";display:block;height:200vh;height:200svh}
   .sv-grilla{position:sticky;top:calc(var(--cab) + 2vh);height:calc(100svh - var(--cab) - 5vh);align-items:stretch}
   .sv-lista{display:flex;flex-direction:column}
   .sv-fila{flex:1;min-height:0;padding:clamp(10px,1.6vh,22px) 0}
   .sv-escenario{position:relative;top:auto;height:min(100%,700px);align-self:center}
-  .sv-plano{clip-path:inset(0 100% 0 0);transition:clip-path 1.35s cubic-bezier(.65,0,.25,1)}
-  .sv-plano img{scale:1.16;transition:scale 2.2s cubic-bezier(.22,1,.36,1)}
-  .sv-plano.activo,.sv-plano.sale{clip-path:inset(0 0 0 0)}
-  .sv-plano.activo img{scale:1}
-  .sv-plano.sale img{scale:1.04}
+  .sv-escenario .sv-plano,.sv-escenario .sv-plano.activo,.sv-escenario .sv-plano.sale{clip-path:inset(0 calc((1 - var(--w,0))*100%) 0 0);transition:none}
+  .sv-escenario .sv-plano img,.sv-escenario .sv-plano.activo img,.sv-escenario .sv-plano.sale img{scale:calc(1.16 - var(--z,0)*.16);transition:none}
+  .sv-fila .sv-barra,.sv-fila.activa .sv-barra{transform:scaleX(var(--b,0));transition:none;height:2px}
+  .sv-fila:not(.activa) .sv-barra{opacity:.35}
 }
-.planta-texto::before{content:"";position:absolute;z-index:-1;left:-8%;top:-35%;width:min(980px,90%);height:170%;background:radial-gradient(closest-side,rgb(28 28 28/.88),rgb(28 28 28/.55) 55%,transparent);pointer-events:none}
-.planta-texto{text-shadow:0 2px 24px rgb(28 28 28/.45)}
+/* 11 · Foto de «Del plano a la obra» más luminosa (retoque local) y degradado oscuro más liviano; el titular sigue legible. */
+.planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/.12),rgb(28 28 28/0) 40%,rgb(28 28 28/.08) 62%,rgb(28 28 28/.5))}
+.planta-texto::before{opacity:calc(1 - var(--q)*.35)}

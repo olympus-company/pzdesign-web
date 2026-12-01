@@ -239,9 +239,17 @@
       const enc = grilla.previousElementSibling; const h0 = enc.getBoundingClientRect().bottom - caja.top + parseFloat(getComputedStyle(enc).marginBottom) + parseFloat(getComputedStyle(grilla).marginTop);
       const fijo = parseFloat(getComputedStyle(grilla).top) || 0;
       const recorrido = Math.max(1, caja.height - h0 - grilla.offsetHeight);
-      const avance = clamp((fijo - (caja.top + h0)) / recorrido, 0, 0.9999);
-      grilla.style.setProperty('--sv', avance.toFixed(4));
-      activarServicio(Math.floor(avance * filas.length));
+      // a = servicios recorridos (sin acotar: antes de fijarse ya es negativo y la foto ya se mueve)
+      const n = filas.length; const a = (fijo - (caja.top + h0)) / recorrido * n;
+      activarServicio(clamp(Math.floor(a + 0.45), 0, n - 1));
+      // todo ligado al desplazamiento: barrido de la foto siguiente, zoom continuo y barra de avance de cada fila
+      planos.forEach((pl, j) => {
+        pl.style.zIndex = String(j + 1);
+        const w = j === 0 ? 1 : clamp((a - j + 0.45) / 0.45, 0, 1); // en los bordes se completa: sin franjitas de la foto anterior
+        pl.style.setProperty('--w', (w > 0.96 ? 1 : w < 0.04 ? 0 : w).toFixed(4));
+        pl.style.setProperty('--z', clamp((a - j + 1) / 2.2, 0, 1).toFixed(4));
+      });
+      filas.forEach((f, i) => f.style.setProperty('--b', clamp(a - i, 0, 1).toFixed(4)));
     }
     // carril de proyectos
     if (proyectos && proyectos.classList.contains('carril')) {
