@@ -81,6 +81,11 @@ html.visto .heroe-in>.intro,html.visto .heroe-in>.intro-mas{animation-delay:.6s}
   .sv-fila .sv-barra,.sv-fila.activa .sv-barra{transform:scaleX(var(--b,0));transition:none;height:2px}
   .sv-fila:not(.activa) .sv-barra{opacity:.35}
 }
-/* 11 · Foto de «Del plano a la obra» más luminosa (retoque local) y degradado oscuro más liviano; el titular sigue legible. */
-.planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/.12),rgb(28 28 28/0) 40%,rgb(28 28 28/.08) 62%,rgb(28 28 28/.5))}
-.planta-texto::before{opacity:calc(1 - var(--q)*.35)}
+/* 11 · Foto nueva y luminosa de «Del plano a la obra»: letrero arriba (no se corta), degradado donde va el
+   titular y sombra suave detrás del texto, fuerte durante la transición y liviana a pantalla completa. */
+.planta-foto img{object-position:50% 0}
+.planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/0) 46%,rgb(28 28 28/.2) 66%,rgb(28 28 28/.6)),radial-gradient(75% 62% at 0% 100%,rgb(28 28 28/.55),rgb(28 28 28/0) 72%)}
+.planta-texto{text-shadow:0 2px 24px rgb(28 28 28/.5)}
+.planta-texto::before{content:"";position:absolute;z-index:-1;left:-8%;top:-35%;width:min(980px,90%);height:170%;background:radial-gradient(closest-side,rgb(28 28 28/.78),rgb(28 28 28/.48) 55%,transparent);pointer-events:none;opacity:calc(1 - var(--e)*.6)}
+@media (max-aspect-ratio:1/1){.planta-foto img{object-position:51% 0}
+  .planta-foto::after{background:linear-gradient(180deg,rgb(28 28 28/0) 48%,rgb(28 28 28/.5) 68%,rgb(28 28 28/.82))}}
