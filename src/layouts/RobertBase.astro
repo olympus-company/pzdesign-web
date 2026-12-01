@@ -1,0 +1,45 @@
+---
+// Portada con el diseño de Robert Virona (30-nov): su CSS y su JS tal cual en /public/robert, con nuestra cabeza (SEO, schema, favicon, og).
+import Marca from '../components/Marca.astro';
+import firma from '../../public/img/marca/firma-pz.svg?raw';
+import {negocio, telefonoE164, direccion, whatsapp, absoluto} from '../lib/negocio';
+import {lanzado} from '../lib/lanzamiento';
+import og from '../data/og.json';
+import servicios from '../data/servicios.json';
+import proyectos from '../data/proyectos.json';
+import {porSlug,publicados} from '../lib/catalogo';
+const {title, description, ruta = Astro.url.pathname, migas = [], schema = [], redireccion} = Astro.props;
+const canonical = absoluto(ruta);
+const ogImagen = absoluto((og as Record<string,string>)[ruta] ?? og['*']);
+const crumbs = [{nombre:'Inicio',ruta:'/'}, ...migas];
+const graph = {
+  '@context':'https://schema.org',
+  '@graph':[
+    {'@type':['Organization','LocalBusiness'],'@id':absoluto('/#organizacion'),name:negocio.nombre,legalName:negocio.razonSocial,url:negocio.web,telephone:telefonoE164,email:negocio.correo,foundingDate:String(negocio.fundacion),address:{'@type':'PostalAddress',streetAddress:negocio.direccion.calle,addressLocality:negocio.direccion.comuna,addressRegion:negocio.direccion.region,addressCountry:negocio.direccion.pais},...(negocio.redes.length ? {sameAs:negocio.redes} : {})},
+    {'@type':'WebSite','@id':absoluto('/#website'),url:absoluto('/'),name:negocio.nombre,inLanguage:'es-CL',publisher:{'@id':absoluto('/#organizacion')}},
+    {'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.nombre,item:absoluto(c.ruta)}))},
+    ...schema
+  ]
+};
+// Pie: cuatro columnas (Servicios · Proyectos · Mobiliario · Contacto). Los proyectos y modelos salen de los datos, no a mano.
+const pieProyectos = ['kupfer-2','pesco-edificio-comercial','chile-food-oficinas','sadia-brf','panini'].map(sl=>proyectos.find(p=>p.slug===sl)).filter((p):p is NonNullable<typeof p>=>!!p);
+const pieModelos = ['tossy-negra','ergohuman','gold-up'].map(sl=>porSlug(sl)).filter((p):p is NonNullable<typeof p>=>!!p&&publicados.includes(p));
+const nav = [{nombre:'Servicios',ruta:'/habilitacion-de-oficinas/'},{nombre:'Proyectos',ruta:'/proyectos/'},{nombre:'Mobiliario',ruta:'/mobiliario-de-oficina/'},{nombre:'Hogar',ruta:'/hogar/'},{nombre:'Cómo trabajamos',ruta:'/como-trabajamos/'},{nombre:'Paola Zaid',ruta:'/paola-zaid/'},{nombre:'Conversemos',ruta:'/contacto/'}];
+---
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#F4F3F1"/><script is:inline>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('pz-telon'))d.classList.add('visto');sessionStorage.setItem('pz-telon','1')}catch(e){}})(document.documentElement)</script>
+<slot name="head"/><link rel="stylesheet" href="/robert/estilo-v1.css"/><link rel="stylesheet" href="/robert/gris-v1.css"/><link rel="preload" href="/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin/><link rel="preload" href="/fonts/source-sans-3-variable.woff2" as="font" type="font/woff2" crossorigin/>
+<title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+{!lanzado && <meta name="robots" content="noindex"/>}
+{redireccion && <meta http-equiv="refresh" content={`${redireccion.delay};url=${redireccion.to}`}/>}
+<meta property="og:type" content="website"/><meta property="og:locale" content="es_CL"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content={negocio.nombre}/><meta property="og:image" content={ogImagen}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content={ogImagen}/>
+<link rel="icon" href="/favicon.ico" sizes="32x32"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g,'\\u003c')}/>
+</head>
+<body>
+<slot/>
+<script is:inline src="/robert/movimiento-v1.js" defer></script>
+</body>
+</html>
