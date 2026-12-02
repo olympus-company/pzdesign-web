@@ -34,7 +34,11 @@ function enviar(req, res, ruta, estado = 200) {
 
 const redirigir = (res, hacia) => { res.writeHead(301, { Location: hacia, 'Cache-Control': 'public, max-age=3600' }); res.end() }
 
+// Host canónico sin www: se mira x-forwarded-host (Replit va detrás de un proxy) y luego host, sin puerto.
+const hostDe = (req) => String(req.headers['x-forwarded-host'] ?? req.headers.host ?? '').split(',')[0].trim().toLowerCase().replace(/:\d+$/, '')
+
 http.createServer((req, res) => {
+  if (hostDe(req) === 'www.pzdesign.cl') return redirigir(res, 'https://pzdesign.cl' + req.url)
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end() }
   const url = new URL(req.url, 'http://x')
   let p

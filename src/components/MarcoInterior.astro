@@ -1,0 +1,90 @@
+---
+import home from '../robert/home.html?raw';
+import '../styles/interior-marco.css';
+
+interface Props {
+  parte: 'cabecera' | 'pie';
+  ruta?: string;
+}
+const { parte, ruta = Astro.url.pathname } = Astro.props;
+// Fallar al compilar si cambia el contrato del HTML aprobado; no duplicar su marcado.
+function extraer(patron: RegExp, nombre: string) {
+  const fragmento = home.match(patron)?.[0];
+  if (!fragmento) throw new Error(`Falta ${nombre} en la portada aprobada`);
+  return fragmento;
+}
+const sprite = extraer(/<svg class="sprite"[\s\S]*?<\/svg>/, 'sprite');
+const cabecera = extraer(/<header class="cabecera"[\s\S]*?<\/header>/, 'cabecera')
+  .replace('class="cabecera"', 'class="cabecera solida"')
+  .replace(/<a\b[^>]*>/g, enlace => {
+    const href = enlace.match(/href="([^"]+)"/)?.[1];
+    return href === ruta ? enlace.replace('>', ' aria-current="page">') : enlace;
+  });
+const pie = extraer(/<footer class="pie"[\s\S]*?<\/footer>/, 'pie');
+---
+<Fragment set:html={parte === 'cabecera' ? sprite + cabecera : pie}/>
+<script>
+import { unidades } from '../lib/cotizacion';
+
+const cabecera = document.querySelector<HTMLElement>('body.interior [data-cabecera]');
+const menu = cabecera?.querySelector<HTMLDetailsElement>('[data-menu]');
+const sumario = menu?.querySelector('summary');
+const cuenta = cabecera?.querySelector('[data-cotizacion-cuenta]');
+const pintar = () => { if (cuenta) cuenta.textContent = String(unidades()); };
+pintar();
+document.addEventListener('cotizacion', pintar);
+
+// Solo dirección de scroll: nunca cambiar el tema claro ni animar el contenido.
+let anterior = Math.max(0, scrollY);
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY);
+  const diferencia = y - anterior;
+  if (menu?.open || cabecera?.contains(document.activeElement)) {
+    cabecera?.classList.remove('oculta');
+  } else if (y < 320 || diferencia < -4) {
+    cabecera?.classList.remove('oculta');
+  } else if (diferencia > 4) {
+    cabecera?.classList.add('oculta');
+  }
+  if (Math.abs(diferencia) > 4) anterior = y;
+}, { passive: true });
+
+if (menu && sumario) {
+  document.body.classList.add('menu-js');
+  let cierre: ReturnType<typeof setTimeout>;
+  let abierto = false;
+  const abrir = () => {
+    clearTimeout(cierre);
+    abierto = true;
+    menu.open = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (abierto) menu.classList.add('activo');
+    }));
+    cabecera?.classList.remove('oculta');
+    sumario.setAttribute('aria-expanded', 'true');
+  };
+  const cerrar = (inmediato = false) => {
+    clearTimeout(cierre);
+    abierto = false;
+    menu.classList.remove('activo');
+    sumario.setAttribute('aria-expanded', 'false');
+    if (inmediato || matchMedia('(prefers-reduced-motion: reduce)').matches) menu.open = false;
+    else cierre = setTimeout(() => { menu.open = false; }, 550);
+  };
+  sumario.setAttribute('aria-expanded', String(menu.open));
+  sumario.addEventListener('click', event => {
+    event.preventDefault();
+    abierto ? cerrar() : abrir();
+  });
+  addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      cerrar();
+      sumario.focus();
+    }
+  });
+  menu.querySelectorAll('a').forEach(enlace => enlace.addEventListener('click', () => cerrar(true)));
+  matchMedia('(min-width: 1181px)').addEventListener('change', event => {
+    if (event.matches) cerrar(true);
+  });
+}
+</script>
