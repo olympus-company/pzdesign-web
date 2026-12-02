@@ -1,0 +1,22 @@
+---
+// GA4 solo con el sitio lanzado (la vista previa no mide ni carga nada de Google).
+// Eventos sin datos personales: solo la ruta, el método de envío y el nombre del evento.
+import { lanzado } from '../lib/lanzamiento';
+const seguimiento = `(function(){
+var ev=function(n,p){try{gtag('event',n,p)}catch(e){}};
+document.addEventListener('click',function(e){
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;
+var h=a.getAttribute('href')||'';
+if(h.indexOf('https://wa.me/')===0||h.indexOf('https://api.whatsapp.com/')===0)ev('whatsapp_click',{ubicacion:location.pathname});
+else if(h.indexOf('tel:')===0)ev('tel_click',{ubicacion:location.pathname});
+if(location.pathname==='/cotizacion/'&&a.hasAttribute('data-correo'))ev('cotizacion_enviada',{metodo:'correo'});
+});
+if(location.pathname==='/cotizacion/'){var f=document.querySelector('[data-cotizacion-form]');
+if(f)f.addEventListener('submit',function(){if(f.checkValidity())ev('cotizacion_enviada',{metodo:'whatsapp'})},true);}
+})();`;
+---
+{lanzado && <>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7FJ0QNKCNS"></script>
+<script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7FJ0QNKCNS');`}></script>
+<script is:inline set:html={seguimiento}></script>
+</>}

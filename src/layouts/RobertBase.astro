@@ -1,6 +1,7 @@
 ---
 // Portada con el diseño de Robert Virona (30-nov): su CSS y su JS tal cual en /public/robert, con nuestra cabeza (SEO, schema, favicon, og).
 import Marca from '../components/Marca.astro';
+import Analitica from '../components/Analitica.astro';
 import firma from '../../public/img/marca/firma-pz.svg?raw';
 import {negocio, telefonoE164, direccion, whatsapp, absoluto} from '../lib/negocio';
 import {lanzado} from '../lib/lanzamiento';
@@ -37,6 +38,7 @@ const nav = [{nombre:'Servicios',ruta:'/habilitacion-de-oficinas/'},{nombre:'Pro
 <meta property="og:type" content="website"/><meta property="og:locale" content="es_CL"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content={negocio.nombre}/><meta property="og:image" content={ogImagen}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content={ogImagen}/>
 <link rel="icon" href="/favicon.ico" sizes="32x32"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g,'\\u003c')}/>
+<Analitica/>
 </head>
 <body>
 <slot/>

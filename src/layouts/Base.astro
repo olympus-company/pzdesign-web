@@ -5,6 +5,7 @@ import '../styles/marca-v2.css';
 import '../styles/relieve.css';
 import '../styles/ronda5.css';
 import MarcoInterior from '../components/MarcoInterior.astro';
+import Analitica from '../components/Analitica.astro';
 import {negocio, telefonoE164, absoluto} from '../lib/negocio';
 import {lanzado} from '../lib/lanzamiento';
 import og from '../data/og.json';
@@ -34,6 +35,7 @@ const graph = {
 <meta property="og:type" content="website"/><meta property="og:locale" content="es_CL"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:site_name" content={negocio.nombre}/><meta property="og:image" content={ogImagen}/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content={title}/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content={ogImagen}/>
 <link rel="icon" href="/favicon.ico" sizes="32x32"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <script type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g,'\\u003c')}/>
+<Analitica/>
 </head>
 <body class="interior">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>

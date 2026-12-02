@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { leerBlog } from './blog-contenido.mjs';
 
+// Con el blog sin artículos publicados, /blog/ lleva noindex aunque el sitio esté lanzado.
+const blogVacio = !leerBlog().some(a => a.data.borrador === false);
 const read = (p) => fs.readFileSync(p, 'utf8');
 const json = (p) => JSON.parse(read(p));
 const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -50,7 +53,7 @@ export function verificarDist(lanzado = false) {
     check('estatico',/<\/h1>\s*<p class="intro answer-first">/.test(main),`${file}: respuesta inmediatamente bajo H1`);
     for(const [,level,heading] of h.matchAll(/<(h[12])[^>]*>([\s\S]*?)<\/\1>/g)) check('extras',!text(heading).endsWith('.'),`${file}: punto final en ${level}`);
     const noindex = metas.some(m=>attr(m,'name')==='robots'&&attr(m,'content').split(/[, ]+/).includes('noindex'));
-    check('indexacion',noindex===!lanzado,`${file}: noindex=${noindex}`);
+    check('indexacion',noindex===(!lanzado||(file==='blog/index.html'&&blogVacio)),`${file}: noindex=${noindex}`);
     // Desde el 28-nov la línea Hogar entra por decisión de Bernardo: solo /hogar/ puede hablar de casas.
     if(file!=='hogar/index.html')check('contenido',!/(?:^|[^\p{L}])(hogares?|jard[ií]n(?:es)?|terrazas?|casas?)(?![\p{L}])/iu.test(text(h)),`${file}: vocabulario fuera de alcance`);
     check('extras',!/(?:\$\s*\d|CLP\s*\d)/.test(text(main)),`${file}: precio publicado`);
