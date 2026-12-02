@@ -6,6 +6,7 @@ html,body{background:var(--hueso);color:var(--espresso)}
 ::selection{background:var(--arcilla);color:var(--hueso)}
 :focus-visible{outline-color:var(--arcilla)}
 h1,h2,h3{font-weight:400;letter-spacing:-.02em}
+h2{font-weight:350}
 .eyebrow{font-family:var(--titulos);font-weight:500;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--arcilla)}
 .eyebrow::before{background:var(--arcilla)}
 
@@ -17,7 +18,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.02em}
 .baja .brand-firma svg{width:48px}
 .brand-word{display:grid;gap:5px;font-family:var(--titulos);font-weight:300;letter-spacing:.42em;font-size:.78rem;line-height:1}
 .brand-word span+span{font-size:.58rem;letter-spacing:.62em;color:var(--sobre-noche-suave)}
-.desktop-nav{font-family:var(--titulos);color:#D8CABD}
+.desktop-nav{font-family:var(--titulos);color:#D2D2D2}
 .desktop-nav a:hover,.desktop-nav a[aria-current=page]{color:var(--hueso)}
 .desktop-nav a:last-child{padding:11px 22px;border-radius:var(--r-pildora);background:var(--arcilla);color:var(--hueso);font-weight:500;transition:background .35s,translate .5s var(--curva)}
 .desktop-nav a:last-child:hover{background:var(--arcilla-hover)}
@@ -44,7 +45,7 @@ h1,h2,h3{font-weight:400;letter-spacing:-.02em}
 .v2-palabra>span{display:inline-block;animation:v2-sube 1s var(--curva) both;animation-delay:calc(.15s + var(--i)*60ms)}
 .v2-acento{color:var(--arcilla-clara)}
 @keyframes v2-sube{from{transform:translateY(105%);filter:blur(6px)}to{transform:none;filter:none}}
-.v2-heroe .intro{color:#D8CABD;font-size:clamp(1rem,1.15vw,1.15rem);max-width:34em;margin:0}
+.v2-heroe .intro{color:#D2D2D2;font-size:clamp(1rem,1.15vw,1.15rem);max-width:34em;margin:0}
 .v2-heroe .actions{margin-top:clamp(28px,3vw,44px);gap:16px 30px}
 .v2-heroe .actions>a:not(.button){color:var(--hueso);border-color:var(--arcilla-clara)}
 /* Galería inclinada: el bloque sangra más allá del héroe (arriba, abajo y a los lados) y el borde del héroe lo recorta;
@@ -91,18 +92,18 @@ h1,h2,h3{font-weight:400;letter-spacing:-.02em}
 
 /* Resto de las secciones con el sistema: bandas arena y espresso, tarjetas sin sombra */
 .banda-arena{background:var(--hueso)}
-.banda-arena .muted{color:#5E5049}
+.banda-arena .muted{color:#505050}
 .banda-noche{background:var(--espresso)}
-.cara .velo{background:rgb(46 36 32 / .45)}
-.cara:hover .velo{background:rgb(46 36 32 / .35)}
-.pe-velo{background:rgb(46 36 32 / .5)}
+.cara .velo{background:rgb(36 36 36 / .45)}
+.cara:hover .velo{background:rgb(36 36 36 / .35)}
+.pe-velo{background:rgb(36 36 36 / .5)}
 .b-grande{background:var(--espresso)!important}
 .b-roble{background:var(--arcilla)!important}
-.b-roble span,.b-roble .b-rotulo{color:#F6E6DC}
+.b-roble span,.b-roble .b-rotulo{color:#EEEEEE}
 .bento>div{background:var(--arena)}
 .b-cota{stroke:var(--arcilla-clara)}
 .tr-si{color:var(--espresso)}
-.tr-no{color:rgb(46 36 32 / .16)}
+.tr-no{color:rgb(36 36 36 / .16)}
 .product-visual{background:var(--papel);border-radius:var(--r-tarjeta)}
 .cta{background:var(--espresso);border-radius:var(--r-tarjeta)}
 .cta .button{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
@@ -144,14 +145,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--arcilla)}
   .v2-tarjeta-detalle{max-height:none;opacity:1}
   .v2-tarjeta img{opacity:.55}
   .v2-tarjeta-texto{right:20px}
-  .mobile-nav summary{border-radius:var(--r-pildora);border-color:rgb(243 239 233 / .4)}
+  .mobile-nav summary{border-radius:var(--r-pildora);border-color:rgb(244 243 241 / .4)}
   .mobile-nav[open] summary{background:var(--hueso);color:var(--espresso);border-color:var(--hueso)}
   .site-header:has(.mobile-nav[open]){background:var(--espresso);color:var(--hueso)}
   .mobile-nav nav{background:var(--espresso);color:var(--hueso)}
   .mobile-nav nav a{border-bottom-color:var(--linea-noche)}
   .mobile-nav nav>a span{color:var(--arcilla-clara)}
   .mobile-nav nav>a[aria-current=page]{color:var(--arcilla-clara)}
-  .menu-pie p{color:var(--sobre-noche-suave)}
+  .site-header .menu-pie p{color:var(--sobre-noche-suave)}
   .brand-word{font-size:.66rem;gap:4px}
   .brand-word span+span{font-size:.5rem}
   .brand-firma svg,.baja .brand-firma svg{width:46px;height:36px}
@@ -166,10 +167,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--arcilla)}
 .bento strong{line-height:1;padding-block:.24em .2em;margin-block:-.12em 0}
 /* Texto chico sobre arena: arcilla y taupe no llegan a 4,5:1 ahí; se oscurecen solo en ese fondo */
 .bento>div:not(.b-grande):not(.b-roble) .b-rotulo,.banda-arena .eyebrow{color:#8E4025}
-.bento>div:not(.b-grande):not(.b-roble) span:not(.b-rotulo),.banda-arena .muted,.banda-arena .product-card p{color:#55463F}
+.bento>div:not(.b-grande):not(.b-roble) span:not(.b-rotulo),.banda-arena .muted,.banda-arena .product-card p{color:#464646}
 /* Texto sobre foto: velo plano espresso (sin degradado) para que lea en fotos claras */
-.cara .velo{background:rgb(46 36 32 / .58)}
-@media(max-width:860px){.gh-texto{background:rgb(46 36 32 / .78);padding-top:20px}}
+.cara .velo{background:rgb(36 36 36 / .58)}
+@media(max-width:860px){.gh-texto{background:rgb(36 36 36 / .78);padding-top:20px}}
 .carro-boton{border-color:var(--linea-noche)}
 .carro-boton:hover{background:var(--arcilla);color:var(--hueso)}
 /* Héroe en una frase (como la maqueta); el resto del párrafo answer-first sigue en el HTML y se abre con «Leer más» */
@@ -177,12 +178,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--arcilla)}
 .v2-heroe .intro-resto.abierto{display:inline}
 .no-js .v2-heroe .intro-resto,html:not(.js) .v2-heroe .intro-resto{display:inline}
 html:not(.js) .intro-mas{display:none}
-.intro-mas{margin-top:12px;padding:0;border:0;background:none;color:#D8CABD;font:500 .92rem/1.4 var(--titulos);border-bottom:1px solid rgb(243 239 233 / .35);cursor:pointer}
+.intro-mas{margin-top:12px;padding:0;border:0;background:none;color:#D2D2D2;font:500 .92rem/1.4 var(--titulos);border-bottom:1px solid rgb(244 243 241 / .35);cursor:pointer}
 .intro-mas:hover{color:var(--hueso)}
 /* ===== Mi cotización (28-nov): botón del encabezado, lista sin precios y envío por WhatsApp o correo ===== */
-.cotizacion-boton{display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border:1px solid rgb(243 239 233 / .4);border-radius:var(--r-pildora);color:var(--hueso);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .4s,color .4s}
-.cotizacion-boton:hover,.cotizacion-boton[aria-current]{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
-.cb-corto{display:none}
+.site-header .cotizacion-boton{display:inline-flex;align-items:center;gap:4px;padding:9px 16px;border:1px solid rgb(244 243 241 / .4);border-radius:var(--r-pildora);color:var(--hueso);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .4s,color .4s}
+.site-header .cotizacion-boton:hover,.site-header .cotizacion-boton[aria-current]{background:var(--arcilla);border-color:var(--arcilla);color:var(--hueso)}
+.site-header .cb-corto{display:none}
 .product-card .plazo{margin-top:-4px}
 .linea.sin-precio{grid-template-columns:96px minmax(0,1fr) auto auto}
 .carro-vacio{display:grid;gap:14px;justify-items:start;padding:24px 0}
@@ -190,12 +191,12 @@ html:not(.js) .intro-mas{display:none}
 .cotizacion-envio{display:flex;flex-wrap:wrap;gap:12px}
 .cotizacion .resumen .button{width:auto}
 @media(max-width:860px){.linea.sin-precio{grid-template-areas:'img info info' 'img cant quitar'}.linea.sin-precio .quitar{justify-self:end}}
-.cb-icono{display:none;width:22px;height:22px}
+.site-header .cb-icono{display:none;width:22px;height:22px}
 @media(max-width:1360px){.desktop-nav{gap:20px}.desktop-nav a:last-child{padding:10px 16px}}
-@media(max-width:1360px){.cotizacion-boton{position:relative;width:42px;height:42px;padding:0;justify-content:center}.cb-largo,.cb-corto,.cb-par{display:none}.cb-icono{display:block}.cb-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--arcilla);color:var(--hueso);font-size:.72rem;font-weight:700;display:grid;place-items:center}}
+@media(max-width:1360px){.site-header .cotizacion-boton{position:relative;width:42px;height:42px;padding:0;justify-content:center}.site-header .cb-largo,.site-header .cb-corto,.site-header .cb-par{display:none}.site-header .cb-icono{display:block}.site-header .cb-n{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--arcilla);color:var(--hueso);font-size:.72rem;font-weight:700;display:grid;place-items:center}}
 .hogar-lineas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .hogar-lineas h3{font-size:1.35rem}
 @media(max-width:860px){.hogar-lineas{grid-template-columns:1fr}}
-@media(max-width:1120px){.header-inner{gap:12px}.cabecera-acciones{gap:8px}.desktop-nav{gap:9px;font-size:.78rem}.desktop-nav a:last-child{padding:9px 12px}.brand-word{letter-spacing:.2em}}
+@media(max-width:1120px){.header-inner{gap:12px}.site-header .cabecera-acciones{gap:8px}.desktop-nav{gap:9px;font-size:.78rem}.desktop-nav a:last-child{padding:9px 12px}.brand-word{letter-spacing:.2em}}
 .desktop-nav a{white-space:nowrap}
 @media(max-width:900px){.desktop-nav{gap:8px;font-size:.76rem}}

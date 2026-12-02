@@ -1,15 +1,16 @@
 @font-face{font-family:Jost;src:url('/fonts/jost-variable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:'Source Sans 3';src:url('/fonts/source-sans-3-variable.woff2') format('woff2');font-style:normal;font-weight:200 900;font-display:swap}
-/* Marca v2 (23-nov, manual aprobado por Patricio): hueso 60 % · espresso 30 % · arcilla 10 % (solo chispa).
+/* Paleta gris de la portada aprobada; se conserva el acento arcilla.
    Los nombres viejos de variables se mantienen para no tocar cada regla: tinta = espresso, lino = hueso, roble = arcilla. */
 :root{
   color-scheme:light;
-  --hueso:#F3EFE9;--espresso:#2E2420;--arcilla:#A84F2E;--arcilla-hover:#8E4025;--arena:#E8D3C4;--taupe:#6E6058;--arcilla-clara:#D98A66;
-  --tinta:var(--espresso);--lino:var(--hueso);--roble:var(--arcilla);--piedra:#CDBDB0;
-  --papel:#FAF7F3;--suave:var(--taupe);--roble-texto:var(--arcilla);--linea:rgb(46 36 32 / .14);
-  --noche:var(--espresso);--noche-2:#241C19;--sobre-noche:var(--hueso);--sobre-noche-suave:#D8CABD;--linea-noche:rgb(243 239 233 / .16);
+  --hueso:#F4F3F1;--espresso:#242424;--arcilla:#A84F2E;--arcilla-hover:#8E4025;--arena:#E7E6E3;--taupe:#616161;--arcilla-clara:#D98A66;
+  --tinta:var(--espresso);--lino:var(--hueso);--roble:var(--arcilla);--piedra:#CFCDC9;
+  --papel:#FBFBFA;--suave:#4F4F4F;--roble-texto:var(--arcilla);--linea:rgb(36 36 36 / .14);
+  --noche:var(--espresso);--noche-2:#1C1C1C;--sobre-noche:var(--hueso);--sobre-noche-suave:#D2D2D2;--linea-noche:rgb(244 243 241 / .16);
   --titulos:Jost,Futura,'Century Gothic',Arial,sans-serif;--cuerpo:'Source Sans 3','Segoe UI',Arial,sans-serif;
   --ancho:1320px;--margen:clamp(20px,5vw,72px);--seccion:clamp(88px,11vw,180px);
-  --curva:cubic-bezier(.2,.75,.15,1);
+  --curva:cubic-bezier(.2,.75,.15,1);--curva-s:cubic-bezier(.16,1,.3,1);
+  --apagado:#6E6E6E;--cab:76px;
   --r-foto:10px;--r-tarjeta:10px;--r-campo:8px;--r-pildora:999px;
 }
