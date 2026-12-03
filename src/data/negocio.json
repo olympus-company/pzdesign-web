@@ -29,7 +29,14 @@
     "Diseño y arquitectura interior",
     "Locales comerciales"
   ],
-  "horarios": null,
+  "horarios": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "10:00",
+      "closes": "19:00"
+    }
+  ],
   "redes": [],
   "clientes": [
     "Sadia",
