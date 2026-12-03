@@ -9,7 +9,7 @@
   "tema": "Planificación",
   "orden": 4,
   "imagen": "/blog/cuanto-demora-habilitar-oficina-2026-11-28.webp",
-  "imagen_alt": "Sala de reuniones con paredes de vidrio y mesa sin equipar en una oficina por habilitar, en un proyecto real de PZ Design",
+  "imagen_alt": "Habilitar una oficina: sala de reuniones con paredes de vidrio y mesa sin equipar, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
@@ -110,7 +110,7 @@ Si la oficina seguirá operando durante las obras, el reglamento sanitario exige
 
 ## Entrega, recepción y ocupación
 
-La oficina puede ocuparse cuando termina el trámite de cierre de la vía usada. Con permiso, la DOM otorga la recepción definitiva dentro de los plazos del artículo 118. Con declaración jurada, el archivo de la declaración de término se considera recepción definitiva de la obra y habilita a habitar el recinto para el uso declarado (DS 10, artículo 1.6.14).
+La oficina puede ocuparse cuando termina el trámite de cierre de la vía usada. Con permiso, la DOM otorga la recepción definitiva dentro de los plazos del artículo 118. Con declaración jurada, una vez archivada la declaración de término, la obra puede habitarse para el uso declarado (DS 10, artículo 1.6.14).
 
 Reserva una etapa para pruebas, documentación y corrección de pendientes antes de la mudanza. Comprueba iluminación, puertas, conexiones y climatización con las especialidades pertinentes, y revisa los extintores: el DS 594 exige un potencial mínimo de 4A por cada 150 m², con un traslado máximo de 9 m hasta el equipo, y su base a no más de 1,30 m de altura (artículos 46 y 47).
 

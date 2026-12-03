@@ -22,7 +22,7 @@
     },
     {
       "pregunta": "¿Cuántos baños necesita una oficina?",
-      "respuesta": "El DS 594 (artículo 23) fija un mínimo según las personas por turno: 1 excusado y 1 lavatorio hasta 10 personas, 2 de cada uno entre 11 y 30, y 3 entre 31 y 40. Si trabajan hombres y mujeres, los servicios deben ser independientes y quedar a no más de 75 m del área de trabajo."
+      "respuesta": "El DS 594 (artículo 23) fija un mínimo según las personas por turno: 1 excusado y 1 lavatorio hasta 10 personas, 2 de cada uno entre 11 y 30, y 3 entre 31 y 40. Si trabajan hombres y mujeres, deben ser independientes y separados. Todos deben quedar a no más de 75 m del área de trabajo."
     }
   ],
   "fuentes": [

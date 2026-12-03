@@ -9,7 +9,7 @@
   "tema": "Normativa",
   "orden": 5,
   "imagen": "/blog/permisos-habilitar-oficina-chile-2026-11-28.webp",
-  "imagen_alt": "Pasillo central de una oficina con puestos de trabajo y muro de ladrillo, ejemplo de oficina habilitada por PZ Design",
+  "imagen_alt": "Permisos para habilitar una oficina: pasillo central con puestos de trabajo y muro de ladrillo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
@@ -92,7 +92,7 @@ El DS 10, publicado el 23 de febrero de 2026 y vigente desde el 25 de abril, per
 
 La declaración la suscriben el propietario, el arquitecto y los demás profesionales que intervengan. Entre los casos del artículo 5.1.4 de la OGUC figuran ampliaciones calificadas como obras menores en edificaciones de equipamiento, salvo salud y educación, con una carga de ocupación de hasta 100 personas en la ampliación e informe favorable de revisor independiente.
 
-Una vez archivada, las obras deben ejecutarse dentro de 3 años y el cierre es una declaración de término, cuyo archivo se considera recepción definitiva de la obra (artículos 1.6.7 y 1.6.14). Una propuesta que promete evitar todo trámite merece una revisión de sus fundamentos: pide al profesional que explique por escrito qué vía aplica y por qué.
+Una vez archivada, las obras deben ejecutarse dentro de 3 años y el cierre es una declaración de término: una vez archivada, la obra puede habitarse para el uso declarado y el archivo se considera recepción definitiva para efectos de las responsabilidades del artículo 18 de la LGUC (artículos 1.6.7 y 1.6.14). Una propuesta que promete evitar todo trámite merece una revisión de sus fundamentos: pide al profesional que explique por escrito qué vía aplica y por qué.
 
 ## Especialidades, accesibilidad y seguridad
 
@@ -112,7 +112,7 @@ La siguiente pauta ordena los documentos; sirve como lista de partida y cada exp
 | Certificado de informaciones previas | Conocer las condiciones del predio | Vigencia de las normas aplicables |
 | Programa y plano de intervención | Describir el proyecto | Superficie, carga de ocupación y destino |
 | Clasificación normativa | Definir la ruta administrativa | Fundamento y responsables |
-| Proyectos de especialidades | Coordinar instalaciones | Memoria desde 10 kW (RIC 18) y declaración con 15 días hábiles (RIC 19) |
+| Proyectos de especialidades | Coordinar instalaciones | Memoria sobre 10 kW (RIC 18) y declaración con 15 días hábiles (RIC 19) |
 | Registro de cierre | Acreditar el término aplicable | Recepción, declaración de término o expediente archivado |
 
 </div>
