@@ -46,6 +46,5 @@ export const persona = {
   name: autora.nombre,
   jobTitle: autora.cargo,
   url: absoluto(autora.ruta),
-  worksFor: {'@id': idOrganizacion},
-  ...sameAs
+  worksFor: {'@id': idOrganizacion}
 };
