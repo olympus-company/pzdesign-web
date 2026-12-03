@@ -1,24 +1,28 @@
 ---
 {
-  "titulo": "Cuántos m² necesita tu equipo por puesto de trabajo",
-  "descripcion": "Aprende a calcular la superficie de tu oficina considerando puestos, salas, circulación y apoyo, sin confundir carga de ocupación con comodidad del equipo.",
-  "respuesta": "La superficie necesaria por puesto depende de las tareas, la asistencia simultánea, el mobiliario y los espacios compartidos. Debes sumar circulaciones, reuniones y áreas de apoyo al área de escritorios. Los factores normativos de ocupación sirven para verificar seguridad y no equivalen a una recomendación universal de espacio por trabajador.",
-  "publicado": "2026-11-28",
-  "actualizado": "2026-11-28",
+  "titulo": "Metros cuadrados por puesto en oficinas de Santiago",
+  "descripcion": "Metros cuadrados por puesto de trabajo: la OGUC usa 10 m² por persona en oficinas para la carga de ocupación. Calcula tu espacio en Santiago.",
+  "respuesta": "No existe una cifra única de metros cuadrados por puesto de trabajo. La OGUC usa 10 m² de superficie útil por persona en oficinas para calcular la carga de ocupación y dimensionar la evacuación. El espacio de cada puesto se define con las tareas, el mobiliario, las reuniones y las circulaciones de tu equipo.",
+  "publicado": "2026-12-04",
+  "actualizado": "2026-12-04",
   "autora": "paola-zaid",
   "tema": "Diseño",
   "orden": 6,
   "imagen": "/blog/metros-cuadrados-por-puesto-2026-11-28.webp",
-  "imagen_alt": "Puestos de trabajo agrupados junto a una columna, con muebles de apoyo, en un proyecto real de PZ Design",
+  "imagen_alt": "Puestos de trabajo agrupados junto a una columna, con muebles de apoyo, para calcular los metros cuadrados por puesto en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
       "pregunta": "¿El factor de la OGUC es el espacio recomendado por escritorio?",
-      "respuesta": "No. Se utiliza para el cálculo normativo de ocupación. El espacio del puesto y sus apoyos requiere un estudio de uso y distribución."
+      "respuesta": "No. Los 10 m² por persona de la OGUC (artículo 4.2.4) se aplican a la superficie útil para calcular la carga de ocupación y dimensionar la evacuación. El espacio de cada escritorio, sus apoyos y las circulaciones se definen con un estudio de uso y un plano con el mobiliario real."
     },
     {
       "pregunta": "¿Los puestos compartidos permiten arrendar menos superficie?",
-      "respuesta": "Pueden modificar el programa, pero necesitas comprobar asistencia simultánea, almacenamiento, reuniones e instalaciones antes de reducir superficie."
+      "respuesta": "Pueden reducir los puestos fijos, y aun así conviene comprobar la asistencia máxima simultánea, el guardado, las reuniones y las instalaciones. La carga de ocupación de la OGUC se calcula sobre la superficie útil, y el DS 594 exige 10 m³ de volumen por trabajador o ventilación mecánica que lo justifique."
+    },
+    {
+      "pregunta": "¿Cuántos baños necesita una oficina?",
+      "respuesta": "El DS 594 (artículo 23) fija un mínimo según las personas por turno: 1 excusado y 1 lavatorio hasta 10 personas, 2 de cada uno entre 11 y 30, y 3 entre 31 y 40. Si trabajan hombres y mujeres, los servicios deben ser independientes y quedar a no más de 75 m del área de trabajo."
     }
   ],
   "fuentes": [
@@ -39,70 +43,74 @@
       "url": "https://www.bcn.cl/leychile/navegar?idNorma=1010903"
     }
   ],
-  "borrador": true
+  "borrador": false
 }
 ---
 
-## Distingue superficie, ocupación y puesto de trabajo
+## Qué significa el factor de 10 m² por persona
 
-Para elegir una oficina necesitas saber cuánto espacio utilizará tu equipo, pero no hay una cifra única que describa todas las operaciones. Una persona que trabaja con documentación física, alguien que atiende público y quien participa continuamente en reuniones requieren apoyos distintos. El cálculo debe partir de actividades y asistencia simultánea, además del tamaño de los escritorios.
+El factor de 10 m² por persona es la carga de ocupación que la OGUC asigna a la superficie útil de oficinas (artículo 4.2.4). Sirve para calcular pasillos y salidas de evacuación. Otros destinos tienen su propio factor: 0,8 m² por persona en salones de reuniones y 40 m² en bodegas y archivos.
 
-Conviene separar superficie total, superficie útil y área asignada a puestos. Los avisos comerciales pueden usar criterios diferentes; pide un plano con límites y medidas para comparar inmuebles sobre una base común. Registra columnas, recintos técnicos y elementos que condicionan la distribución. Un área disponible en el contrato puede no convertirse íntegramente en espacio utilizable por las personas.
+Cuando una edificación tiene dos o más destinos, la [tabla de carga de ocupación de la OGUC][oguc] se aplica a cada sector según su destino, y en un sector con usos alternados rige la carga más exigente. Por eso un plano debe indicar qué superficie corresponde a puestos, a reuniones y a guardado.
 
-La [tabla de carga de ocupación de la OGUC establece para oficinas un factor de 10 m² por persona sobre superficie útil][oguc]. Ese dato tiene una finalidad normativa vinculada a la ocupación y seguridad. No representa un estándar universal de comodidad ni autoriza a diseñar cada puesto con esa superficie exacta. Su aplicación debe revisar destinos y recintos según la ordenanza.
+Conviene separar superficie total, superficie útil y área asignada a puestos. Los avisos comerciales pueden usar criterios distintos, así que pide un plano con límites y medidas para comparar inmuebles sobre una base común. Registra columnas, recintos técnicos y todo elemento que condicione la distribución.
 
-## Construye el programa con asistencia simultánea
+## Cómo construir el programa con asistencia simultánea
 
-Levanta qué equipos usan la oficina y en qué momentos coinciden. El número total de personas contratadas no siempre coincide con la asistencia máxima prevista. Si habrá puestos compartidos, define cómo se asignan, dónde se guardan objetos y qué ocurre cuando aumenta la asistencia. Un programa basado únicamente en promedios puede omitir las jornadas que concentran reuniones, visitas o actividades comunes.
+Parte por la asistencia máxima simultánea de tu equipo, que puede ser menor que el total de personas contratadas. Anota qué equipos coinciden en la oficina, qué días hay visitas o reuniones y qué tareas requieren silencio, documentación física o atención de público. Con esos datos defines puestos fijos, compartidos y salas, y después dibujas.
 
-La [OGUC pide considerar los destinos complementarios para determinar la carga de ocupación][oguc]. Por ello, una sala de reuniones o un área de atención no debe tratarse automáticamente como una prolongación indiferenciada de los escritorios. El profesional debe revisar los factores que correspondan y comprobar las condiciones de evacuación del conjunto.
+Los servicios higiénicos también dependen de las personas. El [reglamento sanitario][ds594] (DS 594, artículo 23) exige como mínimo 1 excusado y 1 lavatorio hasta 10 personas por turno, 2 de cada uno entre 11 y 30, y 3 entre 31 y 40. Donde laboren hombres y mujeres deben existir servicios independientes y separados (artículo 22), a no más de 75 m del área de trabajo (artículo 25).
 
-La [Ley de inclusión contempla accesibilidad y utilización en los edificios y recintos definidos por sus disposiciones][ley]. El programa debe considerar a todas las personas que usarán el espacio, incluyendo visitantes. Reserva las áreas necesarias para circulación y maniobra desde el layout inicial. Dejar esas verificaciones para después de distribuir muebles puede obligar a reducir puestos o cambiar recintos.
+La [Ley 20.422][ley] (artículo 28) y la OGUC (artículo 4.1.7) exigen accesibilidad en todo edificio de uso público y en todo el que preste un servicio a la comunidad. La OGUC define el edificio de uso público como el de equipamiento con carga de ocupación superior a 100 personas (artículo 1.1.2). En esos casos la ruta accesible tiene un ancho mínimo de 1,10 m y pasillos de 1,50 m hacia los recintos con atención de público.
 
-## Calcula el espacio de uso del mobiliario
+## Calcula el espacio de uso de cada puesto
 
-Un escritorio ocupa más que la proyección de su cubierta. Necesita espacio para sentarse, levantarse, ajustar la silla y acceder a conexiones. Un archivador requiere apertura y una zona desde la que consultar documentos. Estas condiciones deben dibujarse con los productos o dimensiones que realmente se utilizarán; un símbolo genérico en un plano puede ocultar interferencias.
+La [guía de ergonomía del ISP][isp] da como medidas de referencia un área de trabajo de al menos 4 m² por persona y una distancia de al menos 1 m entre el respaldo de la silla y la pared u otra estación. Recomienda además 50 a 70 cm entre el ojo y la pantalla, según el monitor y la tarea.
 
-La [guía técnica del ISP para equipos con pantalla evalúa el puesto como un conjunto de componentes y condiciones de uso][isp]. Esa mirada ayuda a revisar pantalla, superficie de trabajo, silla y elementos de entrada en relación con la persona. No conviene escoger primero una densidad máxima y luego intentar adaptar cualquier mueble al espacio restante.
+La misma guía cita lo que sugiere la OIT para el espacio de trabajo: 6 m² por persona en oficinas divididas, 9 m² en trabajos administrativos en general, 10 m² en oficinas no divididas y 12 m² donde las personas trabajan frente a frente. El ISP aclara que el espacio depende del tipo de tarea, de si el puesto es individual o compartido, y de la comunicación y privacidad que requiera el trabajo.
 
-El [reglamento sanitario exige que los pisos y pasillos permanezcan libres de obstáculos para un desplazamiento seguro][ds594]. También exige [amplitud suficiente de las circulaciones para el movimiento del personal y materiales][ds594]. Son condiciones operativas, además de decisiones de dibujo: una silla ocupada o un carro estacionado pueden invadir un recorrido que parecía libre en el plano.
+Dibuja cada puesto con el mobiliario real que usarás y escoge primero el puesto y después la densidad, para que los muebles no queden forzados en el espacio sobrante.
+
+Las circulaciones también tienen medidas. La OGUC (artículo 4.2.18) fija para los pasillos un ancho libre mínimo de medio centímetro por persona, según la carga de la superficie servida, con un mínimo de 1,10 m. El DS 594 exige mantener pisos y pasillos libres de obstáculos (artículo 7) y circulaciones suficientemente amplias para el movimiento del personal (artículo 8).
 
 
 <aside class="blog-cta" aria-label="Cotiza tu proyecto"><p><strong>Conversemos sobre tu oficina</strong><br/>Cuéntanos el estado del espacio y qué necesita tu equipo.</p><a class="button" href="/cotizacion/">Cotiza tu proyecto <span aria-hidden="true">↗</span></a></aside>
 
 ## Suma reuniones, apoyos y circulación
 
-Después de dimensionar puestos, incorpora salas, guardado, impresión, recepción y áreas técnicas según el programa. Revisa qué actividades pueden compartir un recinto y cuáles requieren separación. La intención no es añadir espacios por costumbre, sino explicar qué función cumple cada uno y en qué situaciones se utilizará. Esto permite comparar alternativas cuando la superficie disponible es limitada.
+Después de los puestos, suma salas, guardado, impresión, recepción y áreas técnicas según el programa. Cada recinto tiene su propio factor de carga en la OGUC: 0,8 m² por persona en salones de reuniones y 40 m² en bodegas y archivos. Revisa qué actividades pueden compartir recinto y cuáles necesitan separación.
 
-La siguiente matriz sirve para construir el programa sin convertirla en una tabla de mínimos legales. Las superficies resultantes deben obtenerse del proyecto, del mobiliario elegido y de las comprobaciones normativas pertinentes.
+La siguiente matriz sirve para construir el programa con las referencias normativas que existen para cada componente. Las superficies resultantes salen del proyecto, del mobiliario elegido y de las comprobaciones normativas pertinentes.
 
 <div class="blog-tabla" tabindex="0" role="region" aria-label="Componentes del programa de superficie">
 
-| Componente | Dato que necesitas | Comprobación de diseño |
+| Componente | Dato que necesitas | Referencia |
 | --- | --- | --- |
-| Puestos | Asistencia y tareas simultáneas | Uso de silla y equipos |
-| Reuniones | Tipo de encuentro y participantes | Acceso y funcionamiento |
-| Apoyos | Guardado, impresión y servicios | Cercanía y mantenimiento |
-| Circulación | Recorridos habituales y de salida | Continuidad y obstáculos |
-| Áreas técnicas | Equipos y requerimientos | Acceso para mantención |
+| Puestos | Asistencia y tareas simultáneas | OGUC 4.2.4: 10 m² por persona en oficinas |
+| Reuniones | Tipo de encuentro y participantes | OGUC 4.2.4: 0,8 m² por persona en salones |
+| Apoyos | Guardado, impresión y servicios | OGUC 4.2.4: 40 m² por persona en bodegas y archivos |
+| Circulación | Recorridos habituales y de salida | OGUC 4.2.18: pasillos de 1,10 m como mínimo |
+| Servicios higiénicos | Personas por turno | DS 594, artículo 23: 1 excusado hasta 10 personas |
 
 </div>
 
-Puedes desarrollar este programa con [diseño y arquitectura interior](/diseno-y-arquitectura-interior/) y contrastarlo con alternativas de [mobiliario de oficina](/mobiliario-de-oficina/). La combinación permite revisar configuraciones reales. Si decides reutilizar muebles, mide las piezas y comprueba su estado antes de asumir que mantendrán la misma distribución en el nuevo inmueble.
+Puedes desarrollar este programa con [diseño y arquitectura interior](/diseno-y-arquitectura-interior/) y contrastarlo con alternativas de [mobiliario de oficina](/mobiliario-de-oficina/). Si decides reutilizar muebles, mide las piezas y comprueba su estado antes de asumir que mantendrán la misma distribución en el nuevo inmueble.
 
 ## Verifica instalaciones antes de aumentar puestos
 
-Una oficina con superficie suficiente puede tener limitaciones en sus instalaciones. La [exigencia de ventilación del reglamento sanitario][ds594] debe revisarse con la ocupación prevista. Dividir un espacio o aumentar la cantidad de personas puede modificar las condiciones de funcionamiento. El especialista debe comprobar el sistema y sus capacidades en relación con el nuevo programa.
+El DS 594 (artículo 34) exige que cada trabajador disponga de al menos 10 metros cúbicos de volumen en el local, salvo que se justifique una renovación adecuada del aire por medios mecánicos, con 20 metros cúbicos por hora y por persona o 6 cambios por hora como mínimo. Si aumentas los puestos, el especialista debe recalcular la ventilación.
 
-La [OGUC regula los medios de evacuación según la carga de ocupación y las características del edificio][oguc]. No basta con mantener el pasillo principal si las puertas o recorridos posteriores dejan de responder al uso. El análisis debe abarcar la conexión de la oficina con las áreas comunes y las salidas pertinentes, con los antecedentes del edificio a la vista.
+La evacuación se dimensiona con la carga de ocupación de la superficie servida (OGUC, artículos 4.2.3 y 4.2.5). Para las escaleras que forman parte de una vía de evacuación, la tabla del artículo 4.2.10 pide una escalera de 1,10 m de ancho mínimo hasta 50 personas y una de 1,20 m entre 51 y 100 personas.
 
-En términos de diseño, revisa también la convivencia entre actividades. Aumentar escritorios puede quitar el espacio donde se resolvían llamadas o reuniones breves, desplazándolas hacia zonas de concentración. El resultado debe evaluarse con un recorrido de uso, preguntando qué ocurre cuando el equipo está presente y los apoyos funcionan al mismo tiempo.
+Revisa también la convivencia entre actividades. Aumentar escritorios puede quitar el espacio donde se resolvían llamadas o reuniones breves y llevarlas hacia las zonas de concentración. Evalúa el resultado con un recorrido de uso, preguntando qué ocurre cuando todo el equipo está presente y los apoyos funcionan al mismo tiempo.
 
 ## Cómo decidir si una oficina alcanza
 
-Prepara un layout de comprobación antes de comprometer el inmueble. Debe mostrar puestos, áreas de apoyo, puertas, mobiliario y recorridos con medidas verificadas. Pide que se indiquen limitaciones, supuestos y posibilidades de cambio. Un plano que solo informa cuántas mesas caben deja fuera parte importante de las decisiones necesarias para operar.
+Una oficina alcanza cuando un layout de comprobación muestra tus puestos, apoyos, puertas y recorridos con medidas verificadas, la asistencia máxima cabe sin invadir circulaciones y la carga de ocupación calculada con 10 m² por persona respeta las vías de evacuación del edificio. Pide ese plano antes de comprometer el arriendo.
 
-Compara la propuesta con tu asistencia máxima prevista y con las condiciones normativas aplicables. Si el espacio queda ajustado, revisa el programa con quienes lo usarán, sin convertir una expectativa de menor asistencia en una certeza. Para evaluar el conjunto, consulta nuestro servicio de [habilitación de oficinas](/habilitacion-de-oficinas/) o [cotiza tu proyecto](/cotizacion/) con el plano y las necesidades del equipo.
+Compara el layout con tu asistencia máxima prevista y con las condiciones normativas aplicables. Si el espacio queda ajustado, revisa el programa con quienes lo usarán y anota los supuestos de cada decisión. Para entender qué incluye cada etapa de una obra, lee [qué incluye una habilitación de oficinas](/blog/que-es-habilitacion-de-oficinas/), y para presupuestar, [de qué depende el costo de habilitar una oficina](/blog/costo-habilitar-oficina/).
+
+Para evaluar el conjunto, consulta nuestro servicio de [habilitación de oficinas](/habilitacion-de-oficinas/) o [cotiza tu proyecto](/cotizacion/) con el plano y las necesidades del equipo.
 
 [oguc]: https://www.minvu.gob.cl/elementos-tecnicos/decretos/d-s-n47-1992-ordenanza-general-de-urbanismo-y-construccione/
 [ds594]: https://www.bcn.cl/leychile/navegar?idNorma=167766

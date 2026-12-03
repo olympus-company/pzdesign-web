@@ -1,24 +1,28 @@
 ---
 {
-  "titulo": "¿Cuánto demora habilitar una oficina? Etapas y plazos",
-  "descripcion": "Ordena las etapas de habilitación de una oficina y los factores que definen su plazo: antecedentes, diseño, trámites, abastecimiento, ejecución y recepción.",
-  "respuesta": "El plazo de habilitación de una oficina depende del estado del espacio, las obras, los trámites aplicables y la disponibilidad de materiales y equipos. Un calendario útil separa diseño, autorizaciones, ejecución y entrega. La fecha de ocupación debe acordarse después de revisar esas dependencias y los antecedentes del inmueble.",
-  "publicado": "2026-11-28",
-  "actualizado": "2026-11-28",
+  "titulo": "¿Cuánto demora habilitar una oficina en Santiago?",
+  "descripcion": "Cuánto demora habilitar una oficina en Santiago: plazos legales de la DOM (15 y 25 días hábiles) y de la SEC. Cotiza tu proyecto.",
+  "respuesta": "El tiempo para habilitar una oficina suma diagnóstico, diseño, trámites y obra, y solo los trámites tienen plazos fijados por ley. La DOM dispone de 25 días hábiles para pronunciarse sobre un permiso, o 15 con revisor independiente. La duración de la obra se define después del levantamiento del recinto.",
+  "publicado": "2026-12-04",
+  "actualizado": "2026-12-04",
   "autora": "paola-zaid",
   "tema": "Planificación",
   "orden": 4,
   "imagen": "/blog/cuanto-demora-habilitar-oficina-2026-11-28.webp",
-  "imagen_alt": "Sala de reuniones con paredes de vidrio y una mesa aún sin equipar, en un proyecto real de PZ Design",
+  "imagen_alt": "Sala de reuniones con paredes de vidrio y mesa sin equipar en una oficina por habilitar, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
-      "pregunta": "¿Existe un plazo estándar para toda oficina?",
-      "respuesta": "No se puede trasladar un calendario sin revisar superficie, estado inicial, alcance, trámites y abastecimiento. El programa debe basarse en el proyecto concreto."
+      "pregunta": "¿Existe un plazo estándar para habilitar cualquier oficina?",
+      "respuesta": "La ley fija solo los plazos de los trámites: 25 días hábiles para que la DOM se pronuncie sobre un permiso, 15 con revisor independiente y 15 para obras menores (LGUC, artículo 118). El resto depende de la superficie, el estado del inmueble, el alcance y el abastecimiento, y se confirma tras el levantamiento."
     },
     {
-      "pregunta": "¿La mudanza puede fijarse al terminar las terminaciones?",
-      "respuesta": "Conviene confirmar antes pruebas, antecedentes administrativos y condiciones de uso. El término visual de la obra puede no coincidir con su cierre completo."
+      "pregunta": "¿Puedo mudarme apenas terminen las terminaciones?",
+      "respuesta": "Conviene confirmar antes el cierre administrativo y las pruebas. Con permiso se necesita la recepción definitiva de la DOM; con declaración jurada, el archivo de la declaración de término. Las instalaciones eléctricas nuevas o modificadas se declaran a la SEC con 15 días hábiles de anticipación (RIC 19)."
+    },
+    {
+      "pregunta": "¿Qué ocurre si la DOM formula observaciones?",
+      "respuesta": "La DOM debe entregar todas las observaciones en un solo acto y el solicitante tiene 60 días para aclararlas o subsanarlas. Si no lo hace, la solicitud se rechaza y se devuelven los antecedentes (LGUC, artículo 116). Conviene reservar ese margen en el calendario y responder con los antecedentes completos."
     }
   ],
   "fuentes": [
@@ -27,12 +31,12 @@
       "url": "https://www.minvu.gob.cl/elementos-tecnicos/decretos/d-s-n47-1992-ordenanza-general-de-urbanismo-y-construccione/"
     },
     {
-      "nombre": "MINVU · DS 10 y régimen de declaraciones juradas",
-      "url": "https://www.minvu.gob.cl/wp-content/uploads/2026/04/Decreto-10-Declaracion-Juradas-230226.pdf"
+      "nombre": "Biblioteca del Congreso Nacional · Ley General de Urbanismo y Construcciones (DFL 458)",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560"
     },
     {
-      "nombre": "MINVU · Declaraciones juradas y Ley 21.718",
-      "url": "https://www.minvu.gob.cl/elementos-tecnicos/circulares-division-de-desarrollo-urbano-ddu/declaraciones-juradas-ley-n21-718-sobre-agilizacion-de-permisos-de-construccion/"
+      "nombre": "MINVU · DS 10 y régimen de declaraciones juradas",
+      "url": "https://www.minvu.gob.cl/wp-content/uploads/2026/04/Decreto-10-Declaracion-Juradas-230226.pdf"
     },
     {
       "nombre": "SEC · RIC 19, puesta en servicio de instalaciones eléctricas",
@@ -43,73 +47,77 @@
       "url": "https://www.bcn.cl/leychile/navegar?idNorma=167766"
     }
   ],
-  "borrador": true
+  "borrador": false
 }
 ---
 
-## Un plazo útil necesita un punto de partida
+## Qué plazos fija la ley y cuáles dependen del proyecto
 
-La pregunta por la fecha de entrega suele aparecer antes de conocer el espacio. Para responderla con fundamento hay que distinguir la fecha deseada por tu empresa de la fecha que el proyecto puede comprometer. La primera ayuda a organizar necesidades; la segunda requiere revisar antecedentes, obras, abastecimiento y condiciones de ejecución. Confundirlas puede llevar a programar una mudanza sin haber resuelto actividades que condicionan el uso de la oficina.
+La ley fija plazos para los trámites y deja el resto al proyecto. La DOM tiene 25 días hábiles para pronunciarse sobre un permiso de construcción, 15 con informe de revisor independiente y 15 en obras menores, según el [artículo 118 de la LGUC][lguc]. Diagnóstico, diseño, compras y obra dependen del alcance y del inmueble.
 
-Empieza por definir desde qué hito se contará el programa. No es equivalente iniciar una conversación comercial, recibir planos completos o disponer de un inmueble autorizado para intervenir. Pide que el calendario indique esas condiciones de partida y los responsables de cumplirlas. Si falta información, registra la incertidumbre de forma visible y acuerda cuándo se revisará el programa.
+Esos plazos de la DOM empiezan a contar con la solicitud y sus antecedentes. En los primeros 5 días hábiles la DOM revisa si el expediente es admisible, y la solicitud se entiende acogida a trámite si no emite una resolución de inadmisibilidad en ese período. Pide que tu calendario indique desde qué hito se cuenta cada etapa y quién debe entregar cada antecedente.
 
-La [OGUC diferencia procedimientos y antecedentes según el tipo de obra][oguc]. Esa clasificación afecta las dependencias del calendario. No corresponde sumar un plazo genérico de construcción y asumir que incluye cualquier trámite. Un profesional debe identificar la ruta administrativa antes de transformar una expectativa de ocupación en una fecha contractual.
+La fecha que desea tu empresa para mudarse y la fecha que el proyecto puede sostener se conversan por separado. Un profesional debe identificar la ruta administrativa antes de convertir una expectativa de ocupación en una fecha acordada, y toda fecha debe indicar las condiciones que la sustentan.
 
-## Diagnóstico y decisiones de diseño
+## Diagnóstico y diseño: el punto de partida del calendario
 
-El diagnóstico reúne información del inmueble y del funcionamiento del equipo. Puede requerir medir, revisar instalaciones y obtener antecedentes del propietario. Conviene separar lo que se comprobó en terreno de lo que todavía depende de documentos o de una inspección especializada. Cuando esos pendientes afectan decisiones relevantes, deben resolverse antes de comprar elementos que podrían resultar incompatibles.
+El diagnóstico y el diseño dependen de la información disponible, y ninguna ley les fija un plazo. Su duración varía con el acceso al recinto, los planos del propietario y las decisiones de tu equipo. Registra qué se midió en terreno y qué queda por comprobar antes de comprar materiales, mobiliario o equipos.
 
-El [reglamento sanitario exige ventilación adecuada en los lugares de trabajo][ds594], y también dispone que [las instalaciones se mantengan en condiciones seguras][ds594]. Por eso, comprobar capacidad y estado no es una formalidad que pueda postergarse siempre. Un cambio de distribución puede afectar la solución de aire o electricidad y obligar a revisar el diseño antes de ejecutar.
+Algunas verificaciones pueden mover el programa. El [reglamento sanitario][ds594] (DS 594, artículo 34) exige que cada trabajador disponga de 10 metros cúbicos de volumen en el local o, si se renueva el aire por medios mecánicos, de aire fresco a razón de 20 metros cúbicos por hora y por persona, o 6 cambios por hora como mínimo. Si el programa aumenta la cantidad de personas, el especialista debe recalcular el sistema antes de ejecutar.
 
-En [diseño y arquitectura interior](/diseno-y-arquitectura-interior/) se ordenan layout, materiales y especialidades. Para cuidar el programa, define quién aprueba cada decisión y qué información necesita. Una aprobación parcial puede ser útil si sus límites están claros. Comprar mobiliario antes de confirmar medidas, por ejemplo, puede trasladar una incertidumbre de diseño al montaje final.
+En [diseño y arquitectura interior](/diseno-y-arquitectura-interior/) se ordenan layout, materiales y especialidades. Define quién aprueba cada decisión y con qué información. Comprar mobiliario antes de confirmar medidas puede trasladar una duda de diseño al montaje final.
 
-## Trámites y condiciones de inicio
+## Trámites: exención, permiso o declaración jurada
 
-La tramitación debe responder a la intervención efectiva. El [DS sobre técnicas habilitantes alternativas incorporó declaraciones juradas para casos determinados, con vigencia general desde el 25 de abril de 2026][ds10]. Ese cambio no significa que cualquier habilitación pueda comenzar sin antecedentes. La aplicación requiere comprobar el supuesto normativo, reunir documentos y cumplir el procedimiento correspondiente.
+Muchas obras interiores de una oficina existente quedan exentas de permiso. La [OGUC][oguc] exime las obras no estructurales, como instalaciones y tabiques no soportantes, si no amplían la superficie, no modifican la carga de ocupación y no cambian el destino ni la actividad (artículo 5.1.2, número 1). Al terminar se presenta un expediente a la DOM.
 
-La [orientación del MINVU sobre declaraciones juradas][dj] aclara que este mecanismo no exime del cumplimiento de las normas aplicables. Además, el [régimen contempla una declaración de término para las obras que siguen esa vía][ds10]. El programa debe incluir el cierre documental desde el inicio; concentrarse únicamente en la autorización para comenzar deja incompleta la planificación de la entrega.
+Ese expediente reúne planos del proyecto, especificaciones técnicas, planos de las instalaciones con sus certificados de recepción cuando corresponda, el informe del arquitecto y el comprobante de patente profesional al día. Si falta algún documento o no hay correspondencia entre ellos, la DOM rechaza el ingreso. Por eso conviene ir juntando los antecedentes durante la obra y no al final.
 
-Revisa también reglas del edificio: accesos de proveedores, protección de espacios comunes, disponibilidad de montacargas y condiciones para intervenir redes compartidas. Son antecedentes particulares que deben confirmarse con la administración. No los presentes como exigencias universales ni les asignes una duración supuesta. Registra lo que efectivamente corresponda al inmueble y quién gestionará cada coordinación.
+Cuando la intervención supera esas condiciones corresponde un permiso. El [DS 10][ds10], publicado el 23 de febrero de 2026 y vigente desde el 25 de abril de 2026, agregó la declaración jurada de inicio de obras para los casos que enumera el artículo 1.6.3 de la OGUC. En esa vía la DOM emite el giro de derechos dentro del tercer día hábil siguiente a la presentación, y las obras deben ejecutarse dentro de 3 años desde el archivo de la declaración.
+
+Revisa también las reglas del edificio: accesos de proveedores, protección de espacios comunes, montacargas e intervención de redes compartidas. Son antecedentes de cada inmueble que debe confirmar su administración, y cada coordinación necesita un responsable.
 
 
 <aside class="blog-cta" aria-label="Cotiza tu proyecto"><p><strong>Conversemos sobre tu oficina</strong><br/>Cuéntanos el estado del espacio y qué necesita tu equipo.</p><a class="button" href="/cotizacion/">Cotiza tu proyecto <span aria-hidden="true">↗</span></a></aside>
 
 ## Abastecimiento y secuencia de obra
 
-Después de definir especificaciones, confirma disponibilidad y condiciones de entrega con los proveedores. Una respuesta comercial debe identificar el producto, su configuración y el punto desde el que se cuenta el compromiso. Si hay alternativas, evalúa su compatibilidad antes de aprobarlas. Sustituir un equipo puede afectar conexiones, medidas y requisitos de montaje que otras partidas ya habían considerado.
+En obra importa el orden de las actividades: las pruebas requieren equipos instalados y los cierres requieren pruebas realizadas. Para la electricidad, el [pliego RIC 19][ric19] exige comunicar a la SEC la puesta en servicio de toda instalación nueva, ampliada o modificada con 15 días hábiles de anticipación, mediante la declaración de un instalador eléctrico autorizado en el sistema e-declarador.
 
-La secuencia debe mostrar dependencias: trabajos que necesitan terminar antes de cerrar superficies, pruebas que requieren equipos instalados y actividades que solo pueden ejecutarse con acceso a zonas específicas. El [RIC de puesta en servicio exige verificaciones de las instalaciones eléctricas][ric19]. Esas comprobaciones deben tener espacio en el programa y responsables competentes; energizar un circuito no equivale a documentar todas las verificaciones.
+Si la SEC devuelve la declaración con observaciones, el instalador debe continuar el trámite con la misma declaración y corregir lo notificado, sin presentar una nueva. Ese paso también ocupa tiempo del programa. Antes de aprobar un equipo sustituto, confirma su compatibilidad con medidas, conexiones y montaje, porque cambiarlo puede afectar partidas que ya estaban resueltas.
 
-La siguiente tabla es una pauta de planificación. No fija duraciones porque cada proyecto requiere confirmar su alcance, recursos y restricciones antes de establecerlas.
+La siguiente tabla ordena las etapas con su condición de avance y la referencia de plazo que existe en la normativa. Donde la columna indica «según el proyecto», no hay un plazo legal y la duración se confirma con el alcance.
 
-<div class="blog-tabla" tabindex="0" role="region" aria-label="Etapas y dependencias del calendario">
+<div class="blog-tabla" tabindex="0" role="region" aria-label="Etapas, dependencias y referencias de plazo">
 
-| Etapa | Condición para avanzar | Evidencia de cierre |
+| Etapa | Condición para avanzar | Referencia de plazo |
 | --- | --- | --- |
-| Diagnóstico | Acceso y antecedentes disponibles | Levantamiento revisado |
-| Diseño | Requerimientos acordados | Planos y especificaciones coordinados |
-| Tramitación | Clasificación profesional de la obra | Antecedentes administrativos aplicables |
-| Ejecución | Recursos y frentes habilitados | Revisiones y registros de avance |
-| Entrega | Pruebas y documentación completa | Acta y pendientes identificados |
+| Diagnóstico | Acceso y antecedentes disponibles | Según el proyecto |
+| Diseño | Requerimientos acordados | Según el proyecto |
+| Permiso en la DOM | Expediente completo y admisible | 25 días hábiles, 15 con revisor independiente, 15 en obras menores (LGUC, art. 118) |
+| Ejecución | Recursos y frentes habilitados | Según el proyecto |
+| Declaración eléctrica | Instalación terminada por instalador autorizado | Declaración con 15 días hábiles de anticipación (RIC 19) |
 
 </div>
 
-## Qué suele obligar a revisar el programa
+## Qué obliga a revisar el calendario
 
-Un calendario debe actualizarse cuando cambia una condición que lo sustentaba. Puede aparecer una instalación oculta incompatible, modificarse la cantidad de puestos o faltar una aprobación necesaria. En lugar de mantener una fecha sin explicar sus supuestos, solicita una revisión que muestre la actividad afectada y su relación con las siguientes. Esa información permite decidir si conviene cambiar la solución o reorganizar tareas.
+El calendario cambia cuando varía alguno de sus supuestos: una instalación oculta incompatible, más puestos de los previstos o una observación de la DOM. Ante una observación, el solicitante tiene 60 días para aclararla antes de que la solicitud se rechace, según el [artículo 116 de la ley][lguc]. Reserva ese margen y responde con los antecedentes completos.
 
-El [capítulo de ejecución de la OGUC exige correspondencia con los antecedentes aprobados][oguc]. Una modificación puede necesitar coordinación documental, además del trabajo material. Por su parte, el [reglamento sanitario exige mantener libres los recorridos de circulación][ds594]. Si la oficina seguirá operando durante las obras, la separación de áreas debe contemplar esas condiciones y revisarse con los responsables de prevención.
+Las modificaciones también cuentan. Si la obra amplía la superficie, modifica la carga de ocupación (en oficinas, 10 m² de superficie útil por persona según el artículo 4.2.4 de la OGUC) o cambia el destino, deja de ser una obra exenta de permiso. Si durante una obra con declaración jurada el proyecto deja de ser de los que ese régimen habilita, no puede continuar hasta obtener el permiso (DS 10, artículo 1.6.9).
 
-En una [habilitación de oficinas](/habilitacion-de-oficinas/), la coordinación sirve para hacer visibles estas dependencias. Pide un programa con hitos verificables y un registro de decisiones. No basta con una lista de fechas: necesitas entender qué libera cada actividad y quién debe actuar para que el siguiente trabajo pueda comenzar con información suficiente.
+Si la oficina seguirá operando durante las obras, el reglamento sanitario exige mantener pisos y pasillos de tránsito libres de obstáculos, también en situaciones de emergencia (DS 594, artículo 7). En una [habilitación de oficinas](/habilitacion-de-oficinas/), pide un programa con hitos verificables y un registro de decisiones que muestre qué libera cada actividad.
 
 ## Entrega, recepción y ocupación
 
-Reserva una etapa para pruebas, documentación y corrección de pendientes. La [OGUC regula la recepción de obras y las condiciones de ocupación según el procedimiento aplicable][oguc]. La oficina puede verse terminada y mantener documentación o verificaciones pendientes. La fecha de mudanza debe considerar ese cierre y la puesta en funcionamiento de los servicios que tu equipo necesita.
+La oficina puede ocuparse cuando termina el trámite de cierre de la vía usada. Con permiso, la DOM otorga la recepción definitiva dentro de los plazos del artículo 118. Con declaración jurada, el archivo de la declaración de término se considera recepción definitiva de la obra y habilita a habitar el recinto para el uso declarado (DS 10, artículo 1.6.14).
 
-Define qué pruebas se realizarán con la oficina equipada y quién recibirá manuales y antecedentes. Comprueba la operación de iluminación, puertas, conexiones y climatización con las especialidades pertinentes. Para una estimación específica, [cotiza tu proyecto](/cotizacion/) indicando el estado del inmueble, las obras previstas y la fecha deseada. El siguiente paso será contrastar esa necesidad con las condiciones reales del encargo.
+Reserva una etapa para pruebas, documentación y corrección de pendientes antes de la mudanza. Comprueba iluminación, puertas, conexiones y climatización con las especialidades pertinentes, y revisa los extintores: el DS 594 exige un potencial mínimo de 4A por cada 150 m², con un traslado máximo de 9 m hasta el equipo, y su base a no más de 1,30 m de altura (artículos 46 y 47).
+
+Define quién recibe manuales y antecedentes, y qué pruebas se hacen con la oficina equipada. Para entender qué incluye cada etapa, lee [qué incluye una habilitación de oficinas](/blog/que-es-habilitacion-de-oficinas/), y para decidir cómo contratar, [llave en mano o por partes](/blog/llave-en-mano-o-por-partes/). Si necesitas una estimación específica, [cotiza tu proyecto](/cotizacion/) con el estado del inmueble, las obras previstas y la fecha deseada.
 
 [oguc]: https://www.minvu.gob.cl/elementos-tecnicos/decretos/d-s-n47-1992-ordenanza-general-de-urbanismo-y-construccione/
+[lguc]: https://www.bcn.cl/leychile/navegar?idNorma=13560
 [ds10]: https://www.minvu.gob.cl/wp-content/uploads/2026/04/Decreto-10-Declaracion-Juradas-230226.pdf
-[dj]: https://www.minvu.gob.cl/elementos-tecnicos/circulares-division-de-desarrollo-urbano-ddu/declaraciones-juradas-ley-n21-718-sobre-agilizacion-de-permisos-de-construccion/
 [ric19]: https://www.sec.cl/sitio-web/wp-content/uploads/2021/06/RIC-N19-Puesta-en-Servicio-080621.pdf
 [ds594]: https://www.bcn.cl/leychile/navegar?idNorma=167766
