@@ -86,17 +86,17 @@ Si la DOM verifica que el proyecto no cumple las normas urbanísticas, debe entr
 
 Vencidos los plazos sin pronunciamiento, el solicitante puede hacer valer el silencio administrativo negativo mediante una presentación ante la DOM. Esa vía deja la solicitud como rechazada, y para ejecutar la obra sigue haciendo falta el permiso. Conserva registros de ingresos, observaciones y respuestas para mantener trazabilidad.
 
-## Declaración jurada: una vía para casos acotados
+## Declaración jurada: la vía exigida en casos acotados
 
-El DS 10, publicado el 23 de febrero de 2026 y vigente desde el 25 de abril, permite iniciar ciertas obras con una declaración jurada archivada en la DOM, sin permiso previo. Solo aplica a los casos que enumera el artículo 1.6.3 de la OGUC y no libera del cumplimiento de las demás normas, según su [artículo 1.6.1][ds10].
+El DS 10, publicado el 23 de febrero de 2026 y vigente desde el 25 de abril, habilita ciertas obras mediante una declaración jurada archivada en la DOM, sin permiso previo. En los casos que enumera el artículo 1.6.3 de la OGUC esa es la vía exigida, y no libera del cumplimiento de las demás normas, según su [artículo 1.6.1][ds10].
 
-La declaración la suscriben el propietario, el arquitecto y los demás profesionales que intervengan. Entre los casos del artículo 5.1.4 de la OGUC figuran ampliaciones calificadas como obras menores en edificaciones de equipamiento, salvo salud y educación, con una carga de ocupación de hasta 100 personas en la ampliación e informe favorable de revisor independiente.
+La declaración la suscriben el propietario, el arquitecto y los demás profesionales que intervengan, y certifican que se trata de obras cuya ejecución solo puede habilitarse mediante declaración jurada (artículo 1.6.4). En esos casos reemplaza al permiso. Entre los casos del artículo 5.1.4 de la OGUC figuran ampliaciones calificadas como obras menores en edificaciones de equipamiento, salvo salud y educación, con una carga de ocupación de hasta 100 personas en la ampliación e informe favorable de revisor independiente.
 
 Una vez archivada, las obras deben ejecutarse dentro de 3 años y el cierre es una declaración de término: una vez archivada, la obra puede habitarse para el uso declarado y el archivo se considera recepción definitiva para efectos de las responsabilidades del artículo 18 de la LGUC (artículos 1.6.7 y 1.6.14). Una propuesta que promete evitar todo trámite merece una revisión de sus fundamentos: pide al profesional que explique por escrito qué vía aplica y por qué.
 
 ## Especialidades, accesibilidad y seguridad
 
-La tramitación municipal convive con las exigencias de las especialidades. En electricidad, el [RIC 18][ric18] exige memoria explicativa en los proyectos de potencia declarada superior a 10 kW, y el [RIC 19][ric19] pide comunicar a la SEC la puesta en servicio con 15 días hábiles de anticipación. El alcance debe indicar quién diseña, quién ejecuta y quién declara.
+La tramitación municipal convive con las exigencias de las especialidades. En electricidad, el [RIC 18][ric18] hace obligatoria la memoria explicativa, entre otros casos, en proyectos de más de 10 kW, de edificios y de locales de reunión de personas. El [RIC 19][ric19] pide comunicar a la SEC la puesta en servicio con 15 días hábiles de anticipación.
 
 La accesibilidad también se revisa desde el inicio. La OGUC (artículo 4.1.7) exige ruta accesible en todo edificio de uso público y en todo el que preste un servicio a la comunidad: ancho mínimo de 1,10 m, altura de 2,10 m y pasillos de 1,50 m cuando conducen a recintos con atención de público.
 
@@ -112,7 +112,7 @@ La siguiente pauta ordena los documentos; sirve como lista de partida y cada exp
 | Certificado de informaciones previas | Conocer las condiciones del predio | Vigencia de las normas aplicables |
 | Programa y plano de intervención | Describir el proyecto | Superficie, carga de ocupación y destino |
 | Clasificación normativa | Definir la ruta administrativa | Fundamento y responsables |
-| Proyectos de especialidades | Coordinar instalaciones | Memoria sobre 10 kW (RIC 18) y declaración con 15 días hábiles (RIC 19) |
+| Proyectos de especialidades | Coordinar instalaciones | Memoria explicativa según el RIC 18 (sobre 10 kW, edificios, locales de reunión) y declaración con 15 días hábiles (RIC 19) |
 | Registro de cierre | Acreditar el término aplicable | Recepción, declaración de término o expediente archivado |
 
 </div>

@@ -49,7 +49,7 @@
 
 ## Qué significa el factor de 10 m² por persona
 
-El factor de 10 m² por persona es la carga de ocupación que la OGUC asigna a la superficie útil de oficinas (artículo 4.2.4). Sirve para calcular pasillos y salidas de evacuación. Otros destinos tienen su propio factor: 0,8 m² por persona en salones de reuniones y 40 m² en bodegas y archivos.
+El factor de 10 m² por persona es la carga de ocupación que la OGUC asigna a la superficie útil de oficinas (artículo 4.2.4). Sirve para calcular pasillos y salidas de evacuación. Otros destinos tienen su propio factor, como 40 m² en bodegas y archivos; si el arquitecto clasifica una sala como salón de reuniones, se usa 0,8 m².
 
 Cuando una edificación tiene dos o más destinos, la [tabla de carga de ocupación de la OGUC][oguc] se aplica a cada sector según su destino, y en un sector con usos alternados rige la carga más exigente. Por eso un plano debe indicar qué superficie corresponde a puestos, a reuniones y a guardado.
 
@@ -78,16 +78,16 @@ Las circulaciones también tienen medidas. La OGUC (artículo 4.2.18) fija para 
 
 ## Suma reuniones, apoyos y circulación
 
-Después de los puestos, suma salas, guardado, impresión, recepción y áreas técnicas según el programa. Cada recinto tiene su propio factor de carga en la OGUC: 0,8 m² por persona en salones de reuniones y 40 m² en bodegas y archivos. Revisa qué actividades pueden compartir recinto y cuáles necesitan separación.
+Después de los puestos, suma salas, guardado, impresión, recepción y áreas técnicas según el programa. La OGUC aplica el factor por destino de cada sector, como 40 m² por persona en bodegas y archivos. Si el arquitecto clasifica una sala como salón de reuniones, usa 0,8 m² por persona. Revisa qué actividades pueden compartir recinto y cuáles necesitan separación.
 
-La siguiente matriz sirve para construir el programa con las referencias normativas que existen para cada componente. Las superficies resultantes salen del proyecto, del mobiliario elegido y de las comprobaciones normativas pertinentes.
+La siguiente matriz sirve para construir el programa con las referencias normativas que existen para cada componente. Una sala de reuniones dentro de la oficina puede quedar en el factor de oficinas, según cómo la clasifique el arquitecto. Las superficies resultantes salen del proyecto, del mobiliario elegido y de las comprobaciones normativas pertinentes.
 
 <div class="blog-tabla" tabindex="0" role="region" aria-label="Componentes del programa de superficie">
 
 | Componente | Dato que necesitas | Referencia |
 | --- | --- | --- |
 | Puestos | Asistencia y tareas simultáneas | OGUC 4.2.4: 10 m² por persona en oficinas |
-| Reuniones | Tipo de encuentro y participantes | OGUC 4.2.4: 0,8 m² por persona en salones |
+| Reuniones | Tipo de encuentro y participantes | OGUC 4.2.4: 0,8 m² por persona si el arquitecto la clasifica como salón de reuniones |
 | Apoyos | Guardado, impresión y servicios | OGUC 4.2.4: 40 m² por persona en bodegas y archivos |
 | Circulación | Recorridos habituales y de salida | OGUC 4.2.18: pasillos de 1,10 m como mínimo |
 | Servicios higiénicos | Personas por turno | DS 594, artículo 23: 1 excusado hasta 10 personas |

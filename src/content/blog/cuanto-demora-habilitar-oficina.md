@@ -9,7 +9,7 @@
   "tema": "Planificación",
   "orden": 4,
   "imagen": "/blog/cuanto-demora-habilitar-oficina-2026-11-28.webp",
-  "imagen_alt": "Habilitar una oficina: sala de reuniones con paredes de vidrio y mesa sin equipar, en un proyecto real de PZ Design",
+  "imagen_alt": "Cuánto demora habilitar una oficina: sala de reuniones con paredes de vidrio y mesa sin equipar, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
@@ -73,7 +73,7 @@ Muchas obras interiores de una oficina existente quedan exentas de permiso. La [
 
 Ese expediente reúne planos del proyecto, especificaciones técnicas, planos de las instalaciones con sus certificados de recepción cuando corresponda, el informe del arquitecto y el comprobante de patente profesional al día. Si falta algún documento o no hay correspondencia entre ellos, la DOM rechaza el ingreso. Por eso conviene ir juntando los antecedentes durante la obra y no al final.
 
-Cuando la intervención supera esas condiciones corresponde un permiso. El [DS 10][ds10], publicado el 23 de febrero de 2026 y vigente desde el 25 de abril de 2026, agregó la declaración jurada de inicio de obras para los casos que enumera el artículo 1.6.3 de la OGUC. En esa vía la DOM emite el giro de derechos dentro del tercer día hábil siguiente a la presentación, y las obras deben ejecutarse dentro de 3 años desde el archivo de la declaración.
+Cuando la intervención supera esas condiciones corresponde un permiso. El [DS 10][ds10], publicado el 23 de febrero de 2026 y vigente desde el 25 de abril de 2026, agregó la declaración jurada de inicio de obras para los casos que enumera el artículo 1.6.3 de la OGUC; en esos casos reemplaza al permiso y es la vía exigida (artículo 1.6.4). En esa vía la DOM emite el giro de derechos dentro del tercer día hábil siguiente a la presentación, y las obras deben ejecutarse dentro de 3 años desde el archivo de la declaración.
 
 Revisa también las reglas del edificio: accesos de proveedores, protección de espacios comunes, montacargas e intervención de redes compartidas. Son antecedentes de cada inmueble que debe confirmar su administración, y cada coordinación necesita un responsable.
 
@@ -112,7 +112,7 @@ Si la oficina seguirá operando durante las obras, el reglamento sanitario exige
 
 La oficina puede ocuparse cuando termina el trámite de cierre de la vía usada. Con permiso, la DOM otorga la recepción definitiva dentro de los plazos del artículo 118. Con declaración jurada, una vez archivada la declaración de término, la obra puede habitarse para el uso declarado (DS 10, artículo 1.6.14).
 
-Reserva una etapa para pruebas, documentación y corrección de pendientes antes de la mudanza. Comprueba iluminación, puertas, conexiones y climatización con las especialidades pertinentes, y revisa los extintores: el DS 594 exige un potencial mínimo de 4A por cada 150 m², con un traslado máximo de 9 m hasta el equipo, y su base a no más de 1,30 m de altura (artículos 46 y 47).
+Reserva una etapa para pruebas, documentación y corrección de pendientes antes de la mudanza. Comprueba iluminación, puertas, conexiones y climatización con las especialidades pertinentes, y revisa los extintores: con equipos de 4A el DS 594 pide uno por cada 150 m² y a no más de 9 m de recorrido, y los de mayor potencial cubren más superficie (6A, 225 m² y 11 m; 10A, 375 m² y 13 m). La base queda a no más de 1,30 m de altura (artículos 46 y 47).
 
 Define quién recibe manuales y antecedentes, y qué pruebas se hacen con la oficina equipada. Para entender qué incluye cada etapa, lee [qué incluye una habilitación de oficinas](/blog/que-es-habilitacion-de-oficinas/), y para decidir cómo contratar, [llave en mano o por partes](/blog/llave-en-mano-o-por-partes/). Si necesitas una estimación específica, [cotiza tu proyecto](/cotizacion/) con el estado del inmueble, las obras previstas y la fecha deseada.
 
