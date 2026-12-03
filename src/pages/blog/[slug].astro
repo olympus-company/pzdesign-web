@@ -6,13 +6,14 @@ import Imagen from '../../components/Imagen.astro';
 import Firma from '../../components/blog/Firma.astro';
 import CTA from '../../components/blog/CTA.astro';
 import autora from '../../data/autora.json';
-import { absoluto, negocio } from '../../lib/negocio';
+import { absoluto } from '../../lib/negocio';
+import { idOrganizacion } from '../../lib/jsonld';
 import { articulosBlog, fechaBlog, minutosBlog } from '../../lib/blog';
 export async function getStaticPaths(){return (await articulosBlog()).map(articulo=>({params:{slug:articulo.id},props:{articulo}}));}
 const {articulo}=Astro.props;
 const d=articulo.data;
 const {Content,headings}=await render(articulo);
-const schema=[{'@type':'BlogPosting','@id':absoluto(`/blog/${articulo.id}/#articulo`),headline:d.titulo,description:d.descripcion,datePublished:d.publicado.toISOString(),dateModified:d.actualizado.toISOString(),image:absoluto(d.imagen),inLanguage:'es-CL',mainEntityOfPage:absoluto(`/blog/${articulo.id}/`),author:{'@type':'Person','@id':absoluto(`${autora.ruta}#persona`),name:autora.nombre,url:absoluto(autora.ruta),jobTitle:autora.cargo},publisher:{'@type':'Organization','@id':absoluto('/#organizacion'),name:negocio.nombre}}, {'@type':'FAQPage',mainEntity:d.faq.map(f=>({'@type':'Question',name:f.pregunta,acceptedAnswer:{'@type':'Answer',text:f.respuesta}}))}];
+const schema=[{'@type':'BlogPosting','@id':absoluto(`/blog/${articulo.id}/#articulo`),headline:d.titulo,description:d.descripcion,datePublished:d.publicado.toISOString(),dateModified:d.actualizado.toISOString(),image:absoluto(d.imagen),inLanguage:'es-CL',mainEntityOfPage:absoluto(`/blog/${articulo.id}/`),author:{'@type':'Person','@id':absoluto(`${autora.ruta}#persona`),name:autora.nombre,url:absoluto(autora.ruta),jobTitle:autora.cargo},publisher:{'@id':idOrganizacion}}, {'@type':'FAQPage',mainEntity:d.faq.map(f=>({'@type':'Question',name:f.pregunta,acceptedAnswer:{'@type':'Answer',text:f.respuesta}}))}];
 ---
 <Blog title={d.titulo} description={d.descripcion} schema={schema} borrador={d.borrador} imagen={d.imagen} tituloArticulo={d.titulo}>
 <div class="blog-progreso" aria-hidden="true"><span data-progreso></span></div>

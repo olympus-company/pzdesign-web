@@ -13,6 +13,22 @@
   "telefono": "+56 9 9345 6136",
   "correo": "pzaid@pzdesign.cl",
   "web": "https://pzdesign.cl",
+  "geo": {
+    "latitud": -33.4202255,
+    "longitud": -70.6086659
+  },
+  "mapa": "https://www.google.com/maps/search/?api=1&query=General+Holley+2294+Providencia",
+  "areaServed": {
+    "ciudad": "Santiago",
+    "region": "Región Metropolitana de Santiago",
+    "pais": "CL"
+  },
+  "conocimientos": [
+    "Habilitación de oficinas",
+    "Mobiliario de oficina",
+    "Diseño y arquitectura interior",
+    "Locales comerciales"
+  ],
   "horarios": null,
   "redes": [],
   "clientes": [

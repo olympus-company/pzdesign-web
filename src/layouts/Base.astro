@@ -7,6 +7,7 @@ import '../styles/ronda5.css';
 import MarcoInterior from '../components/MarcoInterior.astro';
 import Analitica from '../components/Analitica.astro';
 import {negocio, telefonoE164, absoluto} from '../lib/negocio';
+import {organizacion, persona} from '../lib/jsonld';
 import {lanzado} from '../lib/lanzamiento';
 import og from '../data/og.json';
 const {title, description, ruta = Astro.url.pathname, migas = [], schema = [], redireccion} = Astro.props;
@@ -16,7 +17,8 @@ const crumbs = [{nombre:'Inicio',ruta:'/'}, ...migas];
 const graph = {
   '@context':'https://schema.org',
   '@graph':[
-    {'@type':['Organization','LocalBusiness'],'@id':absoluto('/#organizacion'),name:negocio.nombre,legalName:negocio.razonSocial,url:negocio.web,telephone:telefonoE164,email:negocio.correo,foundingDate:String(negocio.fundacion),address:{'@type':'PostalAddress',streetAddress:negocio.direccion.calle,addressLocality:negocio.direccion.comuna,addressRegion:negocio.direccion.region,addressCountry:negocio.direccion.pais},...(negocio.redes.length ? {sameAs:negocio.redes} : {})},
+    organizacion,
+    persona,
     {'@type':'WebSite','@id':absoluto('/#website'),url:absoluto('/'),name:negocio.nombre,inLanguage:'es-CL',publisher:{'@id':absoluto('/#organizacion')}},
     {'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.nombre,item:absoluto(c.ruta)}))},
     ...schema
