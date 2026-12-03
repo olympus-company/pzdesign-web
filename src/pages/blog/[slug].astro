@@ -13,7 +13,8 @@ export async function getStaticPaths(){return (await articulosBlog()).map(articu
 const {articulo}=Astro.props;
 const d=articulo.data;
 const {Content,headings}=await render(articulo);
-const schema=[{'@type':'BlogPosting','@id':absoluto(`/blog/${articulo.id}/#articulo`),headline:d.titulo,description:d.descripcion,datePublished:d.publicado.toISOString(),dateModified:d.actualizado.toISOString(),image:absoluto(d.imagen),inLanguage:'es-CL',mainEntityOfPage:absoluto(`/blog/${articulo.id}/`),author:{'@type':'Person','@id':absoluto(`${autora.ruta}#persona`),name:autora.nombre,url:absoluto(autora.ruta),jobTitle:autora.cargo},publisher:{'@id':idOrganizacion}}, {'@type':'FAQPage',mainEntity:d.faq.map(f=>({'@type':'Question',name:f.pregunta,acceptedAnswer:{'@type':'Answer',text:f.respuesta}}))}];
+const fechaCL=(f:Date)=>`${f.toISOString().slice(0,10)}T00:00:00-03:00`;
+const schema=[{'@type':'BlogPosting','@id':absoluto(`/blog/${articulo.id}/#articulo`),headline:d.titulo,description:d.descripcion,datePublished:fechaCL(d.publicado),dateModified:fechaCL(d.actualizado),image:absoluto(d.imagen),inLanguage:'es-CL',mainEntityOfPage:absoluto(`/blog/${articulo.id}/`),author:{'@type':'Person','@id':absoluto(`${autora.ruta}#persona`),name:autora.nombre,url:absoluto(autora.ruta),jobTitle:autora.cargo},publisher:{'@id':idOrganizacion}}, {'@type':'FAQPage','@id':absoluto(`/blog/${articulo.id}/#faq`),mainEntity:d.faq.map(f=>({'@type':'Question',name:f.pregunta,acceptedAnswer:{'@type':'Answer',text:f.respuesta}}))}];
 ---
 <Blog title={d.titulo} description={d.descripcion} schema={schema} borrador={d.borrador} imagen={d.imagen} tituloArticulo={d.titulo}>
 <div class="blog-progreso" aria-hidden="true"><span data-progreso></span></div>

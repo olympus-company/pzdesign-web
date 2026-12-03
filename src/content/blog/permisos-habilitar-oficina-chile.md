@@ -1,24 +1,28 @@
 ---
 {
-  "titulo": "Permisos para habilitar una oficina en Chile",
-  "descripcion": "Revisa cómo abordar los permisos de una oficina en Chile: antecedentes DOM, OGUC, declaraciones juradas, especialidades y recepción según la intervención.",
-  "respuesta": "Los trámites para habilitar una oficina dependen de la intervención y de los antecedentes aprobados del inmueble. Debes revisar el destino, los planos y las obras con un profesional competente. La normativa contempla permisos, excepciones y declaraciones juradas para determinados casos; la ruta aplicable requiere una evaluación específica.",
-  "publicado": "2026-11-28",
-  "actualizado": "2026-11-28",
+  "titulo": "Permisos para habilitar una oficina en Santiago",
+  "descripcion": "Permisos para habilitar una oficina en Santiago: obras sin permiso según la OGUC y plazos de la DOM de 15 y 25 días hábiles. Cotiza tu proyecto.",
+  "respuesta": "Habilitar una oficina existente no siempre requiere permiso de edificación. La OGUC exime las obras interiores no estructurales que no amplían la superficie ni modifican la carga de ocupación o el destino, y pide entregar un expediente a la DOM al terminar. Si la obra supera esas condiciones, la DOM tiene 25 días hábiles para pronunciarse.",
+  "publicado": "2026-12-03",
+  "actualizado": "2026-12-03",
   "autora": "paola-zaid",
   "tema": "Normativa",
   "orden": 5,
   "imagen": "/blog/permisos-habilitar-oficina-chile-2026-11-28.webp",
-  "imagen_alt": "Pasillo central de una oficina con puestos de trabajo y muro de ladrillo, en un proyecto real de PZ Design",
+  "imagen_alt": "Permisos para habilitar una oficina: pasillo central con puestos de trabajo y muro de ladrillo, en un proyecto real de PZ Design",
   "imagen_credito": "Foto: Archivo de proyectos / PZ Design",
   "faq": [
     {
-      "pregunta": "¿Toda modificación interior necesita el mismo permiso?",
-      "respuesta": "No. La intervención debe clasificarse según la normativa vigente, los elementos afectados y los antecedentes del inmueble."
+      "pregunta": "¿Toda modificación interior necesita permiso?",
+      "respuesta": "No siempre. La OGUC exime las obras interiores no estructurales, como tabiques no soportantes e instalaciones, si no amplían la superficie ni cambian la carga de ocupación o el destino (artículo 5.1.2). Al terminar se entrega a la DOM un expediente con planos, especificaciones, informe del arquitecto y patente profesional al día."
     },
     {
       "pregunta": "¿Una declaración jurada elimina las normas técnicas?",
-      "respuesta": "No. Es una vía habilitante para casos determinados y mantiene las responsabilidades y el cumplimiento de las normas aplicables."
+      "respuesta": "No. El DS 10 aclara que habilitar una obra con declaración jurada no exime al propietario, al arquitecto ni a los demás profesionales de cumplir las demás disposiciones legales, reglamentarias y técnicas aplicables (artículo 1.6.1). Además, solo procede en los casos que enumera la OGUC y se cierra con una declaración de término."
+    },
+    {
+      "pregunta": "¿Cuánto tiene la DOM para responder una solicitud de permiso?",
+      "respuesta": "La DOM tiene 25 días hábiles para pronunciarse sobre un permiso de construcción, 15 si se acompaña informe favorable de un revisor independiente y 15 en obras menores (LGUC, artículo 118). Vencido el plazo sin respuesta, el solicitante puede hacer valer el silencio administrativo negativo y tener la solicitud por rechazada."
     }
   ],
   "fuentes": [
@@ -27,94 +31,111 @@
       "url": "https://www.minvu.gob.cl/elementos-tecnicos/decretos/d-s-n47-1992-ordenanza-general-de-urbanismo-y-construccione/"
     },
     {
-      "nombre": "MINVU · Ley General de Urbanismo y Construcciones",
-      "url": "https://www.minvu.gob.cl/elementos-tecnicos/leyes-ciudad/"
+      "nombre": "Biblioteca del Congreso Nacional · Ley General de Urbanismo y Construcciones (DFL 458)",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=13560"
     },
     {
       "nombre": "MINVU · DS 10 y régimen de declaraciones juradas",
       "url": "https://www.minvu.gob.cl/wp-content/uploads/2026/04/Decreto-10-Declaracion-Juradas-230226.pdf"
     },
     {
-      "nombre": "MINVU · Declaraciones juradas y Ley 21.718",
-      "url": "https://www.minvu.gob.cl/elementos-tecnicos/circulares-division-de-desarrollo-urbano-ddu/declaraciones-juradas-ley-n21-718-sobre-agilizacion-de-permisos-de-construccion/"
+      "nombre": "SEC · RIC 18, presentación de proyectos eléctricos",
+      "url": "https://www.sec.cl/sitio-web/wp-content/uploads/2021/01/RIC-N18-Presentacion-de-Proyectos.pdf"
     },
     {
-      "nombre": "SEC · Pliegos técnicos normativos RIC",
-      "url": "https://www.sec.cl/normas-tecnicas-electricas/"
+      "nombre": "SEC · RIC 19, puesta en servicio de instalaciones eléctricas",
+      "url": "https://www.sec.cl/sitio-web/wp-content/uploads/2021/06/RIC-N19-Puesta-en-Servicio-080621.pdf"
     },
     {
       "nombre": "Biblioteca del Congreso Nacional · Ley 20.422",
       "url": "https://www.bcn.cl/leychile/navegar?idNorma=1010903"
     }
   ],
-  "borrador": true
+  "borrador": false
 }
 ---
 
-## Primero identifica la intervención y sus antecedentes
+## Cuándo una oficina no necesita permiso de edificación
 
-Para saber qué trámite corresponde, comienza por describir las obras con precisión. No basta con llamar al encargo remodelación u obra interior. Importa qué elementos se modifican, si cambia el destino y qué antecedentes tiene el inmueble. El profesional responsable necesita contrastar la propuesta con los planos y autorizaciones disponibles, considerando además las condiciones urbanísticas aplicables al predio.
+La OGUC exime de permiso las obras no estructurales al interior de una edificación existente, incluida la modificación de instalaciones o de tabiques no soportantes, siempre que no amplíen la superficie, no modifiquen la carga de ocupación y no cambien el destino ni la actividad (artículo 5.1.2, número 1). Un arquitecto debe confirmar que tu proyecto cumple esas condiciones.
 
-Solicita al propietario los planos aprobados, los antecedentes de recepción y la documentación de modificaciones anteriores. Comprueba que correspondan al espacio que estás evaluando. Una oficina arrendada puede tener divisiones o instalaciones que no aparecen en los documentos entregados. Esa diferencia debe revisarse antes de concluir qué se puede conservar, qué necesita regularización o qué procedimiento admite el nuevo proyecto.
+La misma [OGUC][oguc] exime las obras de mantención y las instalaciones interiores adicionales a las reglamentariamente requeridas, como computación, telefonía, música, iluminación decorativa, aire acondicionado, alarmas y controles de video, sin perjuicio de las normas técnicas que correspondan en cada caso.
 
-La [Ley General de Urbanismo y Construcciones establece como regla el permiso para las actuaciones que enumera y remite a la ordenanza sus excepciones][lguc]. La [OGUC desarrolla los procedimientos y requisitos][oguc]. Leer ambos instrumentos de forma coordinada evita convertir una excepción en una autorización general para intervenir cualquier espacio interior.
+La regla general sigue siendo el permiso. El [artículo 116 de la Ley General de Urbanismo y Construcciones][lguc] exige permiso de la DOM para construir, reparar, alterar, ampliar o demoler, y encarga a la ordenanza señalar las excepciones. Cada excepción describe casos precisos; cualquier otra intervención sigue necesitando permiso.
 
-## Permiso, excepción y declaración jurada
+Para saber qué condiciones urbanísticas rigen en el predio, la DOM emite a petición del interesado un certificado de informaciones previas, que mantiene su validez mientras no se modifiquen las normas urbanísticas, legales o reglamentarias pertinentes. Léelo junto con los planos aprobados y la recepción del inmueble.
 
-La clasificación actual incluye más de una vía. Puede corresponder un permiso, una obra exceptuada de permiso o una técnica habilitante alternativa. El profesional debe explicar por escrito cuál aplica y por qué. Esa conclusión debe considerar el conjunto de la intervención: dividir artificialmente el encargo en pequeñas partidas no sustituye la evaluación técnica del proyecto.
+## El expediente que se entrega a la DOM al terminar
 
-El [DS 10, publicado en febrero de 2026, incorporó a la OGUC un régimen de declaraciones juradas con vigencia general desde el 25 de abril de 2026][ds10]. Su capítulo sobre técnicas habilitantes permite ejecutar determinadas obras mediante presentación y archivo ante la DOM. La [información oficial del MINVU sobre esta reforma][dj] reúne las circulares y formularios que orientan su aplicación.
+En las obras exentas de permiso, el propietario y el arquitecto presentan a la DOM, al terminar, un expediente con cinco documentos: planos del proyecto, especificaciones técnicas, planos de las instalaciones con sus certificados de recepción cuando corresponda, informe del arquitecto y comprobante de patente profesional al día (OGUC, artículo 5.1.2).
 
-Este mecanismo no equivale a una obra sin responsabilidad profesional. El [nuevo régimen exige suscripción del propietario y de los profesionales que correspondan, dentro de sus competencias][ds10]. También señala que la habilitación alternativa no exime del cumplimiento de las demás normas aplicables. Por eso, una propuesta comercial que promete evitar todo trámite merece una revisión específica de sus fundamentos.
+La DOM archiva el expediente solo si contiene todos esos documentos y existe correspondencia entre ellos. Si falta alguno, rechaza el ingreso y emite un comprobante de rechazo con el motivo. En este trámite no corresponde el acta de observaciones, de modo que conviene reunir los antecedentes durante la obra y revisarlos antes de presentarlos.
 
-## Qué papel tiene la DOM
+El informe del arquitecto identifica la normativa legal, reglamentaria y técnica aplicable al proyecto, y señala que no se altera la estructura y que las obras se ejecutaron conforme al proyecto. Pide a tu arquitecto una lista de verificación con responsables y fechas para cada documento.
 
-La Dirección de Obras Municipales actúa dentro de las competencias que establecen la ley y la ordenanza. Antes de presentar un expediente, conviene revisar el canal habilitado por la municipalidad y los formularios vigentes. Una consulta informal puede orientar, pero no reemplaza los antecedentes ni las actuaciones que exija el procedimiento aplicable. Conserva registros de ingresos, observaciones y respuestas para mantener trazabilidad.
-
-El [certificado de informaciones previas, regulado en la OGUC][oguc], entrega antecedentes urbanísticos del predio. No acredita por sí solo que una oficina específica esté recibida ni que cualquier distribución sea admisible. Debe leerse junto con planos, destino aprobado y demás documentos pertinentes. Esa distinción resulta especialmente útil antes de comprometer un arriendo o definir obras que dependen de condiciones no comprobadas.
-
-En [diseño y arquitectura interior](/diseno-y-arquitectura-interior/), la revisión de antecedentes permite coordinar el layout con las condiciones del inmueble. Si detectas diferencias, solicita que el profesional explique su efecto sobre el alcance. No todas las observaciones se resuelven con un plano nuevo; algunas requieren documentación del propietario o coordinación con especialidades y administración.
+En [diseño y arquitectura interior](/diseno-y-arquitectura-interior/), la revisión de antecedentes permite coordinar el layout con las condiciones del inmueble. Si detectas diferencias entre el recinto y los planos que entregó el propietario, solicita al profesional que explique su efecto sobre el alcance.
 
 
 <aside class="blog-cta" aria-label="Cotiza tu proyecto"><p><strong>Conversemos sobre tu oficina</strong><br/>Cuéntanos el estado del espacio y qué necesita tu equipo.</p><a class="button" href="/cotizacion/">Cotiza tu proyecto <span aria-hidden="true">↗</span></a></aside>
 
-## Especialidades y accesibilidad
+## Cuándo corresponde permiso y cuánto tiene la DOM para responder
 
-La tramitación municipal no absorbe automáticamente todas las exigencias técnicas. Las instalaciones eléctricas tienen sus propios requisitos. Los [pliegos RIC publicados por la SEC][sec] abordan materias como proyecto, seguridad y puesta en servicio. El alcance debe indicar quién diseña, quién ejecuta, qué verificaciones realiza y qué antecedentes entrega para la instalación nueva o modificada.
+Cuando la intervención supera las condiciones de la exención, corresponde solicitar permiso a la DOM. Para pronunciarse tiene 25 días hábiles, 15 si se acompaña informe favorable de un revisor independiente y 15 en obras menores (LGUC, artículo 118). En los primeros 5 días hábiles revisa si la solicitud es admisible.
 
-También debe evaluarse accesibilidad. La [Ley de inclusión establece obligaciones para los edificios y recintos incluidos en sus supuestos][ley], y la [OGUC desarrolla condiciones técnicas de acceso y circulación][oguc]. No corresponde postergar esa revisión hasta instalar los muebles. Una puerta, un desnivel o un recorrido pueden cambiar la viabilidad de la distribución y requerir intervención sobre elementos compartidos del edificio.
+Si la DOM verifica que el proyecto no cumple las normas urbanísticas, debe entregar en un solo acto todas las observaciones, con las normas que estima incumplidas. El solicitante tiene 60 días para aclararlas o subsanarlas; si no lo hace, la DOM rechaza la solicitud y devuelve los antecedentes (artículo 116).
 
-La siguiente pauta ayuda a ordenar documentos; no es una lista universal de requisitos para toda municipalidad o intervención. El expediente concreto debe definirse según el procedimiento y las condiciones del proyecto.
+Vencidos los plazos sin pronunciamiento, el solicitante puede hacer valer el silencio administrativo negativo mediante una presentación ante la DOM. Esa vía deja la solicitud como rechazada, y para ejecutar la obra sigue haciendo falta el permiso. Conserva registros de ingresos, observaciones y respuestas para mantener trazabilidad.
+
+## Declaración jurada: la vía exigida en casos acotados
+
+El DS 10, publicado el 23 de febrero de 2026 y vigente desde el 25 de abril, habilita ciertas obras mediante una declaración jurada archivada en la DOM, sin permiso previo. En los casos que enumera el artículo 1.6.3 de la OGUC esa es la vía exigida, y no libera del cumplimiento de las demás normas, según su [artículo 1.6.1][ds10].
+
+La declaración la suscriben el propietario, el arquitecto y los demás profesionales que intervengan, y certifican que se trata de obras cuya ejecución solo puede habilitarse mediante declaración jurada (artículo 1.6.4). En esos casos reemplaza al permiso. Entre los casos del artículo 5.1.4 de la OGUC figuran ampliaciones calificadas como obras menores en edificaciones de equipamiento, salvo salud y educación, con una carga de ocupación de hasta 100 personas en la ampliación e informe favorable de revisor independiente.
+
+Una vez archivada, las obras deben ejecutarse dentro de 3 años y el cierre es una declaración de término: una vez archivada, la obra puede habitarse para el uso declarado y el archivo se considera recepción definitiva para efectos de las responsabilidades del artículo 18 de la LGUC (artículos 1.6.7 y 1.6.14). Una propuesta que promete evitar todo trámite merece una revisión de sus fundamentos: pide al profesional que explique por escrito qué vía aplica y por qué.
+
+## Especialidades, accesibilidad y seguridad
+
+La tramitación municipal convive con las exigencias de las especialidades. En electricidad, el [RIC 18][ric18] hace obligatoria la memoria explicativa, entre otros casos, en proyectos de más de 10 kW, de edificios y de locales de reunión de personas. El [RIC 19][ric19] pide comunicar a la SEC la puesta en servicio con 15 días hábiles de anticipación.
+
+La accesibilidad también se revisa desde el inicio. La OGUC (artículo 4.1.7) exige ruta accesible en todo edificio de uso público y en todo el que preste un servicio a la comunidad: ancho mínimo de 1,10 m, altura de 2,10 m y pasillos de 1,50 m cuando conducen a recintos con atención de público.
+
+Se entiende por edificio de uso público el de equipamiento con carga de ocupación superior a 100 personas (OGUC, artículo 1.1.2), y la [Ley 20.422][ley] (artículo 28) alcanza además a todo edificio que preste un servicio a la comunidad, sin importar su carga. Un recorrido o un desnivel pueden cambiar la distribución, de modo que conviene verificarlos antes de definir el mobiliario.
+
+La siguiente pauta ordena los documentos; sirve como lista de partida y cada expediente se define según el procedimiento y las condiciones del proyecto.
 
 <div class="blog-tabla" tabindex="0" role="region" aria-label="Antecedentes para revisar permisos de oficina">
 
 | Antecedente | Para qué sirve | Qué debe comprobarse |
 | --- | --- | --- |
 | Planos y recepción existentes | Conocer la situación aprobada | Correspondencia con el recinto |
-| Programa y plano de intervención | Describir el proyecto | Elementos que cambian y se conservan |
+| Certificado de informaciones previas | Conocer las condiciones del predio | Vigencia de las normas aplicables |
+| Programa y plano de intervención | Describir el proyecto | Superficie, carga de ocupación y destino |
 | Clasificación normativa | Definir la ruta administrativa | Fundamento y responsables |
-| Proyectos de especialidades | Coordinar instalaciones | Requisitos y documentos propios |
-| Registro de cierre | Acreditar el término aplicable | Recepción o declaración correspondiente |
+| Proyectos de especialidades | Coordinar instalaciones | Memoria explicativa según el RIC 18 (sobre 10 kW, edificios, locales de reunión) y declaración con 15 días hábiles (RIC 19) |
+| Registro de cierre | Acreditar el término aplicable | Recepción, declaración de término o expediente archivado |
 
 </div>
 
 ## Recepción y cierre de las obras
 
-Cuando las obras siguen la vía de un permiso, la [OGUC regula inspecciones y recepción definitiva según corresponda][oguc]. La entrega contractual entre proveedor y cliente tiene una finalidad diferente. Un acta comercial puede registrar terminaciones y pendientes, pero no reemplaza por sí sola la actuación administrativa que permite cerrar el proceso de edificación.
+Cuando las obras siguieron la vía del permiso, el cierre es la recepción definitiva de la DOM, que dispone de los mismos plazos del artículo 118 para otorgarla. Si la edificación tiene una carga de ocupación igual o superior a 100 personas, la solicitud debe incluir copia del plan de emergencia ingresado al Cuerpo de Bomberos (LGUC, artículo 144).
 
-Para los casos habilitados mediante declaraciones juradas, el [régimen introducido por el DS 10 contempla una declaración de término de ejecución][ds10]. La documentación final debe corresponder a la vía efectivamente utilizada. Por eso, conviene definir el cierre antes de comenzar la obra: quién prepara los antecedentes, quién firma y qué debe estar resuelto para presentarlos.
+Para los edificios de uso público, la OGUC (artículo 5.2.5) hace obligatorio acompañar el informe de un revisor independiente. Si la DOM formula observaciones a la recepción y no se aclaran en 60 días desde la notificación, rechaza la solicitud. Un acta comercial entre proveedor y cliente registra terminaciones y pendientes, y su finalidad es distinta de la actuación administrativa.
 
-La [Ley General contiene reglas sobre recepción y uso de edificios][lguc] que deben leerse junto con estas vías especiales. No programes la ocupación únicamente a partir del término de pintura o montaje. Solicita al profesional que identifique las condiciones administrativas y técnicas que deben estar cumplidas y que deje constancia de los pendientes que impidan avanzar.
+Define el cierre antes de comenzar la obra: quién prepara los antecedentes, quién firma y qué debe estar resuelto para presentarlos. No programes la mudanza solo a partir del término de la pintura o del montaje; pide al profesional que identifique las condiciones administrativas y técnicas que deben cumplirse.
 
 ## Cómo preparar una consulta útil
 
-Reúne los documentos disponibles y describe las obras deseadas en lenguaje concreto. Indica si cambiarán divisiones, redes, accesos o actividades del recinto. Señala qué antecedentes faltan y quién puede proporcionarlos. Esta preparación permite que la consulta se centre en la intervención real y evita recibir una respuesta genérica basada solo en una superficie o en una fotografía.
+Para consultar con un arquitecto, reúne cuatro cosas: los planos y la recepción del inmueble, una descripción de las obras (divisiones, redes, accesos y actividades), el certificado de informaciones previas y un plano de distribución. Con eso se puede clasificar la intervención y determinar si corresponde exención, permiso o declaración jurada.
 
-En el servicio de [habilitación de oficinas](/habilitacion-de-oficinas/) se contempla la gestión de permisos y regularizaciones cuando corresponde al proyecto. El alcance debe confirmar esa necesidad y sus responsables. Para iniciar la revisión, [cotiza tu proyecto](/cotizacion/) con el plano disponible y una descripción del uso previsto. La decisión sobre trámites se toma con antecedentes y normativa vigente, antes de comprometer la ejecución.
+El servicio de [habilitación de oficinas](/habilitacion-de-oficinas/) de PZ Design contempla la gestión de permisos y regularizaciones cuando corresponde al proyecto. Para ordenar qué incluye cada etapa, lee [qué incluye una habilitación](/blog/que-es-habilitacion-de-oficinas/), y para decidir cómo contratar, [llave en mano o por partes](/blog/llave-en-mano-o-por-partes/).
+
+Para iniciar la revisión, [cotiza tu proyecto](/cotizacion/) con el plano disponible y una descripción del uso previsto. La decisión sobre trámites se toma con los antecedentes y la normativa vigente, antes de comprometer la ejecución.
 
 [oguc]: https://www.minvu.gob.cl/elementos-tecnicos/decretos/d-s-n47-1992-ordenanza-general-de-urbanismo-y-construccione/
-[lguc]: https://www.minvu.gob.cl/elementos-tecnicos/leyes-ciudad/
+[lguc]: https://www.bcn.cl/leychile/navegar?idNorma=13560
 [ds10]: https://www.minvu.gob.cl/wp-content/uploads/2026/04/Decreto-10-Declaracion-Juradas-230226.pdf
-[dj]: https://www.minvu.gob.cl/elementos-tecnicos/circulares-division-de-desarrollo-urbano-ddu/declaraciones-juradas-ley-n21-718-sobre-agilizacion-de-permisos-de-construccion/
-[sec]: https://www.sec.cl/normas-tecnicas-electricas/
+[ric18]: https://www.sec.cl/sitio-web/wp-content/uploads/2021/01/RIC-N18-Presentacion-de-Proyectos.pdf
+[ric19]: https://www.sec.cl/sitio-web/wp-content/uploads/2021/06/RIC-N19-Puesta-en-Servicio-080621.pdf
 [ley]: https://www.bcn.cl/leychile/navegar?idNorma=1010903
