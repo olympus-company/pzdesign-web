@@ -129,7 +129,7 @@ Define el cierre antes de comenzar la obra: quién prepara los antecedentes, qui
 
 Para consultar con un arquitecto, reúne cuatro cosas: los planos y la recepción del inmueble, una descripción de las obras (divisiones, redes, accesos y actividades), el certificado de informaciones previas y un plano de distribución. Con eso se puede clasificar la intervención y determinar si corresponde exención, permiso o declaración jurada.
 
-El servicio de [habilitación de oficinas](/habilitacion-de-oficinas/) de PZ Design contempla la gestión de permisos y regularizaciones cuando corresponde al proyecto. Para ordenar qué incluye cada etapa, lee [qué incluye una habilitación](/blog/que-es-habilitacion-de-oficinas/), y para decidir cómo contratar, [llave en mano o por partes](/blog/llave-en-mano-o-por-partes/).
+El servicio de PZ Design de [habilitación de oficinas en Santiago](/habilitacion-de-oficinas/) contempla la gestión de permisos y regularizaciones cuando corresponde al proyecto. Para ordenar qué incluye cada etapa, lee [qué incluye una habilitación](/blog/que-es-habilitacion-de-oficinas/), y para decidir cómo contratar, [llave en mano o por partes](/blog/llave-en-mano-o-por-partes/).
 
 Para iniciar la revisión, [cotiza tu proyecto](/cotizacion/) con el plano disponible y una descripción del uso previsto. La decisión sobre trámites se toma con los antecedentes y la normativa vigente, antes de comprometer la ejecución.
 

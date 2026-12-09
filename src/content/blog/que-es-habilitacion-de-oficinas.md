@@ -1,10 +1,10 @@
 ---
 {
-  "titulo": "Habilitación de oficinas en Santiago: qué incluye",
-  "descripcion": "Habilitación de oficinas en Santiago: diagnóstico, diseño, obra y entrega, con cifras de la OGUC como 10 m² por persona. Cotiza tu proyecto.",
+  "titulo": "Qué es la habilitación de oficinas y qué incluye",
+  "descripcion": "Qué es la habilitación de oficinas: diagnóstico, diseño, obra y entrega, con cifras de la OGUC como 10 m² por persona. Revisa cada etapa del proceso.",
   "respuesta": "La habilitación de oficinas reúne el diseño y las intervenciones necesarias para que un espacio pueda funcionar según las necesidades de tu equipo. Puede incluir distribución, instalaciones, terminaciones y mobiliario. Su alcance depende del estado del inmueble, las actividades previstas y los requisitos normativos aplicables al proyecto.",
   "publicado": "2026-12-03",
-  "actualizado": "2026-12-03",
+  "actualizado": "2026-12-09",
   "autora": "paola-zaid",
   "tema": "Planificación",
   "orden": 1,
@@ -47,7 +47,7 @@
 
 Habilitar una oficina consiste en transformar un espacio disponible en un lugar preparado para una operación concreta. El punto de partida puede ser un recinto sin terminaciones, una oficina usada o una distribución que dejó de servir al equipo. Por eso, una propuesta útil describe lo que se conserva, lo que se cambia y cómo se comprobará cada resultado.
 
-Una fotografía de referencia ayuda a conversar sobre materiales, pero no define por sí sola el alcance de la intervención. Antes de dibujar puestos, registra quiénes asistirán, qué actividades requieren silencio, cómo llegan las visitas y dónde se guardan los documentos. Incluye las necesidades del equipo que mantiene las instalaciones. Esta información permite relacionar diseño, operación y presupuesto. En nuestro servicio de [habilitación de oficinas](/habilitacion-de-oficinas/) el alcance se conversa a partir del espacio y de los requerimientos del proyecto; no todos los encargos necesitan las mismas partidas.
+Una fotografía de referencia ayuda a conversar sobre materiales, pero no define por sí sola el alcance de la intervención. Antes de dibujar puestos, registra quiénes asistirán, qué actividades requieren silencio, cómo llegan las visitas y dónde se guardan los documentos. Incluye las necesidades del equipo que mantiene las instalaciones. Esta información permite relacionar diseño, operación y presupuesto. En nuestro servicio de [habilitación de oficinas en Santiago](/habilitacion-de-oficinas/) el alcance se conversa a partir del espacio y de los requerimientos del proyecto; no todos los encargos necesitan las mismas partidas.
 
 La revisión parte también de antecedentes verificables. La [OGUC, capítulo sobre permisos y sus excepciones][oguc], distingue intervenciones que requieren diferentes procedimientos. Que el trabajo ocurra dentro de un edificio no determina automáticamente su tramitación. El profesional debe contrastar las obras propuestas con los planos y el destino aprobados antes de definir la ruta administrativa.
 

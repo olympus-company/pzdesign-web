@@ -52,7 +52,21 @@
           "texto": "De planta libre a oficina lista para trabajar: diseño, obra, instalaciones y mobiliario."
         }
       ]
-    }
+    },
+    "guias": [
+      {
+        "titulo": "Costo de habilitar una oficina en Santiago: de qué depende",
+        "ruta": "/blog/costo-habilitar-oficina/"
+      },
+      {
+        "titulo": "¿Cuánto demora habilitar una oficina en Santiago?",
+        "ruta": "/blog/cuanto-demora-habilitar-oficina/"
+      },
+      {
+        "titulo": "Permisos para habilitar una oficina en Santiago",
+        "ruta": "/blog/permisos-habilitar-oficina-chile/"
+      }
+    ]
   },
   {
     "slug": "diseno-y-arquitectura-interior",
