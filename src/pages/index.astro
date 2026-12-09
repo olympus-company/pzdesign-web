@@ -7,7 +7,7 @@ import heroe from '../robert/heroe.json';
 const fotos=heroe.map((f,i)=>`<picture class="heroe-slide${i===0?' is-activa':''}"${i===0?' data-inicial':' aria-hidden="true"'}><source media="(max-width: 600px)" srcset="${f.movil}" width="768" height="1024"><img class="heroe-foto" src="${f.src}" srcset="${f.srcset}" sizes="max(100vw,150vh)" width="1920" height="${f.alto}" alt="${f.alt}" ${i===0?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture>`).join('\n      ');
 const cuerpo=home.replace('<!--HEROE-->',fotos);
 ---
-<RobertBase title="PZ Design: arquitectura interior y oficinas en Santiago" description="Estudio de arquitectura interior en Santiago: diseñamos y habilitamos oficinas, radios y locales comerciales, con mobiliario a medida y un solo responsable.">
+<RobertBase title="PZ Design: arquitectura interior y oficinas en Santiago" description="Estudio de arquitectura interior en Santiago: oficinas, radios y locales comerciales con mobiliario a medida. Revisa 16 proyectos y cotiza el tuyo.">
 <Fragment slot="head"><link rel="preload" as="image" href={heroe[0].movil} media="(max-width: 600px)" fetchpriority="high"/><link rel="preload" as="image" href={heroe[0].src} imagesrcset={heroe[0].srcset} imagesizes="max(100vw,150vh)" media="not all and (max-width: 600px)" fetchpriority="high"/></Fragment>
 <Fragment set:html={cuerpo}/>
 </RobertBase>
