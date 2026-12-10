@@ -106,7 +106,7 @@ El calendario cambia cuando varía alguno de sus supuestos: una instalación ocu
 
 Las modificaciones también cuentan. Si la obra amplía la superficie, modifica la carga de ocupación (en oficinas, 10 m² de superficie útil por persona según el artículo 4.2.4 de la OGUC) o cambia el destino, deja de ser una obra exenta de permiso. Si durante una obra con declaración jurada el proyecto deja de ser de los que ese régimen habilita, no puede continuar hasta obtener el permiso (DS 10, artículo 1.6.9).
 
-Si la oficina seguirá operando durante las obras, el reglamento sanitario exige mantener pisos y pasillos de tránsito libres de obstáculos, también en situaciones de emergencia (DS 594, artículo 7). En una [habilitación de oficinas](/habilitacion-de-oficinas/), pide un programa con hitos verificables y un registro de decisiones que muestre qué libera cada actividad.
+Si la oficina seguirá operando durante las obras, el reglamento sanitario exige mantener pisos y pasillos de tránsito libres de obstáculos, también en situaciones de emergencia (DS 594, artículo 7). Si contratas una [habilitación de oficinas en Santiago](/habilitacion-de-oficinas/), pide un programa con hitos verificables y un registro de decisiones que muestre qué libera cada actividad.
 
 ## Entrega, recepción y ocupación
 
