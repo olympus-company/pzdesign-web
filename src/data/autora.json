@@ -4,5 +4,10 @@
   "cargo": "Diseñadora industrial · Universidad Diego Portales",
   "ruta": "/paola-zaid/",
   "iniciales": "PZ",
-  "foto": null
+  "foto": null,
+  "descripcion": "Paola Zaid es diseñadora industrial de la Universidad Diego Portales, titulada con excelencia académica. Trabaja en diseño y arquitectura interior, especializada en proyectos de alta exigencia en acústica, iluminación y habilitación de espacios.",
+  "resumen": "Especialista en arquitectura interior y habilitación de oficinas.",
+  "universidad": "Universidad Diego Portales",
+  "temas": ["Diseño industrial", "Arquitectura interior", "Habilitación de oficinas", "Acústica", "Iluminación", "Ergonomía", "Administración de espacios y oficinas"],
+  "perfiles": []
 }

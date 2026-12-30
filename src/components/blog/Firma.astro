@@ -4,5 +4,5 @@ import Imagen from '../Imagen.astro';
 ---
 <aside class="blog-firma" aria-label="Sobre la autora">
 {autora.foto ? <Imagen src={autora.foto} alt={`Retrato de ${autora.nombre}, diseñadora industrial`}/> : <span class="blog-iniciales" aria-hidden="true">{autora.iniciales}</span>}
-<div><p class="blog-meta">Escrito por</p><a href={autora.ruta}>{autora.nombre}</a><p>{autora.cargo}</p></div>
+<div><p class="blog-meta">Escrito por</p><a href={autora.ruta}>{autora.nombre}</a><p>{autora.cargo}</p><p>{autora.resumen}</p></div>
 </aside>
