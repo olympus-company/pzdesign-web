@@ -46,5 +46,10 @@ export const persona = {
   name: autora.nombre,
   jobTitle: autora.cargo,
   url: absoluto(autora.ruta),
-  worksFor: {'@id': idOrganizacion}
+  description: autora.descripcion,
+  alumniOf: {'@type': 'CollegeOrUniversity', name: autora.universidad},
+  knowsAbout: autora.temas,
+  worksFor: {'@id': idOrganizacion},
+  ...(autora.foto !== null ? {image: absoluto(autora.foto)} : {}),
+  ...(autora.perfiles.length ? {sameAs: autora.perfiles} : {})
 };
