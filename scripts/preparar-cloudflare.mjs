@@ -52,6 +52,7 @@ if (bloques.length > 100) { console.error(`_headers tiene ${bloques.length} bloq
 fs.writeFileSync(`${carpeta}/_headers`, bloques.join('\n') + '\n');
 fs.writeFileSync('wrangler.jsonc', JSON.stringify({
   name: nombre + (prueba ? '-prueba' : ''), compatibility_date: '2026-12-01',
+  workers_dev: prueba, preview_urls: false, // La versión final solo se ve en el dominio propio.
   assets: { directory: `./${carpeta}`, html_handling: 'force-trailing-slash', not_found_handling: '404-page' },
 }, null, 2) + '\n');
 console.log(`${reglas.size} redirecciones · ${prueba ? 'copia oculta para buscadores' : 'versión final'}`);
