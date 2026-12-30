@@ -11,6 +11,7 @@
     "verificar:dist": "node scripts/verificar-dist.mjs",
     "verificar:responsive": "node scripts/verificar-responsive.mjs",
     "vercel": "node scripts/vercel-json.mjs",
+    "cloudflare": "node scripts/preparar-cloudflare.mjs pzdesign src/data/redirecciones.json",
     "start": "node server.mjs"
   },
   "dependencies": {
